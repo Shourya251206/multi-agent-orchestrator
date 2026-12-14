@@ -1,0 +1,42 @@
+# cmd: .venv/bin/python -m pytest tests/unit tests/integration/test_queue.py -v -s -p no:cacheprovider
+# start_utc: 2026-12-14T02:37:17Z
+# git_sha: 8e35fa4
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/mao/.venv/bin/python
+rootdir: /root/mao
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 26 items
+
+tests/unit/test_policy_and_models.py::test_config_rejects_rpc_timeout_not_inside_lease PASSED
+tests/unit/test_policy_and_models.py::test_config_rejects_unknown_keys PASSED
+tests/unit/test_policy_and_models.py::test_default_config_values_are_the_documented_ones PASSED
+tests/unit/test_policy_and_models.py::test_seeded_fault_plan_is_order_independent_and_reproducible PASSED
+tests/unit/test_policy_and_models.py::test_unit_draw_and_jitter_bounds PASSED
+tests/unit/test_policy_and_models.py::test_agent_request_schema_bounds PASSED
+tests/unit/test_policy_and_models.py::test_job_spec_hash_is_stable_and_payload_sensitive PASSED
+tests/unit/test_policy_and_models.py::test_scripted_coder_flawed_then_correct PASSED
+tests/unit/test_policy_and_models.py::test_rubric_accepts_correct_and_rejects_flaws PASSED
+tests/unit/test_policy_and_models.py::test_mcp_tool_bounds PASSED
+tests/integration/test_queue.py::test_register_idempotent_and_conflict PASSED
+tests/integration/test_queue.py::test_register_requires_committed_deps PASSED
+tests/integration/test_queue.py::test_register_rejects_invalid_args_before_writing PASSED
+tests/integration/test_queue.py::test_concurrent_claim_single_job_one_winner PASSED
+tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once PASSED
+tests/integration/test_queue.py::test_complete_current_token_then_replay_and_conflict PASSED
+tests/integration/test_queue.py::test_stale_token_rejected_after_reap_and_new_attempt PASSED
+tests/integration/test_queue.py::test_expired_lease_rejected_even_before_reaper_runs PASSED
+tests/integration/test_queue.py::test_lease_boundary_is_strict PASSED
+tests/integration/test_queue.py::test_result_size_bound PASSED
+tests/integration/test_queue.py::test_retry_schedule_exact_then_terminal OBSERVED_BACKOFF {"delays_ms": [100, 200], "due_ms": [1797215839646, 1797215839849], "claimed_at_ms": [1797215839546, 1797215839649, 1797215839851], "claimed_minus_due_ms": [3, 2]}
+PASSED
+tests/integration/test_queue.py::test_permanent_error_fails_first_attempt PASSED
+tests/integration/test_queue.py::test_stale_token_cannot_retry_or_fail PASSED
+tests/integration/test_queue.py::test_reaper_exhausts_no_infinite_renewal PASSED
+tests/integration/test_queue.py::test_reaper_bounded_batch_deterministic_order PASSED
+tests/integration/test_queue.py::test_run_record_create_if_absent_and_finish_once PASSED
+
+============================== 26 passed in 2.24s ==============================
+# end_utc: 2026-12-14T02:37:20Z
+# exit_code: 0
