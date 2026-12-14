@@ -94,11 +94,17 @@ class Worker:
         return {"job_id": c.job_id, "attempt": c.attempt, "run_id": c.run_id, "role": c.role,
                 "revision": c.payload["revision"], "task": task.model_dump(), "deps": deps}
 
-    def _validate(self, c: Claim, data: dict[str, Any]) -> dict[str, Any]:
+    def _validate(self, c: Claim, data: dict[str, Any], task: TaskInput | None = None) -> dict[str, Any]:
+        """Agent output is untrusted: role schema + cross-field checks against the trusted request."""
         model = OUTPUT_SCHEMAS[c.role].model_validate(data)
         out = model.model_dump()
         if c.role in ("coder", "verifier") and out["revision"] != c.payload["revision"]:
             raise ValueError("revision mismatch")
+        if task is not None and c.role in ("planner", "coder"):
+            if out["task_id"] != task.task_id or out["params"] != task.params.model_dump():
+                raise ValueError("task id / params differ from the submitted task")
+        if task is not None and c.role == "verifier" and out["rubric_id"] != f"backoff-table:{task.task_id}":
+            raise ValueError("verifier used a different rubric")
         return out
 
     async def _fail(self, c: Claim, cls: str, code: str, detail: str, extra: dict | None = None) -> None:
@@ -154,7 +160,7 @@ class Worker:
             await self._fail(c, "retryable" if exc.retryable else "permanent", exc.code, str(exc), {"a2a": exc.trace})
             return
         try:
-            data = self._validate(c, res.data)
+            data = self._validate(c, res.data, TaskInput.model_validate(req["task"]))
         except (ValidationError, ValueError) as exc:
             await self._fail(c, "permanent", "malformed_result", str(exc)[:300], {"a2a": res.trace})
             return

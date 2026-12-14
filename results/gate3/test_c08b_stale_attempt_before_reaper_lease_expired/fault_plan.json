@@ -1,9 +1,9 @@
 {
  "entries": {
-  "test-c08b-stale-attempt-before-reaper-le-b600-r:planner:0|1|worker.after_remote": {
+  "test-c08b-stale-attempt-before-reaper-le-b90e-r:planner:0|1|worker.after_remote": {
    "action": "barrier"
   }
  },
- "name": "test-c08b-stale-attempt-before-reaper-le-b600-late",
+ "name": "test-c08b-stale-attempt-before-reaper-le-b90e-late",
  "seed": 0
 }

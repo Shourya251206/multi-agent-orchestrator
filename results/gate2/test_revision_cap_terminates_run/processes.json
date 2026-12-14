@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-revision-cap-terminates-run-d208-coord-c",
-  "pid": 6246,
+  "name": "test-revision-cap-terminates-run-1ba1-coord-c",
+  "pid": 6711,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-revision-cap-terminates-run-d208"
+   "test-revision-cap-terminates-run-1ba1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-revision-cap-terminates-run-d208-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-revision-cap-terminates-run-1ba1-coord-c.log"
  },
  {
-  "name": "test-revision-cap-terminates-run-d208-worker-w1",
-  "pid": 6247,
+  "name": "test-revision-cap-terminates-run-1ba1-worker-w1",
+  "pid": 6712,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-revision-cap-terminates-run-d208",
+   "test-revision-cap-terminates-run-1ba1",
    "--worker-id",
-   "test-revision-cap-terminates-run-d208-w1"
+   "test-revision-cap-terminates-run-1ba1-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-revision-cap-terminates-run-d208-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-revision-cap-terminates-run-1ba1-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-revision-cap-terminates-run-d208-coord-c",
-  "pid": 6246,
-  "ts_unix_ms": 1797216476850
+  "name": "test-revision-cap-terminates-run-1ba1-coord-c",
+  "pid": 6711,
+  "ts_unix_ms": 1797216917751
  },
  {
   "event": "spawn",
-  "name": "test-revision-cap-terminates-run-d208-worker-w1",
-  "pid": 6247,
-  "ts_unix_ms": 1797216476851
+  "name": "test-revision-cap-terminates-run-1ba1-worker-w1",
+  "pid": 6712,
+  "ts_unix_ms": 1797216917751
  }
 ]

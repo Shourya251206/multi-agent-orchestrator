@@ -11,7 +11,7 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-c04-worker-sigkill-after-claim-reap-d498-r": {
+  "test-c04-worker-sigkill-after-claim-reap-73a9-r": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,

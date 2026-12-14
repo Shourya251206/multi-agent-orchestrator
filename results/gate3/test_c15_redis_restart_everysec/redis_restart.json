@@ -6,13 +6,13 @@
   "aof_last_write_status": "ok"
  },
  "states_before": {
-  "p1:planner:0": "running",
   "p0:planner:0": "completed",
-  "p2:planner:0": "pending"
+  "p2:planner:0": "pending",
+  "p1:planner:0": "running"
  },
  "states_after_restart": {
-  "p1:planner:0": "running",
   "p2:planner:0": "pending",
+  "p1:planner:0": "running",
   "p0:planner:0": "completed"
  },
  "reaped_after_restart": [

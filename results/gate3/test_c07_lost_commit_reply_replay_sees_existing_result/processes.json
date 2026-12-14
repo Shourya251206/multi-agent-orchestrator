@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-c07-lost-commit-reply-replay-sees-e-0524-coord-c",
-  "pid": 6197,
+  "name": "test-c07-lost-commit-reply-replay-sees-e-9605-coord-c",
+  "pid": 6664,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-c07-lost-commit-reply-replay-sees-e-0524"
+   "test-c07-lost-commit-reply-replay-sees-e-9605"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c07-lost-commit-reply-replay-sees-e-0524-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-c07-lost-commit-reply-replay-sees-e-9605-coord-c.log"
  },
  {
-  "name": "test-c07-lost-commit-reply-replay-sees-e-0524-worker-w1",
-  "pid": 6198,
+  "name": "test-c07-lost-commit-reply-replay-sees-e-9605-worker-w1",
+  "pid": 6665,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c07-lost-commit-reply-replay-sees-e-0524",
+   "test-c07-lost-commit-reply-replay-sees-e-9605",
    "--worker-id",
-   "test-c07-lost-commit-reply-replay-sees-e-0524-w1"
+   "test-c07-lost-commit-reply-replay-sees-e-9605-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c07-lost-commit-reply-replay-sees-e-0524-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-c07-lost-commit-reply-replay-sees-e-9605-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-c07-lost-commit-reply-replay-sees-e-0524-coord-c",
-  "pid": 6197,
-  "ts_unix_ms": 1797216454450
+  "name": "test-c07-lost-commit-reply-replay-sees-e-9605-coord-c",
+  "pid": 6664,
+  "ts_unix_ms": 1797216894851
  },
  {
   "event": "spawn",
-  "name": "test-c07-lost-commit-reply-replay-sees-e-0524-worker-w1",
-  "pid": 6198,
-  "ts_unix_ms": 1797216454450
+  "name": "test-c07-lost-commit-reply-replay-sees-e-9605-worker-w1",
+  "pid": 6665,
+  "ts_unix_ms": 1797216894852
  }
 ]

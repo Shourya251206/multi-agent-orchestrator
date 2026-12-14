@@ -2,16 +2,16 @@
  "name": "seed-a",
  "seed": 1607,
  "entries": {
-  "seedrun-1a0f-2:planner:0|1|agent.on_request": {
+  "seedrun-6a4e-0:coder:0|1|agent.on_request": {
    "action": "transient_error"
   },
-  "seedrun-548d-1:planner:0|1|agent.on_request": {
+  "seedrun-6a4e-0:planner:0|1|agent.on_request": {
    "action": "transient_error"
   },
-  "seedrun-ecca-0:planner:0|1|agent.on_request": {
+  "seedrun-6a4e-0:researcher:0|1|agent.on_request": {
    "action": "transient_error"
   },
-  "seedrun-ecca-0:verifier:0|1|agent.on_request": {
+  "seedrun-b1b2-2:verifier:0|1|agent.on_request": {
    "action": "transient_error"
   }
  }

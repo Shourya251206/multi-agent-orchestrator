@@ -11,7 +11,7 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-c06-worker-sigkill-after-commit-liv-bd84-r": {
+  "test-c06-worker-sigkill-after-commit-liv-1045-r": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,

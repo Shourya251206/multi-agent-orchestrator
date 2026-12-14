@@ -205,4 +205,6 @@ def serve(role: str, description: str, skill: AgentSkill, handler: Handler) -> N
     app = build_app(role, description, skill, handler, cfg, backend, public)
     import uvicorn
 
-    uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
+    from orchestrator.wire import WireCapture
+
+    uvicorn.run(WireCapture(app, role), host=args.host, port=args.port, log_level="warning")

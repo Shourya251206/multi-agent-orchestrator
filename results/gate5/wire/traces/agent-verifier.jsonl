@@ -1,0 +1,1 @@
+{"a2a_context_id": "4c658394-2e4a-4c6f-8191-29cd9b973f9d", "a2a_message_id": "834e2e11-4036-40ea-95ad-e441f04eec70", "a2a_task_id": "c2aa6cd3-b65f-45b9-8538-a5f0dacb18a5", "attempt": 1, "elapsed_ms": 84.2, "job_id": "wire-run:verifier:0", "outcome": "completed", "pid": 6627, "role": "verifier", "run_id": "wire-run", "ts_unix_ms": 1797216873944}

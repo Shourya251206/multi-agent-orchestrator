@@ -136,3 +136,30 @@ def test_make_backend_default_is_scripted(monkeypatch):
 
     monkeypatch.delenv("MAO_BACKEND", raising=False)
     assert make_backend().name == "scripted"
+
+
+def test_verdict_accepted_flag_must_match_checks():
+    """Gate 5 regression: a verifier cannot report accepted=true while a check failed (or with no checks)."""
+    from orchestrator.models import VerdictOutput
+
+    base = {"rubric_id": "backoff-table:dev-001", "revision": 0, "mcp_calls": [], "backend": "x",
+            "checks": [{"name": "a", "passed": True, "detail": ""}, {"name": "b", "passed": False, "detail": ""}]}
+    with pytest.raises(ValidationError):
+        VerdictOutput.model_validate({**base, "accepted": True})
+    VerdictOutput.model_validate({**base, "accepted": False})
+    with pytest.raises(ValidationError):
+        VerdictOutput.model_validate({**base, "accepted": True, "checks": []})
+
+
+def test_worker_rejects_output_for_a_different_task():
+    from orchestrator.queue import Claim
+    from orchestrator.worker import Worker
+
+    task = TaskInput.model_validate(TASK)
+    w = Worker.__new__(Worker)
+    c = Claim("r:planner:0", 1, "t", 0, 0, {"revision": 0, "deps": []}, "r", "planner")
+    good = {"task_id": "dev-002", "kind": "backoff_table", "steps": ["s"], "params": TASK["params"],
+            "research_query": "q", "rubric_id": "backoff-table:dev-002", "backend": "scripted"}
+    assert w._validate(c, good, task)["task_id"] == "dev-002"
+    with pytest.raises(ValueError):
+        w._validate(c, {**good, "params": {"base_ms": 1, "cap_ms": 1, "attempts": 1}}, task)

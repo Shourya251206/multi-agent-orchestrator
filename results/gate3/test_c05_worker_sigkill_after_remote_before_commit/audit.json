@@ -11,7 +11,7 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-c05-worker-sigkill-after-remote-bef-dde9-r": {
+  "test-c05-worker-sigkill-after-remote-bef-7375-r": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,

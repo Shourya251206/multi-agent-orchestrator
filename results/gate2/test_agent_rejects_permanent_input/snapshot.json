@@ -1,164 +1,164 @@
 {
- "namespace": "test-agent-rejects-permanent-input-1259",
- "prefix": "mao:test-agent-rejects-permanent-input-1259",
+ "namespace": "test-agent-rejects-permanent-input-fb5c",
+ "prefix": "mao:test-agent-rejects-permanent-input-fb5c",
  "jobs": {
-  "test-agent-rejects-permanent-input-1259-r:researcher:0": {
-   "owner": "",
-   "attempt_count": "1",
-   "claimed_at_ms": "1797216480243",
-   "role": "researcher",
-   "failed_at_ms": "1797216480252",
-   "deps": "[\"test-agent-rejects-permanent-input-1259-r:planner:0\"]",
-   "id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
-   "lease_until_ms": "0",
-   "next_run_at_ms": "1797216480243",
-   "last_error_detail": "agent rejected: injected permanent error",
+  "test-agent-rejects-permanent-input-fb5c-r:planner:0": {
+   "payload_hash": "e4c1cecdf642b863c5ff9fb63b463e085964b570569e82a197e7f5120b749ddf",
    "max_attempts": "3",
-   "payload_hash": "d1bfbf0e7197bfb8d16332e7f898e1a24f9823dcf3dc13a29adbaabd1dd60b5c",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
-   "payload": "{\"deps\":[\"test-agent-rejects-permanent-input-1259-r:planner:0\"],\"job_id\":\"test-agent-rejects-permanent-input-1259-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-agent-rejects-permanent-input-1259-r\"}",
    "token": "",
-   "created_at_ms": "1797216480243",
-   "last_error_code": "agent_rejected",
-   "failure_reason": "permanent:agent_rejected",
-   "updated_at_ms": "1797216480252",
-   "state": "failed"
-  },
-  "test-agent-rejects-permanent-input-1259-r:planner:0": {
-   "owner": "",
+   "claimed_at_ms": "1797216921081",
    "attempt_count": "1",
-   "claimed_at_ms": "1797216480222",
-   "committed_attempt": "1",
+   "payload": "{\"deps\":[],\"job_id\":\"test-agent-rejects-permanent-input-fb5c-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-agent-rejects-permanent-input-fb5c-r\"}",
+   "owner": "",
+   "created_at_ms": "1797216920613",
    "role": "planner",
-   "deps": "[]",
-   "id": "test-agent-rejects-permanent-input-1259-r:planner:0",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
+   "next_run_at_ms": "1797216920613",
+   "completed_at_ms": "1797216921101",
    "lease_until_ms": "0",
-   "next_run_at_ms": "1797216479755",
+   "committed_attempt": "1",
+   "committed_token": "531e91ba608ba7784b494ec12acfe291",
    "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
-   "max_attempts": "3",
-   "payload_hash": "c8cb74d66eca84f33e576bfe2f2b5ede730c82c983f6aa55a365fdd4ba6d1914",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
-   "completed_at_ms": "1797216480242",
-   "payload": "{\"deps\":[],\"job_id\":\"test-agent-rejects-permanent-input-1259-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-agent-rejects-permanent-input-1259-r\"}",
-   "token": "",
-   "created_at_ms": "1797216479755",
-   "updated_at_ms": "1797216480242",
+   "updated_at_ms": "1797216921101",
+   "id": "test-agent-rejects-permanent-input-fb5c-r:planner:0",
    "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
-   "state": "completed",
-   "committed_token": "4792751392fc61d105585deb0e5c8c4e"
+   "deps": "[]",
+   "state": "completed"
+  },
+  "test-agent-rejects-permanent-input-fb5c-r:researcher:0": {
+   "state": "failed",
+   "payload_hash": "4f6be08fb67118b9be768eaa0decf7c7ffd73c720ebdb15bab2576f68866c2c6",
+   "max_attempts": "3",
+   "token": "",
+   "claimed_at_ms": "1797216921102",
+   "attempt_count": "1",
+   "payload": "{\"deps\":[\"test-agent-rejects-permanent-input-fb5c-r:planner:0\"],\"job_id\":\"test-agent-rejects-permanent-input-fb5c-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-agent-rejects-permanent-input-fb5c-r\"}",
+   "owner": "",
+   "created_at_ms": "1797216921102",
+   "role": "researcher",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
+   "next_run_at_ms": "1797216921102",
+   "failed_at_ms": "1797216921110",
+   "failure_reason": "permanent:agent_rejected",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216921110",
+   "id": "test-agent-rejects-permanent-input-fb5c-r:researcher:0",
+   "last_error_code": "agent_rejected",
+   "last_error_detail": "agent rejected: injected permanent error",
+   "deps": "[\"test-agent-rejects-permanent-input-fb5c-r:planner:0\"]"
   }
  },
  "runs": {
-  "test-agent-rejects-permanent-input-1259-r": {
-   "created_at_ms": "1797216479754",
-   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
-   "reason": "job_failed:test-agent-rejects-permanent-input-1259-r:researcher:0:permanent:agent_rejected",
-   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
-   "final_job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
-   "updated_at_ms": "1797216480536",
+  "test-agent-rejects-permanent-input-fb5c-r": {
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "status": "failed",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "final_job_id": "test-agent-rejects-permanent-input-fb5c-r:researcher:0",
+   "reason": "job_failed:test-agent-rejects-permanent-input-fb5c-r:researcher:0:permanent:agent_rejected",
+   "updated_at_ms": "1797216921402",
+   "finished_at_ms": "1797216921402",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
    "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
-   "finished_at_ms": "1797216480536"
+   "created_at_ms": "1797216920613"
   }
  },
  "indexes": {
   "runs": [
-   "test-agent-rejects-permanent-input-1259-r"
+   "test-agent-rejects-permanent-input-fb5c-r"
   ],
   "failed": {
-   "test-agent-rejects-permanent-input-1259-r:researcher:0": 1797216480252
+   "test-agent-rejects-permanent-input-fb5c-r:researcher:0": 1797216921110
   }
  },
  "run_jobs": {
-  "test-agent-rejects-permanent-input-1259-r": [
-   "test-agent-rejects-permanent-input-1259-r:planner:0",
-   "test-agent-rejects-permanent-input-1259-r:researcher:0"
+  "test-agent-rejects-permanent-input-fb5c-r": [
+   "test-agent-rejects-permanent-input-fb5c-r:planner:0",
+   "test-agent-rejects-permanent-input-fb5c-r:researcher:0"
   ]
  },
  "events": [
   {
    "type": "run_created",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
-   "ts_ms": "1797216479754",
-   "stream_id": "1797216479754-0"
+   "ts_ms": "1797216920613",
+   "stream_id": "1797216920613-0"
   },
   {
    "type": "registered",
-   "job_id": "test-agent-rejects-permanent-input-1259-r:planner:0",
+   "job_id": "test-agent-rejects-permanent-input-fb5c-r:planner:0",
    "role": "planner",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "state": "pending",
-   "payload_hash": "c8cb74d66eca84f33e576bfe2f2b5ede730c82c983f6aa55a365fdd4ba6d1914",
-   "ts_ms": "1797216479755",
-   "stream_id": "1797216479755-0"
+   "payload_hash": "e4c1cecdf642b863c5ff9fb63b463e085964b570569e82a197e7f5120b749ddf",
+   "ts_ms": "1797216920613",
+   "stream_id": "1797216920613-1"
   },
   {
    "type": "claimed",
-   "job_id": "test-agent-rejects-permanent-input-1259-r:planner:0",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "job_id": "test-agent-rejects-permanent-input-fb5c-r:planner:0",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "attempt": "1",
-   "owner": "test-agent-rejects-permanent-input-1259-w1",
-   "token_digest": "90a4f071d9e5",
-   "lease_until_ms": "1797216481722",
+   "owner": "test-agent-rejects-permanent-input-fb5c-w1",
+   "token_digest": "82b18709aa53",
+   "lease_until_ms": "1797216922581",
    "state": "running",
-   "ts_ms": "1797216480222",
-   "stream_id": "1797216480222-0"
+   "ts_ms": "1797216921081",
+   "stream_id": "1797216921081-0"
   },
   {
    "type": "committed",
-   "job_id": "test-agent-rejects-permanent-input-1259-r:planner:0",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "job_id": "test-agent-rejects-permanent-input-fb5c-r:planner:0",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "attempt": "1",
    "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
-   "token_digest": "90a4f071d9e5",
+   "token_digest": "82b18709aa53",
    "state": "completed",
-   "ts_ms": "1797216480242",
-   "stream_id": "1797216480242-0"
+   "ts_ms": "1797216921101",
+   "stream_id": "1797216921101-0"
   },
   {
    "type": "registered",
-   "job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
+   "job_id": "test-agent-rejects-permanent-input-fb5c-r:researcher:0",
    "role": "researcher",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "state": "pending",
-   "payload_hash": "d1bfbf0e7197bfb8d16332e7f898e1a24f9823dcf3dc13a29adbaabd1dd60b5c",
-   "ts_ms": "1797216480243",
-   "stream_id": "1797216480243-0"
+   "payload_hash": "4f6be08fb67118b9be768eaa0decf7c7ffd73c720ebdb15bab2576f68866c2c6",
+   "ts_ms": "1797216921102",
+   "stream_id": "1797216921102-0"
   },
   {
    "type": "claimed",
-   "job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "job_id": "test-agent-rejects-permanent-input-fb5c-r:researcher:0",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "attempt": "1",
-   "owner": "test-agent-rejects-permanent-input-1259-w1",
-   "token_digest": "8cd8d573e185",
-   "lease_until_ms": "1797216481743",
+   "owner": "test-agent-rejects-permanent-input-fb5c-w1",
+   "token_digest": "94ff941d589a",
+   "lease_until_ms": "1797216922602",
    "state": "running",
-   "ts_ms": "1797216480243",
-   "stream_id": "1797216480243-1"
+   "ts_ms": "1797216921102",
+   "stream_id": "1797216921102-1"
   },
   {
    "type": "failed",
-   "job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "job_id": "test-agent-rejects-permanent-input-fb5c-r:researcher:0",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "attempt": "1",
    "reason": "permanent:agent_rejected",
    "error_class": "permanent",
    "error_code": "agent_rejected",
    "state": "failed",
-   "ts_ms": "1797216480252",
-   "stream_id": "1797216480252-0"
+   "ts_ms": "1797216921110",
+   "stream_id": "1797216921110-0"
   },
   {
    "type": "run_finished",
-   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "run_id": "test-agent-rejects-permanent-input-fb5c-r",
    "status": "failed",
-   "reason": "job_failed:test-agent-rejects-permanent-input-1259-r:researcher:0:permanent:agent_rejected",
-   "final_job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
-   "ts_ms": "1797216480536",
-   "stream_id": "1797216480536-0"
+   "reason": "job_failed:test-agent-rejects-permanent-input-fb5c-r:researcher:0:permanent:agent_rejected",
+   "final_job_id": "test-agent-rejects-permanent-input-fb5c-r:researcher:0",
+   "ts_ms": "1797216921402",
+   "stream_id": "1797216921402-0"
   }
  ]
 }

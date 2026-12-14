@@ -1,9 +1,9 @@
 {
  "entries": {
-  "test-c03-transient-error-backoff-then-su-684c-r:coder:0|1|agent.on_request": {
+  "test-c03-transient-error-backoff-then-su-29b0-r:coder:0|1|agent.on_request": {
    "action": "transient_error"
   }
  },
- "name": "test-c03-transient-error-backoff-then-su-684c-transient",
+ "name": "test-c03-transient-error-backoff-then-su-29b0-transient",
  "seed": 0
 }

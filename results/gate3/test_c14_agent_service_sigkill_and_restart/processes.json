@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-c14-agent-service-sigkill-and-resta-847a-coord-c",
-  "pid": 6206,
+  "name": "test-c14-agent-service-sigkill-and-resta-d4f8-coord-c",
+  "pid": 6673,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-c14-agent-service-sigkill-and-resta-847a"
+   "test-c14-agent-service-sigkill-and-resta-d4f8"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c14-agent-service-sigkill-and-resta-847a-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-c14-agent-service-sigkill-and-resta-d4f8-coord-c.log"
  },
  {
-  "name": "test-c14-agent-service-sigkill-and-resta-847a-worker-w1",
-  "pid": 6207,
+  "name": "test-c14-agent-service-sigkill-and-resta-d4f8-worker-w1",
+  "pid": 6674,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c14-agent-service-sigkill-and-resta-847a",
+   "test-c14-agent-service-sigkill-and-resta-d4f8",
    "--worker-id",
-   "test-c14-agent-service-sigkill-and-resta-847a-w1"
+   "test-c14-agent-service-sigkill-and-resta-d4f8-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c14-agent-service-sigkill-and-resta-847a-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-c14-agent-service-sigkill-and-resta-d4f8-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-c14-agent-service-sigkill-and-resta-847a-coord-c",
-  "pid": 6206,
-  "ts_unix_ms": 1797216465631
+  "name": "test-c14-agent-service-sigkill-and-resta-d4f8-coord-c",
+  "pid": 6673,
+  "ts_unix_ms": 1797216906352
  },
  {
   "event": "spawn",
-  "name": "test-c14-agent-service-sigkill-and-resta-847a-worker-w1",
-  "pid": 6207,
-  "ts_unix_ms": 1797216465632
+  "name": "test-c14-agent-service-sigkill-and-resta-d4f8-worker-w1",
+  "pid": 6674,
+  "ts_unix_ms": 1797216906352
  }
 ]

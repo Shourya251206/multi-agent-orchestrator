@@ -11,9 +11,9 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r": {
+  "test-c12-repeated-timeouts-exhaust-to-fa-cfbc-r": {
    "status": "failed",
-   "reason": "job_failed:test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0:exhausted:timeout",
+   "reason": "job_failed:test-c12-repeated-timeouts-exhaust-to-fa-cfbc-r:planner:0:exhausted:timeout",
    "jobs": 1,
    "nonterminal": []
   }

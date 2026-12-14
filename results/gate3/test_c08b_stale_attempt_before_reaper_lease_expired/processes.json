@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-c08b-stale-attempt-before-reaper-le-b600-worker-w1",
-  "pid": 6202,
+  "name": "test-c08b-stale-attempt-before-reaper-le-b90e-worker-w1",
+  "pid": 6669,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c08b-stale-attempt-before-reaper-le-b600",
+   "test-c08b-stale-attempt-before-reaper-le-b90e",
    "--worker-id",
-   "test-c08b-stale-attempt-before-reaper-le-b600-w1"
+   "test-c08b-stale-attempt-before-reaper-le-b90e-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c08b-stale-attempt-before-reaper-le-b600-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-c08b-stale-attempt-before-reaper-le-b90e-worker-w1.log"
  },
  {
-  "name": "test-c08b-stale-attempt-before-reaper-le-b600-coord-c",
-  "pid": 6203,
+  "name": "test-c08b-stale-attempt-before-reaper-le-b90e-coord-c",
+  "pid": 6670,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-c08b-stale-attempt-before-reaper-le-b600"
+   "test-c08b-stale-attempt-before-reaper-le-b90e"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c08b-stale-attempt-before-reaper-le-b600-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-c08b-stale-attempt-before-reaper-le-b90e-coord-c.log"
  },
  {
   "event": "spawn",
-  "name": "test-c08b-stale-attempt-before-reaper-le-b600-worker-w1",
-  "pid": 6202,
-  "ts_unix_ms": 1797216458069
+  "name": "test-c08b-stale-attempt-before-reaper-le-b90e-worker-w1",
+  "pid": 6669,
+  "ts_unix_ms": 1797216898539
  },
  {
   "event": "spawn",
-  "name": "test-c08b-stale-attempt-before-reaper-le-b600-coord-c",
-  "pid": 6203,
-  "ts_unix_ms": 1797216460860
+  "name": "test-c08b-stale-attempt-before-reaper-le-b90e-coord-c",
+  "pid": 6670,
+  "ts_unix_ms": 1797216901330
  }
 ]

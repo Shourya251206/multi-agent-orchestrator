@@ -1,60 +1,60 @@
 [
  {
-  "name": "test-two-concurrent-submissions-093d-coord-c",
-  "pid": 6240,
+  "name": "test-two-concurrent-submissions-ba34-coord-c",
+  "pid": 6706,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-two-concurrent-submissions-093d"
+   "test-two-concurrent-submissions-ba34"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-093d-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-ba34-coord-c.log"
  },
  {
-  "name": "test-two-concurrent-submissions-093d-worker-w1",
-  "pid": 6241,
+  "name": "test-two-concurrent-submissions-ba34-worker-w1",
+  "pid": 6707,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-two-concurrent-submissions-093d",
+   "test-two-concurrent-submissions-ba34",
    "--worker-id",
-   "test-two-concurrent-submissions-093d-w1"
+   "test-two-concurrent-submissions-ba34-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-093d-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-ba34-worker-w1.log"
  },
  {
-  "name": "test-two-concurrent-submissions-093d-worker-w2",
-  "pid": 6242,
+  "name": "test-two-concurrent-submissions-ba34-worker-w2",
+  "pid": 6708,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-two-concurrent-submissions-093d",
+   "test-two-concurrent-submissions-ba34",
    "--worker-id",
-   "test-two-concurrent-submissions-093d-w2"
+   "test-two-concurrent-submissions-ba34-w2"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-093d-worker-w2.log"
+  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-ba34-worker-w2.log"
  },
  {
   "event": "spawn",
-  "name": "test-two-concurrent-submissions-093d-coord-c",
-  "pid": 6240,
-  "ts_unix_ms": 1797216474782
+  "name": "test-two-concurrent-submissions-ba34-coord-c",
+  "pid": 6706,
+  "ts_unix_ms": 1797216915726
  },
  {
   "event": "spawn",
-  "name": "test-two-concurrent-submissions-093d-worker-w1",
-  "pid": 6241,
-  "ts_unix_ms": 1797216474782
+  "name": "test-two-concurrent-submissions-ba34-worker-w1",
+  "pid": 6707,
+  "ts_unix_ms": 1797216915727
  },
  {
   "event": "spawn",
-  "name": "test-two-concurrent-submissions-093d-worker-w2",
-  "pid": 6242,
-  "ts_unix_ms": 1797216474783
+  "name": "test-two-concurrent-submissions-ba34-worker-w2",
+  "pid": 6708,
+  "ts_unix_ms": 1797216915727
  }
 ]

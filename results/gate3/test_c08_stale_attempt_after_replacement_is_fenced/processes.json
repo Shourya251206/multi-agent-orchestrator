@@ -1,60 +1,60 @@
 [
  {
-  "name": "test-c08-stale-attempt-after-replacement-6a82-coord-c",
-  "pid": 6199,
+  "name": "test-c08-stale-attempt-after-replacement-3e06-coord-c",
+  "pid": 6666,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-c08-stale-attempt-after-replacement-6a82"
+   "test-c08-stale-attempt-after-replacement-3e06"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c08-stale-attempt-after-replacement-6a82-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-c08-stale-attempt-after-replacement-3e06-coord-c.log"
  },
  {
-  "name": "test-c08-stale-attempt-after-replacement-6a82-worker-w1",
-  "pid": 6200,
+  "name": "test-c08-stale-attempt-after-replacement-3e06-worker-w1",
+  "pid": 6667,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c08-stale-attempt-after-replacement-6a82",
+   "test-c08-stale-attempt-after-replacement-3e06",
    "--worker-id",
-   "test-c08-stale-attempt-after-replacement-6a82-w1"
+   "test-c08-stale-attempt-after-replacement-3e06-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c08-stale-attempt-after-replacement-6a82-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-c08-stale-attempt-after-replacement-3e06-worker-w1.log"
  },
  {
-  "name": "test-c08-stale-attempt-after-replacement-6a82-worker-w2",
-  "pid": 6201,
+  "name": "test-c08-stale-attempt-after-replacement-3e06-worker-w2",
+  "pid": 6668,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c08-stale-attempt-after-replacement-6a82",
+   "test-c08-stale-attempt-after-replacement-3e06",
    "--worker-id",
-   "test-c08-stale-attempt-after-replacement-6a82-w2"
+   "test-c08-stale-attempt-after-replacement-3e06-w2"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c08-stale-attempt-after-replacement-6a82-worker-w2.log"
+  "log": "/tmp/mao-e2e/logs/test-c08-stale-attempt-after-replacement-3e06-worker-w2.log"
  },
  {
   "event": "spawn",
-  "name": "test-c08-stale-attempt-after-replacement-6a82-coord-c",
-  "pid": 6199,
-  "ts_unix_ms": 1797216455350
+  "name": "test-c08-stale-attempt-after-replacement-3e06-coord-c",
+  "pid": 6666,
+  "ts_unix_ms": 1797216895751
  },
  {
   "event": "spawn",
-  "name": "test-c08-stale-attempt-after-replacement-6a82-worker-w1",
-  "pid": 6200,
-  "ts_unix_ms": 1797216455351
+  "name": "test-c08-stale-attempt-after-replacement-3e06-worker-w1",
+  "pid": 6667,
+  "ts_unix_ms": 1797216895751
  },
  {
   "event": "spawn",
-  "name": "test-c08-stale-attempt-after-replacement-6a82-worker-w2",
-  "pid": 6201,
-  "ts_unix_ms": 1797216455980
+  "name": "test-c08-stale-attempt-after-replacement-3e06-worker-w2",
+  "pid": 6668,
+  "ts_unix_ms": 1797216896359
  }
 ]

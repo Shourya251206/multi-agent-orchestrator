@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-c12-repeated-timeouts-exhaust-to-fa-5772-coord-c",
-  "pid": 6204,
+  "name": "test-c12-repeated-timeouts-exhaust-to-fa-cfbc-coord-c",
+  "pid": 6671,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-c12-repeated-timeouts-exhaust-to-fa-5772"
+   "test-c12-repeated-timeouts-exhaust-to-fa-cfbc"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c12-repeated-timeouts-exhaust-to-fa-5772-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-c12-repeated-timeouts-exhaust-to-fa-cfbc-coord-c.log"
  },
  {
-  "name": "test-c12-repeated-timeouts-exhaust-to-fa-5772-worker-w1",
-  "pid": 6205,
+  "name": "test-c12-repeated-timeouts-exhaust-to-fa-cfbc-worker-w1",
+  "pid": 6672,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c12-repeated-timeouts-exhaust-to-fa-5772",
+   "test-c12-repeated-timeouts-exhaust-to-fa-cfbc",
    "--worker-id",
-   "test-c12-repeated-timeouts-exhaust-to-fa-5772-w1"
+   "test-c12-repeated-timeouts-exhaust-to-fa-cfbc-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c12-repeated-timeouts-exhaust-to-fa-5772-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-c12-repeated-timeouts-exhaust-to-fa-cfbc-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-c12-repeated-timeouts-exhaust-to-fa-5772-coord-c",
-  "pid": 6204,
-  "ts_unix_ms": 1797216461554
+  "name": "test-c12-repeated-timeouts-exhaust-to-fa-cfbc-coord-c",
+  "pid": 6671,
+  "ts_unix_ms": 1797216901972
  },
  {
   "event": "spawn",
-  "name": "test-c12-repeated-timeouts-exhaust-to-fa-5772-worker-w1",
-  "pid": 6205,
-  "ts_unix_ms": 1797216461555
+  "name": "test-c12-repeated-timeouts-exhaust-to-fa-cfbc-worker-w1",
+  "pid": 6672,
+  "ts_unix_ms": 1797216901973
  }
 ]

@@ -1,9 +1,9 @@
 {
  "entries": {
-  "test-coordinator-restart-recovers-commit-b61f-r:planner:0|1|worker.after_commit": {
+  "test-coordinator-restart-recovers-commit-ae9f-r:planner:0|1|worker.after_commit": {
    "action": "barrier"
   }
  },
- "name": "test-coordinator-restart-recovers-commit-b61f-after-commit",
+ "name": "test-coordinator-restart-recovers-commit-ae9f-after-commit",
  "seed": 0
 }

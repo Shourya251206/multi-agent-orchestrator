@@ -11,7 +11,7 @@ import json
 from enum import StrEnum
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 ROLES = ("planner", "researcher", "coder", "verifier")
 Role = Literal["planner", "researcher", "coder", "verifier"]
@@ -125,9 +125,16 @@ class VerdictOutput(BaseModel):
     accepted: bool
     rubric_id: str
     revision: int
-    checks: list[Check] = Field(max_length=10)
+    checks: list[Check] = Field(min_length=1, max_length=10)
     mcp_calls: list[dict[str, Any]] = Field(max_length=10)
     backend: str
+
+    @model_validator(mode="after")
+    def _accepted_matches_checks(self) -> "VerdictOutput":
+        # Gate 5 hardening: never trust a bare accepted flag; it must equal the conjunction of its checks.
+        if self.accepted != all(c.passed for c in self.checks):
+            raise ValueError("accepted flag inconsistent with checks")
+        return self
 
 
 OUTPUT_SCHEMAS: dict[str, type[BaseModel]] = {

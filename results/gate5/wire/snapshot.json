@@ -1,0 +1,275 @@
+{
+ "namespace": "wire",
+ "prefix": "mao:wire",
+ "jobs": {
+  "wire-run:coder:0": {
+   "completed_at_ms": "1797216873937",
+   "owner": "",
+   "deps": "[\"wire-run:planner:0\", \"wire-run:researcher:0\"]",
+   "payload_hash": "3a774cab95b88f1597c7fe6f67d543be4fc1b24299e14e30bb90f2544f48cd9e",
+   "token": "",
+   "role": "coder",
+   "run_id": "wire-run",
+   "next_run_at_ms": "1797216873926",
+   "result": "{\"assumptions\":[\"attempt numbering starts at 1 for the first retry delay\",\"no jitter in table\"],\"backend\":\"scripted\",\"citations\":[\"REF-001\",\"REF-007\"],\"formula\":\"delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"revision\":0,\"table\":[{\"attempt\":1,\"delay_ms\":200},{\"attempt\":2,\"delay_ms\":400},{\"attempt\":3,\"delay_ms\":800},{\"attempt\":4,\"delay_ms\":1600},{\"attempt\":5,\"delay_ms\":2000},{\"attempt\":6,\"delay_ms\":2000}],\"task_id\":\"dev-001\"}",
+   "committed_token": "8fc239ef8a93bdf8c457e89a4c4a373b",
+   "payload": "{\"deps\":[\"wire-run:planner:0\",\"wire-run:researcher:0\"],\"job_id\":\"wire-run:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"wire-run\"}",
+   "updated_at_ms": "1797216873937",
+   "max_attempts": "3",
+   "lease_until_ms": "0",
+   "committed_attempt": "1",
+   "state": "completed",
+   "created_at_ms": "1797216873926",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "id": "wire-run:coder:0",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216873927"
+  },
+  "wire-run:verifier:0": {
+   "completed_at_ms": "1797216874031",
+   "owner": "",
+   "deps": "[\"wire-run:planner:0\", \"wire-run:coder:0\"]",
+   "payload_hash": "2b79b24ad71a6df5e0ad484f0b7bac087e6de7e1cc28820ddba28330b5f6fd0f",
+   "token": "",
+   "role": "verifier",
+   "run_id": "wire-run",
+   "next_run_at_ms": "1797216873938",
+   "result": "{\"accepted\":true,\"backend\":\"deterministic-rubric\",\"checks\":[{\"detail\":\"CandidateOutput valid\",\"name\":\"schema\",\"passed\":true},{\"detail\":\"artifact={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6} trusted={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6}\",\"name\":\"params_match_trusted\",\"passed\":true},{\"detail\":\"ok\",\"name\":\"table_matches_formula\",\"passed\":true},{\"detail\":\"cap=2000\",\"name\":\"cap_respected\",\"passed\":true},{\"detail\":\"unknown=[]\",\"name\":\"citations_exist\",\"passed\":true},{\"detail\":\"requires REF-001\",\"name\":\"cites_formula_reference\",\"passed\":true}],\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"artifact\\\": {\\\"assumptions\\\": [\\\"attempt numbering starts at 1 for the first retry delay\\\", \\\"no jitter in table\\\"], \\\"backend\",\"elapsed_ms\":32.8,\"event\":\"call_tool\",\"tool\":\"check_artifact\"}],\"revision\":0,\"rubric_id\":\"backoff-table:dev-001\"}",
+   "committed_token": "d71bbc2e6071e6c28d4fadffc361e9be",
+   "payload": "{\"deps\":[\"wire-run:planner:0\",\"wire-run:coder:0\"],\"job_id\":\"wire-run:verifier:0\",\"revision\":0,\"role\":\"verifier\",\"run_id\":\"wire-run\"}",
+   "updated_at_ms": "1797216874031",
+   "max_attempts": "3",
+   "lease_until_ms": "0",
+   "committed_attempt": "1",
+   "state": "completed",
+   "created_at_ms": "1797216873938",
+   "result_hash": "f421528b14ba67234f8ec34248b42c4d47d86862acd7f6e71ba8e4b1d15566c2",
+   "id": "wire-run:verifier:0",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216873938"
+  },
+  "wire-run:researcher:0": {
+   "completed_at_ms": "1797216873925",
+   "owner": "",
+   "deps": "[\"wire-run:planner:0\"]",
+   "payload_hash": "2e4a9d1a55f2f35797496f5a83d1963460cb74022e2344006e815514a62acb22",
+   "token": "",
+   "role": "researcher",
+   "run_id": "wire-run",
+   "next_run_at_ms": "1797216873813",
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":38.7,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":3,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":1.9,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.6,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}",
+   "committed_token": "f222f8f58e063df9f0521c516c0450d7",
+   "payload": "{\"deps\":[\"wire-run:planner:0\"],\"job_id\":\"wire-run:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"wire-run\"}",
+   "updated_at_ms": "1797216873925",
+   "max_attempts": "3",
+   "lease_until_ms": "0",
+   "committed_attempt": "1",
+   "state": "completed",
+   "created_at_ms": "1797216873813",
+   "result_hash": "0db82d8d85cc28a16f6df1384e78964c06c80cd331bc371d9d44ec35a97da7a0",
+   "id": "wire-run:researcher:0",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216873813"
+  },
+  "wire-run:planner:0": {
+   "completed_at_ms": "1797216873812",
+   "owner": "",
+   "deps": "[]",
+   "payload_hash": "78ebc42b419a9fad88a7c9e4f23c94bd4a946fe5518ecc378a7eed2c4f0e4120",
+   "token": "",
+   "role": "planner",
+   "run_id": "wire-run",
+   "next_run_at_ms": "1797216873374",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
+   "committed_token": "0a3370fc3b2339bf8955cdcbf9e45672",
+   "payload": "{\"deps\":[],\"job_id\":\"wire-run:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"wire-run\"}",
+   "updated_at_ms": "1797216873812",
+   "max_attempts": "3",
+   "lease_until_ms": "0",
+   "committed_attempt": "1",
+   "state": "completed",
+   "created_at_ms": "1797216873374",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "id": "wire-run:planner:0",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216873791"
+  }
+ },
+ "runs": {
+  "wire-run": {
+   "reason": "accepted_at_revision:0",
+   "updated_at_ms": "1797216874033",
+   "status": "succeeded",
+   "finished_at_ms": "1797216874033",
+   "final_job_id": "wire-run:verifier:0",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "run_id": "wire-run",
+   "created_at_ms": "1797216873373",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "wire-run"
+  ]
+ },
+ "run_jobs": {
+  "wire-run": [
+   "wire-run:coder:0",
+   "wire-run:planner:0",
+   "wire-run:researcher:0",
+   "wire-run:verifier:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "wire-run",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "ts_ms": "1797216873373",
+   "stream_id": "1797216873373-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "wire-run:planner:0",
+   "role": "planner",
+   "run_id": "wire-run",
+   "state": "pending",
+   "payload_hash": "78ebc42b419a9fad88a7c9e4f23c94bd4a946fe5518ecc378a7eed2c4f0e4120",
+   "ts_ms": "1797216873374",
+   "stream_id": "1797216873374-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "wire-run:planner:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "owner": "wire-w1",
+   "token_digest": "06ab20b811f0",
+   "lease_until_ms": "1797216878791",
+   "state": "running",
+   "ts_ms": "1797216873791",
+   "stream_id": "1797216873791-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "wire-run:planner:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "token_digest": "06ab20b811f0",
+   "state": "completed",
+   "ts_ms": "1797216873812",
+   "stream_id": "1797216873812-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "wire-run:researcher:0",
+   "role": "researcher",
+   "run_id": "wire-run",
+   "state": "pending",
+   "payload_hash": "2e4a9d1a55f2f35797496f5a83d1963460cb74022e2344006e815514a62acb22",
+   "ts_ms": "1797216873813",
+   "stream_id": "1797216873813-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "wire-run:researcher:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "owner": "wire-w1",
+   "token_digest": "260fe57933b7",
+   "lease_until_ms": "1797216878813",
+   "state": "running",
+   "ts_ms": "1797216873813",
+   "stream_id": "1797216873813-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "wire-run:researcher:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "result_hash": "0db82d8d85cc28a16f6df1384e78964c06c80cd331bc371d9d44ec35a97da7a0",
+   "token_digest": "260fe57933b7",
+   "state": "completed",
+   "ts_ms": "1797216873925",
+   "stream_id": "1797216873925-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "wire-run:coder:0",
+   "role": "coder",
+   "run_id": "wire-run",
+   "state": "pending",
+   "payload_hash": "3a774cab95b88f1597c7fe6f67d543be4fc1b24299e14e30bb90f2544f48cd9e",
+   "ts_ms": "1797216873926",
+   "stream_id": "1797216873926-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "wire-run:coder:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "owner": "wire-w1",
+   "token_digest": "53bbf2c880df",
+   "lease_until_ms": "1797216878927",
+   "state": "running",
+   "ts_ms": "1797216873927",
+   "stream_id": "1797216873927-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "wire-run:coder:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "token_digest": "53bbf2c880df",
+   "state": "completed",
+   "ts_ms": "1797216873937",
+   "stream_id": "1797216873937-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "wire-run:verifier:0",
+   "role": "verifier",
+   "run_id": "wire-run",
+   "state": "pending",
+   "payload_hash": "2b79b24ad71a6df5e0ad484f0b7bac087e6de7e1cc28820ddba28330b5f6fd0f",
+   "ts_ms": "1797216873938",
+   "stream_id": "1797216873938-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "wire-run:verifier:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "owner": "wire-w1",
+   "token_digest": "d609f2b22c5e",
+   "lease_until_ms": "1797216878938",
+   "state": "running",
+   "ts_ms": "1797216873938",
+   "stream_id": "1797216873938-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "wire-run:verifier:0",
+   "run_id": "wire-run",
+   "attempt": "1",
+   "result_hash": "f421528b14ba67234f8ec34248b42c4d47d86862acd7f6e71ba8e4b1d15566c2",
+   "token_digest": "d609f2b22c5e",
+   "state": "completed",
+   "ts_ms": "1797216874031",
+   "stream_id": "1797216874031-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "wire-run",
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "final_job_id": "wire-run:verifier:0",
+   "ts_ms": "1797216874033",
+   "stream_id": "1797216874033-0"
+  }
+ ]
+}

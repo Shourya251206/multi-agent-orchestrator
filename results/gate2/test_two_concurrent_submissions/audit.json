@@ -11,13 +11,13 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-two-concurrent-submissions-093d-b": {
+  "test-two-concurrent-submissions-ba34-b": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,
    "nonterminal": []
   },
-  "test-two-concurrent-submissions-093d-a": {
+  "test-two-concurrent-submissions-ba34-a": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,

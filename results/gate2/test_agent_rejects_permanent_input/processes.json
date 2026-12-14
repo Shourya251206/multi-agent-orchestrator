@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-agent-rejects-permanent-input-1259-coord-c",
-  "pid": 6250,
+  "name": "test-agent-rejects-permanent-input-fb5c-coord-c",
+  "pid": 6715,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-agent-rejects-permanent-input-1259"
+   "test-agent-rejects-permanent-input-fb5c"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-agent-rejects-permanent-input-1259-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-agent-rejects-permanent-input-fb5c-coord-c.log"
  },
  {
-  "name": "test-agent-rejects-permanent-input-1259-worker-w1",
-  "pid": 6251,
+  "name": "test-agent-rejects-permanent-input-fb5c-worker-w1",
+  "pid": 6716,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-agent-rejects-permanent-input-1259",
+   "test-agent-rejects-permanent-input-fb5c",
    "--worker-id",
-   "test-agent-rejects-permanent-input-1259-w1"
+   "test-agent-rejects-permanent-input-fb5c-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-agent-rejects-permanent-input-1259-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-agent-rejects-permanent-input-fb5c-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-agent-rejects-permanent-input-1259-coord-c",
-  "pid": 6250,
-  "ts_unix_ms": 1797216479753
+  "name": "test-agent-rejects-permanent-input-fb5c-coord-c",
+  "pid": 6715,
+  "ts_unix_ms": 1797216920611
  },
  {
   "event": "spawn",
-  "name": "test-agent-rejects-permanent-input-1259-worker-w1",
-  "pid": 6251,
-  "ts_unix_ms": 1797216479753
+  "name": "test-agent-rejects-permanent-input-fb5c-worker-w1",
+  "pid": 6716,
+  "ts_unix_ms": 1797216920612
  }
 ]

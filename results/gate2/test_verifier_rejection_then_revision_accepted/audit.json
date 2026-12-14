@@ -11,7 +11,7 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-verifier-rejection-then-revision-ac-37a6-r": {
+  "test-verifier-rejection-then-revision-ac-e967-r": {
    "status": "succeeded",
    "reason": "accepted_at_revision:1",
    "jobs": 6,

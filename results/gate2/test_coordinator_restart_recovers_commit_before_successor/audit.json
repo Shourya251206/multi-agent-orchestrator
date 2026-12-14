@@ -11,7 +11,7 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-coordinator-restart-recovers-commit-b61f-r": {
+  "test-coordinator-restart-recovers-commit-ae9f-r": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,

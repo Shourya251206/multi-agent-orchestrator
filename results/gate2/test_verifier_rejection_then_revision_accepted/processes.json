@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-verifier-rejection-then-revision-ac-37a6-coord-c",
-  "pid": 6244,
+  "name": "test-verifier-rejection-then-revision-ac-e967-coord-c",
+  "pid": 6709,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-verifier-rejection-then-revision-ac-37a6"
+   "test-verifier-rejection-then-revision-ac-e967"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-verifier-rejection-then-revision-ac-37a6-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-verifier-rejection-then-revision-ac-e967-coord-c.log"
  },
  {
-  "name": "test-verifier-rejection-then-revision-ac-37a6-worker-w1",
-  "pid": 6245,
+  "name": "test-verifier-rejection-then-revision-ac-e967-worker-w1",
+  "pid": 6710,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-verifier-rejection-then-revision-ac-37a6",
+   "test-verifier-rejection-then-revision-ac-e967",
    "--worker-id",
-   "test-verifier-rejection-then-revision-ac-37a6-w1"
+   "test-verifier-rejection-then-revision-ac-e967-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-verifier-rejection-then-revision-ac-37a6-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-verifier-rejection-then-revision-ac-e967-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-verifier-rejection-then-revision-ac-37a6-coord-c",
-  "pid": 6244,
-  "ts_unix_ms": 1797216475901
+  "name": "test-verifier-rejection-then-revision-ac-e967-coord-c",
+  "pid": 6709,
+  "ts_unix_ms": 1797216916800
  },
  {
   "event": "spawn",
-  "name": "test-verifier-rejection-then-revision-ac-37a6-worker-w1",
-  "pid": 6245,
-  "ts_unix_ms": 1797216475901
+  "name": "test-verifier-rejection-then-revision-ac-e967-worker-w1",
+  "pid": 6710,
+  "ts_unix_ms": 1797216916800
  }
 ]

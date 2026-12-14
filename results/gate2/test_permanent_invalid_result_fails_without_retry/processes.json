@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-permanent-invalid-result-fails-with-a995-coord-c",
-  "pid": 6248,
+  "name": "test-permanent-invalid-result-fails-with-12e0-coord-c",
+  "pid": 6713,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-permanent-invalid-result-fails-with-a995"
+   "test-permanent-invalid-result-fails-with-12e0"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-permanent-invalid-result-fails-with-a995-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-permanent-invalid-result-fails-with-12e0-coord-c.log"
  },
  {
-  "name": "test-permanent-invalid-result-fails-with-a995-worker-w1",
-  "pid": 6249,
+  "name": "test-permanent-invalid-result-fails-with-12e0-worker-w1",
+  "pid": 6714,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-permanent-invalid-result-fails-with-a995",
+   "test-permanent-invalid-result-fails-with-12e0",
    "--worker-id",
-   "test-permanent-invalid-result-fails-with-a995-w1"
+   "test-permanent-invalid-result-fails-with-12e0-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-permanent-invalid-result-fails-with-a995-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-permanent-invalid-result-fails-with-12e0-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-permanent-invalid-result-fails-with-a995-coord-c",
-  "pid": 6248,
-  "ts_unix_ms": 1797216478703
+  "name": "test-permanent-invalid-result-fails-with-12e0-coord-c",
+  "pid": 6713,
+  "ts_unix_ms": 1797216919608
  },
  {
   "event": "spawn",
-  "name": "test-permanent-invalid-result-fails-with-a995-worker-w1",
-  "pid": 6249,
-  "ts_unix_ms": 1797216478703
+  "name": "test-permanent-invalid-result-fails-with-12e0-worker-w1",
+  "pid": 6714,
+  "ts_unix_ms": 1797216919608
  }
 ]

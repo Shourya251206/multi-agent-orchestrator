@@ -2,8 +2,8 @@
  "ok": true,
  "violations": [],
  "job_states": {
-  "failed": 1,
-  "completed": 1
+  "completed": 1,
+  "failed": 1
  },
  "jobs": 2,
  "commit_events": 1,
@@ -12,9 +12,9 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-agent-rejects-permanent-input-1259-r": {
+  "test-agent-rejects-permanent-input-fb5c-r": {
    "status": "failed",
-   "reason": "job_failed:test-agent-rejects-permanent-input-1259-r:researcher:0:permanent:agent_rejected",
+   "reason": "job_failed:test-agent-rejects-permanent-input-fb5c-r:researcher:0:permanent:agent_rejected",
    "jobs": 2,
    "nonterminal": []
   }

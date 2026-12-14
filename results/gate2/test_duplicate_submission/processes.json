@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-duplicate-submission-7731-coord-c",
-  "pid": 6252,
+  "name": "test-duplicate-submission-25b1-coord-c",
+  "pid": 6717,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-duplicate-submission-7731"
+   "test-duplicate-submission-25b1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-duplicate-submission-7731-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-duplicate-submission-25b1-coord-c.log"
  },
  {
-  "name": "test-duplicate-submission-7731-worker-w1",
-  "pid": 6253,
+  "name": "test-duplicate-submission-25b1-worker-w1",
+  "pid": 6718,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-duplicate-submission-7731",
+   "test-duplicate-submission-25b1",
    "--worker-id",
-   "test-duplicate-submission-7731-w1"
+   "test-duplicate-submission-25b1-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-duplicate-submission-7731-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-duplicate-submission-25b1-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-duplicate-submission-7731-coord-c",
-  "pid": 6252,
-  "ts_unix_ms": 1797216480809
+  "name": "test-duplicate-submission-25b1-coord-c",
+  "pid": 6717,
+  "ts_unix_ms": 1797216921664
  },
  {
   "event": "spawn",
-  "name": "test-duplicate-submission-7731-worker-w1",
-  "pid": 6253,
-  "ts_unix_ms": 1797216480810
+  "name": "test-duplicate-submission-25b1-worker-w1",
+  "pid": 6718,
+  "ts_unix_ms": 1797216921664
  }
 ]

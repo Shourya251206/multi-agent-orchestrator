@@ -1,68 +1,68 @@
 [
  {
-  "name": "test-coordinator-restart-recovers-commit-b61f-worker-w1",
-  "pid": 6254,
+  "name": "test-coordinator-restart-recovers-commit-ae9f-worker-w1",
+  "pid": 6719,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-coordinator-restart-recovers-commit-b61f",
+   "test-coordinator-restart-recovers-commit-ae9f",
    "--worker-id",
-   "test-coordinator-restart-recovers-commit-b61f-w1"
+   "test-coordinator-restart-recovers-commit-ae9f-w1"
   ],
   "returncode": -9,
-  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-b61f-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-ae9f-worker-w1.log"
  },
  {
-  "name": "test-coordinator-restart-recovers-commit-b61f-coord-restarted",
-  "pid": 6255,
+  "name": "test-coordinator-restart-recovers-commit-ae9f-coord-restarted",
+  "pid": 6720,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-coordinator-restart-recovers-commit-b61f"
+   "test-coordinator-restart-recovers-commit-ae9f"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-b61f-coord-restarted.log"
+  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-ae9f-coord-restarted.log"
  },
  {
-  "name": "test-coordinator-restart-recovers-commit-b61f-worker-w2",
-  "pid": 6256,
+  "name": "test-coordinator-restart-recovers-commit-ae9f-worker-w2",
+  "pid": 6721,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-coordinator-restart-recovers-commit-b61f",
+   "test-coordinator-restart-recovers-commit-ae9f",
    "--worker-id",
-   "test-coordinator-restart-recovers-commit-b61f-w2"
+   "test-coordinator-restart-recovers-commit-ae9f-w2"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-b61f-worker-w2.log"
+  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-ae9f-worker-w2.log"
  },
  {
   "event": "spawn",
-  "name": "test-coordinator-restart-recovers-commit-b61f-worker-w1",
-  "pid": 6254,
-  "ts_unix_ms": 1797216481709
+  "name": "test-coordinator-restart-recovers-commit-ae9f-worker-w1",
+  "pid": 6719,
+  "ts_unix_ms": 1797216922515
  },
  {
   "event": "signal",
-  "name": "test-coordinator-restart-recovers-commit-b61f-worker-w1",
-  "pid": 6254,
+  "name": "test-coordinator-restart-recovers-commit-ae9f-worker-w1",
+  "pid": 6719,
   "signal": 9,
   "returncode": -9,
-  "ts_unix_ms": 1797216482197
+  "ts_unix_ms": 1797216922984
  },
  {
   "event": "spawn",
-  "name": "test-coordinator-restart-recovers-commit-b61f-coord-restarted",
-  "pid": 6255,
-  "ts_unix_ms": 1797216482699
+  "name": "test-coordinator-restart-recovers-commit-ae9f-coord-restarted",
+  "pid": 6720,
+  "ts_unix_ms": 1797216923486
  },
  {
   "event": "spawn",
-  "name": "test-coordinator-restart-recovers-commit-b61f-worker-w2",
-  "pid": 6256,
-  "ts_unix_ms": 1797216482883
+  "name": "test-coordinator-restart-recovers-commit-ae9f-worker-w2",
+  "pid": 6721,
+  "ts_unix_ms": 1797216923670
  }
 ]

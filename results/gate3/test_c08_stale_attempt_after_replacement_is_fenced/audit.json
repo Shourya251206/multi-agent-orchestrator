@@ -11,7 +11,7 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-c08-stale-attempt-after-replacement-6a82-r": {
+  "test-c08-stale-attempt-after-replacement-3e06-r": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,

@@ -1,68 +1,68 @@
 [
  {
-  "name": "test-c06-worker-sigkill-after-commit-liv-bd84-coord-c",
-  "pid": 6194,
+  "name": "test-c06-worker-sigkill-after-commit-liv-1045-coord-c",
+  "pid": 6661,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-c06-worker-sigkill-after-commit-liv-bd84"
+   "test-c06-worker-sigkill-after-commit-liv-1045"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c06-worker-sigkill-after-commit-liv-bd84-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-c06-worker-sigkill-after-commit-liv-1045-coord-c.log"
  },
  {
-  "name": "test-c06-worker-sigkill-after-commit-liv-bd84-worker-w1",
-  "pid": 6195,
+  "name": "test-c06-worker-sigkill-after-commit-liv-1045-worker-w1",
+  "pid": 6662,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c06-worker-sigkill-after-commit-liv-bd84",
+   "test-c06-worker-sigkill-after-commit-liv-1045",
    "--worker-id",
-   "test-c06-worker-sigkill-after-commit-liv-bd84-w1"
+   "test-c06-worker-sigkill-after-commit-liv-1045-w1"
   ],
   "returncode": -9,
-  "log": "/tmp/mao-e2e/logs/test-c06-worker-sigkill-after-commit-liv-bd84-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-c06-worker-sigkill-after-commit-liv-1045-worker-w1.log"
  },
  {
-  "name": "test-c06-worker-sigkill-after-commit-liv-bd84-worker-w2",
-  "pid": 6196,
+  "name": "test-c06-worker-sigkill-after-commit-liv-1045-worker-w2",
+  "pid": 6663,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c06-worker-sigkill-after-commit-liv-bd84",
+   "test-c06-worker-sigkill-after-commit-liv-1045",
    "--worker-id",
-   "test-c06-worker-sigkill-after-commit-liv-bd84-w2"
+   "test-c06-worker-sigkill-after-commit-liv-1045-w2"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c06-worker-sigkill-after-commit-liv-bd84-worker-w2.log"
+  "log": "/tmp/mao-e2e/logs/test-c06-worker-sigkill-after-commit-liv-1045-worker-w2.log"
  },
  {
   "event": "spawn",
-  "name": "test-c06-worker-sigkill-after-commit-liv-bd84-coord-c",
-  "pid": 6194,
-  "ts_unix_ms": 1797216452805
+  "name": "test-c06-worker-sigkill-after-commit-liv-1045-coord-c",
+  "pid": 6661,
+  "ts_unix_ms": 1797216893256
  },
  {
   "event": "spawn",
-  "name": "test-c06-worker-sigkill-after-commit-liv-bd84-worker-w1",
-  "pid": 6195,
-  "ts_unix_ms": 1797216452806
+  "name": "test-c06-worker-sigkill-after-commit-liv-1045-worker-w1",
+  "pid": 6662,
+  "ts_unix_ms": 1797216893256
  },
  {
   "event": "signal",
-  "name": "test-c06-worker-sigkill-after-commit-liv-bd84-worker-w1",
-  "pid": 6195,
+  "name": "test-c06-worker-sigkill-after-commit-liv-1045-worker-w1",
+  "pid": 6662,
   "signal": 9,
   "returncode": -9,
-  "ts_unix_ms": 1797216453376
+  "ts_unix_ms": 1797216893826
  },
  {
   "event": "spawn",
-  "name": "test-c06-worker-sigkill-after-commit-liv-bd84-worker-w2",
-  "pid": 6196,
-  "ts_unix_ms": 1797216453604
+  "name": "test-c06-worker-sigkill-after-commit-liv-1045-worker-w2",
+  "pid": 6663,
+  "ts_unix_ms": 1797216894053
  }
 ]

@@ -136,7 +136,9 @@ def main() -> None:
     args = ap.parse_args()
     import uvicorn
 
-    uvicorn.run(build_app(args.host), host=args.host, port=args.port, log_level="warning")
+    from orchestrator.wire import WireCapture
+
+    uvicorn.run(WireCapture(build_app(args.host), "mcp"), host=args.host, port=args.port, log_level="warning")
 
 
 if __name__ == "__main__":

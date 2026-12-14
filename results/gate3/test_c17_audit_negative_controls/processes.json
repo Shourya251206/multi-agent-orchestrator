@@ -1,40 +1,40 @@
 [
  {
-  "name": "test-c17-audit-negative-controls-6067-coord-c",
-  "pid": 6235,
+  "name": "test-c17-audit-negative-controls-a13a-coord-c",
+  "pid": 6701,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-c17-audit-negative-controls-6067"
+   "test-c17-audit-negative-controls-a13a"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c17-audit-negative-controls-6067-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-c17-audit-negative-controls-a13a-coord-c.log"
  },
  {
-  "name": "test-c17-audit-negative-controls-6067-worker-w1",
-  "pid": 6236,
+  "name": "test-c17-audit-negative-controls-a13a-worker-w1",
+  "pid": 6702,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-c17-audit-negative-controls-6067",
+   "test-c17-audit-negative-controls-a13a",
    "--worker-id",
-   "test-c17-audit-negative-controls-6067-w1"
+   "test-c17-audit-negative-controls-a13a-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-c17-audit-negative-controls-6067-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-c17-audit-negative-controls-a13a-worker-w1.log"
  },
  {
   "event": "spawn",
-  "name": "test-c17-audit-negative-controls-6067-coord-c",
-  "pid": 6235,
-  "ts_unix_ms": 1797216472762
+  "name": "test-c17-audit-negative-controls-a13a-coord-c",
+  "pid": 6701,
+  "ts_unix_ms": 1797216913705
  },
  {
   "event": "spawn",
-  "name": "test-c17-audit-negative-controls-6067-worker-w1",
-  "pid": 6236,
-  "ts_unix_ms": 1797216472762
+  "name": "test-c17-audit-negative-controls-a13a-worker-w1",
+  "pid": 6702,
+  "ts_unix_ms": 1797216913705
  }
 ]

@@ -1,221 +1,221 @@
 {
- "namespace": "test-permanent-invalid-result-fails-with-a995",
- "prefix": "mao:test-permanent-invalid-result-fails-with-a995",
+ "namespace": "test-permanent-invalid-result-fails-with-12e0",
+ "prefix": "mao:test-permanent-invalid-result-fails-with-12e0",
  "jobs": {
-  "test-permanent-invalid-result-fails-with-a995-r:planner:0": {
-   "owner": "",
-   "attempt_count": "1",
-   "claimed_at_ms": "1797216479160",
-   "committed_attempt": "1",
-   "role": "planner",
-   "deps": "[]",
-   "id": "test-permanent-invalid-result-fails-with-a995-r:planner:0",
-   "lease_until_ms": "0",
-   "next_run_at_ms": "1797216478704",
-   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+  "test-permanent-invalid-result-fails-with-12e0-r:coder:0": {
+   "state": "failed",
+   "payload_hash": "005d2d83e9ec8ba719fd06488f72ef0b7f146f85f06ce7a4fd73d467ee3849b4",
    "max_attempts": "3",
-   "payload_hash": "655e329866a9bcaafc1c1a00cb31e104f7109cfee60859c8ba2594d1bddb24db",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
-   "completed_at_ms": "1797216479179",
-   "payload": "{\"deps\":[],\"job_id\":\"test-permanent-invalid-result-fails-with-a995-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-permanent-invalid-result-fails-with-a995-r\"}",
    "token": "",
-   "created_at_ms": "1797216478704",
-   "updated_at_ms": "1797216479179",
-   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
-   "state": "completed",
-   "committed_token": "77449a6ee9dff56648e1025d1a4df290"
-  },
-  "test-permanent-invalid-result-fails-with-a995-r:researcher:0": {
-   "owner": "",
+   "claimed_at_ms": "1797216920132",
    "attempt_count": "1",
-   "claimed_at_ms": "1797216479181",
-   "committed_attempt": "1",
-   "role": "researcher",
-   "deps": "[\"test-permanent-invalid-result-fails-with-a995-r:planner:0\"]",
-   "id": "test-permanent-invalid-result-fails-with-a995-r:researcher:0",
-   "lease_until_ms": "0",
-   "next_run_at_ms": "1797216479181",
-   "result_hash": "8598cae656f7acce95fbd99bc9807827bc3d5e193ad98e6f322f3e4f236a67b7",
-   "max_attempts": "3",
-   "payload_hash": "ef6dbe336ee2252275fe369c6c3d1ab8eb3379067af61aa4112c0da13b12df9b",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
-   "completed_at_ms": "1797216479242",
-   "payload": "{\"deps\":[\"test-permanent-invalid-result-fails-with-a995-r:planner:0\"],\"job_id\":\"test-permanent-invalid-result-fails-with-a995-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-permanent-invalid-result-fails-with-a995-r\"}",
-   "token": "",
-   "created_at_ms": "1797216479181",
-   "updated_at_ms": "1797216479242",
-   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":8.3,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.7,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":2,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.9,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}",
-   "state": "completed",
-   "committed_token": "b4eb928a89791ef3496cd50e737fe7fd"
-  },
-  "test-permanent-invalid-result-fails-with-a995-r:coder:0": {
+   "payload": "{\"deps\":[\"test-permanent-invalid-result-fails-with-12e0-r:planner:0\",\"test-permanent-invalid-result-fails-with-12e0-r:researcher:0\"],\"job_id\":\"test-permanent-invalid-result-fails-with-12e0-r:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"test-permanent-invalid-result-fails-with-12e0-r\"}",
    "owner": "",
-   "attempt_count": "1",
-   "claimed_at_ms": "1797216479244",
+   "created_at_ms": "1797216920132",
    "role": "coder",
-   "failed_at_ms": "1797216479254",
-   "deps": "[\"test-permanent-invalid-result-fails-with-a995-r:planner:0\", \"test-permanent-invalid-result-fails-with-a995-r:researcher:0\"]",
-   "id": "test-permanent-invalid-result-fails-with-a995-r:coder:0",
-   "lease_until_ms": "0",
-   "next_run_at_ms": "1797216479244",
-   "last_error_detail": "10 validation errors for CandidateOutput\ntask_id\n  Field required [type=missing, input_value={'unexpected': 'shape', 'injected': True}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nrevision\n  Field required [type=missing, input_value={'unexpected': 's",
-   "max_attempts": "3",
-   "payload_hash": "b7902e555081c6633b433dce191609e27eb600b443cd6ce966d2ff6ec84acec6",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
-   "payload": "{\"deps\":[\"test-permanent-invalid-result-fails-with-a995-r:planner:0\",\"test-permanent-invalid-result-fails-with-a995-r:researcher:0\"],\"job_id\":\"test-permanent-invalid-result-fails-with-a995-r:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"test-permanent-invalid-result-fails-with-a995-r\"}",
-   "token": "",
-   "created_at_ms": "1797216479244",
-   "last_error_code": "malformed_result",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
+   "next_run_at_ms": "1797216920132",
+   "failed_at_ms": "1797216920141",
    "failure_reason": "permanent:malformed_result",
-   "updated_at_ms": "1797216479254",
-   "state": "failed"
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216920141",
+   "id": "test-permanent-invalid-result-fails-with-12e0-r:coder:0",
+   "last_error_code": "malformed_result",
+   "last_error_detail": "10 validation errors for CandidateOutput\ntask_id\n  Field required [type=missing, input_value={'injected': True, 'unexpected': 'shape'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nrevision\n  Field required [type=missing, input_value={'injected': True",
+   "deps": "[\"test-permanent-invalid-result-fails-with-12e0-r:planner:0\", \"test-permanent-invalid-result-fails-with-12e0-r:researcher:0\"]"
+  },
+  "test-permanent-invalid-result-fails-with-12e0-r:researcher:0": {
+   "payload_hash": "cbf4c6c4f45072b93f94f7f55b95c2cf7e805184d254e8e457c45d7842af9413",
+   "max_attempts": "3",
+   "token": "",
+   "claimed_at_ms": "1797216920071",
+   "attempt_count": "1",
+   "payload": "{\"deps\":[\"test-permanent-invalid-result-fails-with-12e0-r:planner:0\"],\"job_id\":\"test-permanent-invalid-result-fails-with-12e0-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-permanent-invalid-result-fails-with-12e0-r\"}",
+   "owner": "",
+   "created_at_ms": "1797216920071",
+   "role": "researcher",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
+   "next_run_at_ms": "1797216920071",
+   "completed_at_ms": "1797216920130",
+   "lease_until_ms": "0",
+   "committed_attempt": "1",
+   "committed_token": "fa40b41b847b55c079c86dcad4d3863a",
+   "result_hash": "46987f93705641a9dd9c57faca31a2948502793d0e70fbdb991d42aa039c9082",
+   "updated_at_ms": "1797216920130",
+   "id": "test-permanent-invalid-result-fails-with-12e0-r:researcher:0",
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":6.8,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.5,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":2.3,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":2,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}",
+   "deps": "[\"test-permanent-invalid-result-fails-with-12e0-r:planner:0\"]",
+   "state": "completed"
+  },
+  "test-permanent-invalid-result-fails-with-12e0-r:planner:0": {
+   "payload_hash": "47550714ff16056855e91a393925f8b67ae9a72a7fcacb05d71bf6aada7e0e22",
+   "max_attempts": "3",
+   "token": "",
+   "claimed_at_ms": "1797216920051",
+   "attempt_count": "1",
+   "payload": "{\"deps\":[],\"job_id\":\"test-permanent-invalid-result-fails-with-12e0-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-permanent-invalid-result-fails-with-12e0-r\"}",
+   "owner": "",
+   "created_at_ms": "1797216919610",
+   "role": "planner",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
+   "next_run_at_ms": "1797216919610",
+   "completed_at_ms": "1797216920070",
+   "lease_until_ms": "0",
+   "committed_attempt": "1",
+   "committed_token": "45ee16c475ffe48fe7579447f2594442",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "updated_at_ms": "1797216920070",
+   "id": "test-permanent-invalid-result-fails-with-12e0-r:planner:0",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
+   "deps": "[]",
+   "state": "completed"
   }
  },
  "runs": {
-  "test-permanent-invalid-result-fails-with-a995-r": {
-   "created_at_ms": "1797216478704",
-   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
-   "reason": "job_failed:test-permanent-invalid-result-fails-with-a995-r:coder:0:permanent:malformed_result",
-   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
-   "final_job_id": "test-permanent-invalid-result-fails-with-a995-r:coder:0",
-   "updated_at_ms": "1797216479485",
+  "test-permanent-invalid-result-fails-with-12e0-r": {
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "status": "failed",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "final_job_id": "test-permanent-invalid-result-fails-with-12e0-r:coder:0",
+   "reason": "job_failed:test-permanent-invalid-result-fails-with-12e0-r:coder:0:permanent:malformed_result",
+   "updated_at_ms": "1797216920395",
+   "finished_at_ms": "1797216920395",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
    "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
-   "finished_at_ms": "1797216479485"
+   "created_at_ms": "1797216919610"
   }
  },
  "indexes": {
-  "failed": {
-   "test-permanent-invalid-result-fails-with-a995-r:coder:0": 1797216479254
-  },
   "runs": [
-   "test-permanent-invalid-result-fails-with-a995-r"
-  ]
+   "test-permanent-invalid-result-fails-with-12e0-r"
+  ],
+  "failed": {
+   "test-permanent-invalid-result-fails-with-12e0-r:coder:0": 1797216920141
+  }
  },
  "run_jobs": {
-  "test-permanent-invalid-result-fails-with-a995-r": [
-   "test-permanent-invalid-result-fails-with-a995-r:coder:0",
-   "test-permanent-invalid-result-fails-with-a995-r:planner:0",
-   "test-permanent-invalid-result-fails-with-a995-r:researcher:0"
+  "test-permanent-invalid-result-fails-with-12e0-r": [
+   "test-permanent-invalid-result-fails-with-12e0-r:coder:0",
+   "test-permanent-invalid-result-fails-with-12e0-r:planner:0",
+   "test-permanent-invalid-result-fails-with-12e0-r:researcher:0"
   ]
  },
  "events": [
   {
    "type": "run_created",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
-   "ts_ms": "1797216478704",
-   "stream_id": "1797216478704-0"
+   "ts_ms": "1797216919610",
+   "stream_id": "1797216919610-0"
   },
   {
    "type": "registered",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:planner:0",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:planner:0",
    "role": "planner",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "state": "pending",
-   "payload_hash": "655e329866a9bcaafc1c1a00cb31e104f7109cfee60859c8ba2594d1bddb24db",
-   "ts_ms": "1797216478704",
-   "stream_id": "1797216478704-1"
+   "payload_hash": "47550714ff16056855e91a393925f8b67ae9a72a7fcacb05d71bf6aada7e0e22",
+   "ts_ms": "1797216919610",
+   "stream_id": "1797216919610-1"
   },
   {
    "type": "claimed",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:planner:0",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:planner:0",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "attempt": "1",
-   "owner": "test-permanent-invalid-result-fails-with-a995-w1",
-   "token_digest": "da72e0417334",
-   "lease_until_ms": "1797216480660",
+   "owner": "test-permanent-invalid-result-fails-with-12e0-w1",
+   "token_digest": "45efdec8e0e3",
+   "lease_until_ms": "1797216921551",
    "state": "running",
-   "ts_ms": "1797216479160",
-   "stream_id": "1797216479160-0"
+   "ts_ms": "1797216920051",
+   "stream_id": "1797216920052-0"
   },
   {
    "type": "committed",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:planner:0",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:planner:0",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "attempt": "1",
    "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
-   "token_digest": "da72e0417334",
+   "token_digest": "45efdec8e0e3",
    "state": "completed",
-   "ts_ms": "1797216479179",
-   "stream_id": "1797216479179-0"
+   "ts_ms": "1797216920070",
+   "stream_id": "1797216920070-0"
   },
   {
    "type": "registered",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:researcher:0",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:researcher:0",
    "role": "researcher",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "state": "pending",
-   "payload_hash": "ef6dbe336ee2252275fe369c6c3d1ab8eb3379067af61aa4112c0da13b12df9b",
-   "ts_ms": "1797216479181",
-   "stream_id": "1797216479181-0"
+   "payload_hash": "cbf4c6c4f45072b93f94f7f55b95c2cf7e805184d254e8e457c45d7842af9413",
+   "ts_ms": "1797216920071",
+   "stream_id": "1797216920071-0"
   },
   {
    "type": "claimed",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:researcher:0",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:researcher:0",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "attempt": "1",
-   "owner": "test-permanent-invalid-result-fails-with-a995-w1",
-   "token_digest": "fe5094cf6905",
-   "lease_until_ms": "1797216480681",
+   "owner": "test-permanent-invalid-result-fails-with-12e0-w1",
+   "token_digest": "e8d7753bbd3b",
+   "lease_until_ms": "1797216921571",
    "state": "running",
-   "ts_ms": "1797216479181",
-   "stream_id": "1797216479181-1"
+   "ts_ms": "1797216920071",
+   "stream_id": "1797216920071-1"
   },
   {
    "type": "committed",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:researcher:0",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:researcher:0",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "attempt": "1",
-   "result_hash": "8598cae656f7acce95fbd99bc9807827bc3d5e193ad98e6f322f3e4f236a67b7",
-   "token_digest": "fe5094cf6905",
+   "result_hash": "46987f93705641a9dd9c57faca31a2948502793d0e70fbdb991d42aa039c9082",
+   "token_digest": "e8d7753bbd3b",
    "state": "completed",
-   "ts_ms": "1797216479242",
-   "stream_id": "1797216479242-0"
+   "ts_ms": "1797216920130",
+   "stream_id": "1797216920130-0"
   },
   {
    "type": "registered",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:coder:0",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:coder:0",
    "role": "coder",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "state": "pending",
-   "payload_hash": "b7902e555081c6633b433dce191609e27eb600b443cd6ce966d2ff6ec84acec6",
-   "ts_ms": "1797216479244",
-   "stream_id": "1797216479244-0"
+   "payload_hash": "005d2d83e9ec8ba719fd06488f72ef0b7f146f85f06ce7a4fd73d467ee3849b4",
+   "ts_ms": "1797216920132",
+   "stream_id": "1797216920132-0"
   },
   {
    "type": "claimed",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:coder:0",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:coder:0",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "attempt": "1",
-   "owner": "test-permanent-invalid-result-fails-with-a995-w1",
-   "token_digest": "fef44a2cd43a",
-   "lease_until_ms": "1797216480744",
+   "owner": "test-permanent-invalid-result-fails-with-12e0-w1",
+   "token_digest": "7f830c04caa9",
+   "lease_until_ms": "1797216921632",
    "state": "running",
-   "ts_ms": "1797216479244",
-   "stream_id": "1797216479244-1"
+   "ts_ms": "1797216920132",
+   "stream_id": "1797216920132-1"
   },
   {
    "type": "failed",
-   "job_id": "test-permanent-invalid-result-fails-with-a995-r:coder:0",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "job_id": "test-permanent-invalid-result-fails-with-12e0-r:coder:0",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "attempt": "1",
    "reason": "permanent:malformed_result",
    "error_class": "permanent",
    "error_code": "malformed_result",
    "state": "failed",
-   "ts_ms": "1797216479254",
-   "stream_id": "1797216479254-0"
+   "ts_ms": "1797216920141",
+   "stream_id": "1797216920141-0"
   },
   {
    "type": "run_finished",
-   "run_id": "test-permanent-invalid-result-fails-with-a995-r",
+   "run_id": "test-permanent-invalid-result-fails-with-12e0-r",
    "status": "failed",
-   "reason": "job_failed:test-permanent-invalid-result-fails-with-a995-r:coder:0:permanent:malformed_result",
-   "final_job_id": "test-permanent-invalid-result-fails-with-a995-r:coder:0",
-   "ts_ms": "1797216479485",
-   "stream_id": "1797216479485-0"
+   "reason": "job_failed:test-permanent-invalid-result-fails-with-12e0-r:coder:0:permanent:malformed_result",
+   "final_job_id": "test-permanent-invalid-result-fails-with-12e0-r:coder:0",
+   "ts_ms": "1797216920395",
+   "stream_id": "1797216920395-0"
   }
  ]
 }

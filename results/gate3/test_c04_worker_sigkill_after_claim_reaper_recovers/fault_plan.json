@@ -1,9 +1,9 @@
 {
  "entries": {
-  "test-c04-worker-sigkill-after-claim-reap-d498-r:coder:0|1|worker.after_claim": {
+  "test-c04-worker-sigkill-after-claim-reap-73a9-r:coder:0|1|worker.after_claim": {
    "action": "barrier"
   }
  },
- "name": "test-c04-worker-sigkill-after-claim-reap-d498-kill-after-claim",
+ "name": "test-c04-worker-sigkill-after-claim-reap-73a9-kill-after-claim",
  "seed": 0
 }

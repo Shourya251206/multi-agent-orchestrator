@@ -1,1 +1,1 @@
-{"a2a_task_id": "125ebf3f-23a0-48d2-a66b-43e50c249bf7", "action": "hang", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "test-c02-hung-agent-timeout-then-retry-s-adbf-r:researcher:0", "pid": 6179, "ts_unix_ms": 1797216443248}
+{"a2a_task_id": "e6b96c7d-f388-4fb4-9d25-3e12d662faa4", "action": "hang", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "test-c02-hung-agent-timeout-then-retry-s-de45-r:researcher:0", "pid": 6646, "ts_unix_ms": 1797216883733}
