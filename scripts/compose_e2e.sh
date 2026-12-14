@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # Bring the full stack up under Docker Compose, run two workflows (clean + one revision), audit, tear down.
 set -uo pipefail
+# NOTE: removes the local mao:local image and the compose volume of project 'mao' (both created by this repo).
 cd "$(dirname "$0")/.."
 out=results/${1:-gate2}/compose
 mkdir -p "$out"
-docker build -q -t mao:local . >/dev/null
+# Build from THIS checkout (downloads pinned wheels first). A build failure must fail the run: an earlier
+# version ignored it and silently reused a stale image (bug #5, found by the clean-checkout verification).
+docker image rm -f mao:local >/dev/null 2>&1 || true
+if ! scripts/build_images.sh > "$out/build.log" 2>&1; then echo "image build FAILED (see $out/build.log)"; exit 1; fi
+echo "image=$(docker image inspect mao:local --format '{{.Id}}')" | tee "$out/image.txt"
 docker compose up -d --wait 2>&1 | tail -2
 docker compose ps --format '{{.Service}} {{.Name}} {{.Status}}' > "$out/ps.txt"
 docker compose run --rm cli submit --namespace compose --task dev-001 --run-id compose-dev-001 > "$out/submit1.json"
