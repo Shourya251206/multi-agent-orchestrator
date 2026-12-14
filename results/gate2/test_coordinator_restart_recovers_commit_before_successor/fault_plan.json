@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "test-coordinator-restart-recovers-commit-b4b5-r:planner:0|1|worker.after_commit": {
+   "action": "barrier"
+  }
+ },
+ "name": "test-coordinator-restart-recovers-commit-b4b5-after-commit",
+ "seed": 0
+}

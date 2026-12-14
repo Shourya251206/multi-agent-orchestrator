@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "violations": [],
+ "job_states": {
+  "failed": 1,
+  "completed": 1
+ },
+ "jobs": 2,
+ "commit_events": 1,
+ "duplicate_authoritative_commits": 0,
+ "stale_or_expired_commit_rejections": 0,
+ "lost_registered_jobs": [],
+ "nonterminal_jobs": [],
+ "runs": {
+  "test-agent-rejects-permanent-input-f4ed-r": {
+   "status": "failed",
+   "reason": "job_failed:test-agent-rejects-permanent-input-f4ed-r:researcher:0:permanent:agent_rejected",
+   "jobs": 2,
+   "nonterminal": []
+  }
+ }
+}

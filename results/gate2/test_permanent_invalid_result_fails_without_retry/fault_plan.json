@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "test-permanent-invalid-result-fails-with-21b8-r:coder:0|1|agent.on_request": {
+   "action": "malformed_result"
+  }
+ },
+ "name": "test-permanent-invalid-result-fails-with-21b8-malformed",
+ "seed": 0
+}

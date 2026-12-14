@@ -1,0 +1,60 @@
+[
+ {
+  "name": "test-two-concurrent-submissions-3faf-coord-c",
+  "pid": 5810,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-two-concurrent-submissions-3faf"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-3faf-coord-c.log"
+ },
+ {
+  "name": "test-two-concurrent-submissions-3faf-worker-w1",
+  "pid": 5811,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-two-concurrent-submissions-3faf",
+   "--worker-id",
+   "test-two-concurrent-submissions-3faf-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-3faf-worker-w1.log"
+ },
+ {
+  "name": "test-two-concurrent-submissions-3faf-worker-w2",
+  "pid": 5812,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-two-concurrent-submissions-3faf",
+   "--worker-id",
+   "test-two-concurrent-submissions-3faf-w2"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-two-concurrent-submissions-3faf-worker-w2.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-two-concurrent-submissions-3faf-coord-c",
+  "pid": 5810,
+  "ts_unix_ms": 1797216087229
+ },
+ {
+  "event": "spawn",
+  "name": "test-two-concurrent-submissions-3faf-worker-w1",
+  "pid": 5811,
+  "ts_unix_ms": 1797216087229
+ },
+ {
+  "event": "spawn",
+  "name": "test-two-concurrent-submissions-3faf-worker-w2",
+  "pid": 5812,
+  "ts_unix_ms": 1797216087230
+ }
+]

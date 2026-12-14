@@ -1,0 +1,27 @@
+{
+ "ok": true,
+ "violations": [],
+ "job_states": {
+  "completed": 10
+ },
+ "jobs": 10,
+ "commit_events": 10,
+ "duplicate_authoritative_commits": 0,
+ "stale_or_expired_commit_rejections": 0,
+ "lost_registered_jobs": [],
+ "nonterminal_jobs": [],
+ "runs": {
+  "compose-dev-001": {
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "jobs": 4,
+   "nonterminal": []
+  },
+  "compose-dev-002": {
+   "status": "succeeded",
+   "reason": "accepted_at_revision:1",
+   "jobs": 6,
+   "nonterminal": []
+  }
+ }
+}

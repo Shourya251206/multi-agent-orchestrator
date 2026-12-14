@@ -1,0 +1,9 @@
+coder mao-coder-1 Up 6 seconds (healthy)
+coordinator mao-coordinator-1 Up 3 seconds
+mcp mao-mcp-1 Up 6 seconds (healthy)
+planner mao-planner-1 Up 6 seconds (healthy)
+redis mao-redis-1 Up 6 seconds (healthy)
+researcher mao-researcher-1 Up 3 seconds (healthy)
+verifier mao-verifier-1 Up 3 seconds (healthy)
+worker mao-worker-1 Up Less than a second
+worker mao-worker-2 Up Less than a second

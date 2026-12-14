@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "violations": [],
+ "job_states": {
+  "completed": 8
+ },
+ "jobs": 8,
+ "commit_events": 8,
+ "duplicate_authoritative_commits": 0,
+ "stale_or_expired_commit_rejections": 0,
+ "lost_registered_jobs": [],
+ "nonterminal_jobs": [],
+ "runs": {
+  "test-revision-cap-terminates-run-bfb3-r": {
+   "status": "failed",
+   "reason": "revision_cap:2",
+   "jobs": 8,
+   "nonterminal": []
+  }
+ }
+}

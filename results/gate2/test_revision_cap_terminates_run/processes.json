@@ -1,0 +1,40 @@
+[
+ {
+  "name": "test-revision-cap-terminates-run-bfb3-coord-c",
+  "pid": 5815,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-revision-cap-terminates-run-bfb3"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-revision-cap-terminates-run-bfb3-coord-c.log"
+ },
+ {
+  "name": "test-revision-cap-terminates-run-bfb3-worker-w1",
+  "pid": 5816,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-revision-cap-terminates-run-bfb3",
+   "--worker-id",
+   "test-revision-cap-terminates-run-bfb3-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-revision-cap-terminates-run-bfb3-worker-w1.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-revision-cap-terminates-run-bfb3-coord-c",
+  "pid": 5815,
+  "ts_unix_ms": 1797216089297
+ },
+ {
+  "event": "spawn",
+  "name": "test-revision-cap-terminates-run-bfb3-worker-w1",
+  "pid": 5816,
+  "ts_unix_ms": 1797216089298
+ }
+]

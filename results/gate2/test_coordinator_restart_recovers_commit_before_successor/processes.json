@@ -1,0 +1,68 @@
+[
+ {
+  "name": "test-coordinator-restart-recovers-commit-b4b5-worker-w1",
+  "pid": 5823,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-coordinator-restart-recovers-commit-b4b5",
+   "--worker-id",
+   "test-coordinator-restart-recovers-commit-b4b5-w1"
+  ],
+  "returncode": -9,
+  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-b4b5-worker-w1.log"
+ },
+ {
+  "name": "test-coordinator-restart-recovers-commit-b4b5-coord-restarted",
+  "pid": 5824,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-coordinator-restart-recovers-commit-b4b5"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-b4b5-coord-restarted.log"
+ },
+ {
+  "name": "test-coordinator-restart-recovers-commit-b4b5-worker-w2",
+  "pid": 5825,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-coordinator-restart-recovers-commit-b4b5",
+   "--worker-id",
+   "test-coordinator-restart-recovers-commit-b4b5-w2"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-coordinator-restart-recovers-commit-b4b5-worker-w2.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-coordinator-restart-recovers-commit-b4b5-worker-w1",
+  "pid": 5823,
+  "ts_unix_ms": 1797216093990
+ },
+ {
+  "event": "signal",
+  "name": "test-coordinator-restart-recovers-commit-b4b5-worker-w1",
+  "pid": 5823,
+  "signal": 9,
+  "returncode": -9,
+  "ts_unix_ms": 1797216094499
+ },
+ {
+  "event": "spawn",
+  "name": "test-coordinator-restart-recovers-commit-b4b5-coord-restarted",
+  "pid": 5824,
+  "ts_unix_ms": 1797216095001
+ },
+ {
+  "event": "spawn",
+  "name": "test-coordinator-restart-recovers-commit-b4b5-worker-w2",
+  "pid": 5825,
+  "ts_unix_ms": 1797216095185
+ }
+]

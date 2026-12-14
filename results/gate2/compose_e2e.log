@@ -1,0 +1,39 @@
+# cmd: scripts/compose_e2e.sh gate2
+# start_utc: 2026-12-14T02:41:01Z
+# git_sha: b9ed504
+ Container mao-mcp-1 Healthy 
+ Container mao-verifier-1 Healthy 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-4778c9b2902e Creating 
+ Container mao-cli-run-4778c9b2902e Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-4d3153efbafd Creating 
+ Container mao-cli-run-4d3153efbafd Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-8adf4b5cb262 Creating 
+ Container mao-cli-run-8adf4b5cb262 Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-8f35c7657d48 Creating 
+ Container mao-cli-run-8f35c7657d48 Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-eb5b403b74fd Creating 
+ Container mao-cli-run-eb5b403b74fd Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-8da23e102e20 Creating 
+ Container mao-cli-run-8da23e102e20 Created 
+ Network mao_mao Removed 
+wait1=0 wait2=0 audit=0
+# end_utc: 2026-12-14T02:41:17Z
+# exit_code: 0

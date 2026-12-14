@@ -111,3 +111,28 @@ def test_mcp_tool_bounds():
     with pytest.raises(Exception):
         ts.get_reference("REF-1")
     assert ts.search_reference("capped exponential backoff", 2)["ids"][0] == "REF-001"
+
+
+def test_gemini_backend_refuses_without_explicit_budget(monkeypatch):
+    """No credentials/model/budget -> refuses before importing google-genai or touching the network."""
+    import sys
+
+    from orchestrator.backends.gemini import GeminiBackend
+
+    for k in ("GEMINI_API_KEY", "MAO_GEMINI_MODEL", "MAO_GEMINI_MAX_CALLS"):
+        monkeypatch.delenv(k, raising=False)
+    sys.modules.pop("google.genai", None)
+    with pytest.raises(RuntimeError, match="explicit, approved budget"):
+        GeminiBackend()
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy-not-a-key")
+    monkeypatch.setenv("MAO_GEMINI_MODEL", "some-model")
+    with pytest.raises(RuntimeError):
+        GeminiBackend()  # MAX_CALLS still 0
+    assert "google.genai" not in sys.modules
+
+
+def test_make_backend_default_is_scripted(monkeypatch):
+    from orchestrator.agents.common import make_backend
+
+    monkeypatch.delenv("MAO_BACKEND", raising=False)
+    assert make_backend().name == "scripted"

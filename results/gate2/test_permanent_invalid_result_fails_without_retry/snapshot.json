@@ -1,0 +1,221 @@
+{
+ "namespace": "test-permanent-invalid-result-fails-with-21b8",
+ "prefix": "mao:test-permanent-invalid-result-fails-with-21b8",
+ "jobs": {
+  "test-permanent-invalid-result-fails-with-21b8-r:researcher:0": {
+   "result_hash": "ff02b856dbd973b1947ff94674d967af762c60d885eee4d209672602b677f44b",
+   "completed_at_ms": "1797216091533",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "payload_hash": "a33ff9b9e736ec878bf279207fe0b8bc6f3600c3093139fc709516ef373a1454",
+   "owner": "",
+   "id": "test-permanent-invalid-result-fails-with-21b8-r:researcher:0",
+   "state": "completed",
+   "token": "",
+   "next_run_at_ms": "1797216091476",
+   "max_attempts": "3",
+   "role": "researcher",
+   "payload": "{\"deps\":[\"test-permanent-invalid-result-fails-with-21b8-r:planner:0\"],\"job_id\":\"test-permanent-invalid-result-fails-with-21b8-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-permanent-invalid-result-fails-with-21b8-r\"}",
+   "deps": "[\"test-permanent-invalid-result-fails-with-21b8-r:planner:0\"]",
+   "lease_until_ms": "0",
+   "attempt_count": "1",
+   "updated_at_ms": "1797216091533",
+   "claimed_at_ms": "1797216091476",
+   "committed_attempt": "1",
+   "committed_token": "8132442ed7ab61aa5dde350548c2fbd0",
+   "created_at_ms": "1797216091476",
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":6,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.2,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":1.6,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.5,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}"
+  },
+  "test-permanent-invalid-result-fails-with-21b8-r:coder:0": {
+   "created_at_ms": "1797216091534",
+   "last_error_detail": "10 validation errors for CandidateOutput\ntask_id\n  Field required [type=missing, input_value={'injected': True, 'unexpected': 'shape'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nrevision\n  Field required [type=missing, input_value={'injected': True",
+   "failure_reason": "permanent:malformed_result",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "payload_hash": "1e71a971f3fad2035af38759c002219881c3490ae411eaa08948a572a3b72a29",
+   "owner": "",
+   "id": "test-permanent-invalid-result-fails-with-21b8-r:coder:0",
+   "state": "failed",
+   "token": "",
+   "failed_at_ms": "1797216091544",
+   "next_run_at_ms": "1797216091534",
+   "max_attempts": "3",
+   "role": "coder",
+   "payload": "{\"deps\":[\"test-permanent-invalid-result-fails-with-21b8-r:planner:0\",\"test-permanent-invalid-result-fails-with-21b8-r:researcher:0\"],\"job_id\":\"test-permanent-invalid-result-fails-with-21b8-r:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"test-permanent-invalid-result-fails-with-21b8-r\"}",
+   "deps": "[\"test-permanent-invalid-result-fails-with-21b8-r:planner:0\", \"test-permanent-invalid-result-fails-with-21b8-r:researcher:0\"]",
+   "lease_until_ms": "0",
+   "attempt_count": "1",
+   "updated_at_ms": "1797216091544",
+   "claimed_at_ms": "1797216091534",
+   "last_error_code": "malformed_result"
+  },
+  "test-permanent-invalid-result-fails-with-21b8-r:planner:0": {
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "completed_at_ms": "1797216091475",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "payload_hash": "1e43daa5b835774e01ada40d947110fdb3e2c8fff449863f0e985421f4ebc88e",
+   "owner": "",
+   "id": "test-permanent-invalid-result-fails-with-21b8-r:planner:0",
+   "state": "completed",
+   "token": "",
+   "next_run_at_ms": "1797216090997",
+   "max_attempts": "3",
+   "role": "planner",
+   "payload": "{\"deps\":[],\"job_id\":\"test-permanent-invalid-result-fails-with-21b8-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-permanent-invalid-result-fails-with-21b8-r\"}",
+   "deps": "[]",
+   "lease_until_ms": "0",
+   "attempt_count": "1",
+   "updated_at_ms": "1797216091475",
+   "claimed_at_ms": "1797216091456",
+   "committed_attempt": "1",
+   "committed_token": "64068c5f94f87d363ea06ca5b4be484b",
+   "created_at_ms": "1797216090997",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}"
+  }
+ },
+ "runs": {
+  "test-permanent-invalid-result-fails-with-21b8-r": {
+   "reason": "job_failed:test-permanent-invalid-result-fails-with-21b8-r:coder:0:permanent:malformed_result",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "created_at_ms": "1797216090996",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "finished_at_ms": "1797216091766",
+   "status": "failed",
+   "final_job_id": "test-permanent-invalid-result-fails-with-21b8-r:coder:0",
+   "updated_at_ms": "1797216091766",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631"
+  }
+ },
+ "indexes": {
+  "failed": {
+   "test-permanent-invalid-result-fails-with-21b8-r:coder:0": 1797216091544
+  },
+  "runs": [
+   "test-permanent-invalid-result-fails-with-21b8-r"
+  ]
+ },
+ "run_jobs": {
+  "test-permanent-invalid-result-fails-with-21b8-r": [
+   "test-permanent-invalid-result-fails-with-21b8-r:coder:0",
+   "test-permanent-invalid-result-fails-with-21b8-r:planner:0",
+   "test-permanent-invalid-result-fails-with-21b8-r:researcher:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "ts_ms": "1797216090996",
+   "stream_id": "1797216090996-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:planner:0",
+   "role": "planner",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "state": "pending",
+   "payload_hash": "1e43daa5b835774e01ada40d947110fdb3e2c8fff449863f0e985421f4ebc88e",
+   "ts_ms": "1797216090997",
+   "stream_id": "1797216090997-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:planner:0",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "attempt": "1",
+   "owner": "test-permanent-invalid-result-fails-with-21b8-w1",
+   "token_digest": "d05e8e6b674a",
+   "lease_until_ms": "1797216092956",
+   "state": "running",
+   "ts_ms": "1797216091456",
+   "stream_id": "1797216091456-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:planner:0",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "attempt": "1",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "token_digest": "d05e8e6b674a",
+   "state": "completed",
+   "ts_ms": "1797216091475",
+   "stream_id": "1797216091475-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:researcher:0",
+   "role": "researcher",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "state": "pending",
+   "payload_hash": "a33ff9b9e736ec878bf279207fe0b8bc6f3600c3093139fc709516ef373a1454",
+   "ts_ms": "1797216091476",
+   "stream_id": "1797216091476-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:researcher:0",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "attempt": "1",
+   "owner": "test-permanent-invalid-result-fails-with-21b8-w1",
+   "token_digest": "7f5eec06415d",
+   "lease_until_ms": "1797216092976",
+   "state": "running",
+   "ts_ms": "1797216091476",
+   "stream_id": "1797216091476-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:researcher:0",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "attempt": "1",
+   "result_hash": "ff02b856dbd973b1947ff94674d967af762c60d885eee4d209672602b677f44b",
+   "token_digest": "7f5eec06415d",
+   "state": "completed",
+   "ts_ms": "1797216091533",
+   "stream_id": "1797216091533-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:coder:0",
+   "role": "coder",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "state": "pending",
+   "payload_hash": "1e71a971f3fad2035af38759c002219881c3490ae411eaa08948a572a3b72a29",
+   "ts_ms": "1797216091534",
+   "stream_id": "1797216091534-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:coder:0",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "attempt": "1",
+   "owner": "test-permanent-invalid-result-fails-with-21b8-w1",
+   "token_digest": "318e5f5b1640",
+   "lease_until_ms": "1797216093034",
+   "state": "running",
+   "ts_ms": "1797216091534",
+   "stream_id": "1797216091534-1"
+  },
+  {
+   "type": "failed",
+   "job_id": "test-permanent-invalid-result-fails-with-21b8-r:coder:0",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "attempt": "1",
+   "reason": "permanent:malformed_result",
+   "error_class": "permanent",
+   "error_code": "malformed_result",
+   "state": "failed",
+   "ts_ms": "1797216091544",
+   "stream_id": "1797216091544-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "test-permanent-invalid-result-fails-with-21b8-r",
+   "status": "failed",
+   "reason": "job_failed:test-permanent-invalid-result-fails-with-21b8-r:coder:0:permanent:malformed_result",
+   "final_job_id": "test-permanent-invalid-result-fails-with-21b8-r:coder:0",
+   "ts_ms": "1797216091766",
+   "stream_id": "1797216091766-0"
+  }
+ ]
+}

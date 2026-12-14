@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "violations": [],
+ "job_states": {
+  "completed": 2,
+  "failed": 1
+ },
+ "jobs": 3,
+ "commit_events": 2,
+ "duplicate_authoritative_commits": 0,
+ "stale_or_expired_commit_rejections": 0,
+ "lost_registered_jobs": [],
+ "nonterminal_jobs": [],
+ "runs": {
+  "test-permanent-invalid-result-fails-with-21b8-r": {
+   "status": "failed",
+   "reason": "job_failed:test-permanent-invalid-result-fails-with-21b8-r:coder:0:permanent:malformed_result",
+   "jobs": 3,
+   "nonterminal": []
+  }
+ }
+}

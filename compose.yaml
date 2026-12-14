@@ -67,6 +67,30 @@ services:
     environment: {<<: *appenv, HC_PORT: "8104"}
     depends_on: {mcp: {condition: service_healthy}}
 
+  coordinator:
+    <<: *app
+    command: ["python", "-m", "orchestrator.coordinator", "--namespace", "compose"]
+    depends_on:
+      redis: {condition: service_healthy}
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "orchestrator.worker", "--namespace", "compose"]
+    deploy: {replicas: 2}
+    depends_on:
+      redis: {condition: service_healthy}
+      planner: {condition: service_healthy}
+      researcher: {condition: service_healthy}
+      coder: {condition: service_healthy}
+      verifier: {condition: service_healthy}
+
+  cli:
+    <<: *app
+    profiles: ["cli"]
+    entrypoint: ["python", "-m", "orchestrator.cli"]
+    depends_on:
+      redis: {condition: service_healthy}
+
   smoke:
     <<: *app
     profiles: ["smoke"]

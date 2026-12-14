@@ -1,0 +1,275 @@
+{
+ "namespace": "test-clean-pipeline-all-roles-via-a2a-an-a688",
+ "prefix": "mao:test-clean-pipeline-all-roles-via-a2a-an-a688",
+ "jobs": {
+  "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0": {
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "completed_at_ms": "1797216086767",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "payload_hash": "0ca32a0277a7449a1cdfee18e0c8997c7c0bb732338b81e545765d9c8613c6c1",
+   "owner": "",
+   "id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0",
+   "state": "completed",
+   "token": "",
+   "next_run_at_ms": "1797216086756",
+   "max_attempts": "3",
+   "role": "coder",
+   "payload": "{\"deps\":[\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0\",\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0\"],\"job_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1\"}",
+   "deps": "[\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0\", \"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0\"]",
+   "lease_until_ms": "0",
+   "attempt_count": "1",
+   "updated_at_ms": "1797216086767",
+   "claimed_at_ms": "1797216086756",
+   "committed_attempt": "1",
+   "committed_token": "41d18d16e617029d37e69b7c1073646c",
+   "created_at_ms": "1797216086756",
+   "result": "{\"assumptions\":[\"attempt numbering starts at 1 for the first retry delay\",\"no jitter in table\"],\"backend\":\"scripted\",\"citations\":[\"REF-001\",\"REF-007\"],\"formula\":\"delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"revision\":0,\"table\":[{\"attempt\":1,\"delay_ms\":200},{\"attempt\":2,\"delay_ms\":400},{\"attempt\":3,\"delay_ms\":800},{\"attempt\":4,\"delay_ms\":1600},{\"attempt\":5,\"delay_ms\":2000},{\"attempt\":6,\"delay_ms\":2000}],\"task_id\":\"dev-001\"}"
+  },
+  "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0": {
+   "result_hash": "fef99e8c732f4622a846d94470dba29209f46197d4a52f6a12c6ce96f827b666",
+   "completed_at_ms": "1797216086754",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "payload_hash": "dec67ce464af5a703ba30d6520865d1bd5461270c7edbcd00b1cd12364315c00",
+   "owner": "",
+   "id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0",
+   "state": "completed",
+   "token": "",
+   "next_run_at_ms": "1797216086652",
+   "max_attempts": "3",
+   "role": "researcher",
+   "payload": "{\"deps\":[\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0\"],\"job_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1\"}",
+   "deps": "[\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0\"]",
+   "lease_until_ms": "0",
+   "attempt_count": "1",
+   "updated_at_ms": "1797216086754",
+   "claimed_at_ms": "1797216086653",
+   "committed_attempt": "1",
+   "committed_token": "859d1e58534f203096bac88e3bfb48f1",
+   "created_at_ms": "1797216086652",
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":33.4,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":3.4,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":2.2,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.8,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}"
+  },
+  "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0": {
+   "result_hash": "6f342ffdc9e27f0646f5cdc82b7be4e4c43bc614780d9bf07fe16786220564f3",
+   "completed_at_ms": "1797216086870",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "payload_hash": "38ff2497fb96613f8155497f01ee0638a0e436d62dddd8698ba213ad2b743be4",
+   "owner": "",
+   "id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0",
+   "state": "completed",
+   "token": "",
+   "next_run_at_ms": "1797216086768",
+   "max_attempts": "3",
+   "role": "verifier",
+   "payload": "{\"deps\":[\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0\",\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0\"],\"job_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0\",\"revision\":0,\"role\":\"verifier\",\"run_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1\"}",
+   "deps": "[\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0\", \"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0\"]",
+   "lease_until_ms": "0",
+   "attempt_count": "1",
+   "updated_at_ms": "1797216086870",
+   "claimed_at_ms": "1797216086768",
+   "committed_attempt": "1",
+   "committed_token": "b3a56533c9270867a9803cd096af13b4",
+   "created_at_ms": "1797216086768",
+   "result": "{\"accepted\":true,\"backend\":\"deterministic-rubric\",\"checks\":[{\"detail\":\"CandidateOutput valid\",\"name\":\"schema\",\"passed\":true},{\"detail\":\"artifact={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6} trusted={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6}\",\"name\":\"params_match_trusted\",\"passed\":true},{\"detail\":\"ok\",\"name\":\"table_matches_formula\",\"passed\":true},{\"detail\":\"cap=2000\",\"name\":\"cap_respected\",\"passed\":true},{\"detail\":\"unknown=[]\",\"name\":\"citations_exist\",\"passed\":true},{\"detail\":\"requires REF-001\",\"name\":\"cites_formula_reference\",\"passed\":true}],\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"artifact\\\": {\\\"assumptions\\\": [\\\"attempt numbering starts at 1 for the first retry delay\\\", \\\"no jitter in table\\\"], \\\"backend\",\"elapsed_ms\":37.4,\"event\":\"call_tool\",\"tool\":\"check_artifact\"}],\"revision\":0,\"rubric_id\":\"backoff-table:dev-001\"}"
+  },
+  "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0": {
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "completed_at_ms": "1797216086651",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "payload_hash": "f26bad48cfb34933372176c46a1150b8f95c12ac4a2f7876d36e01eea8f9e054",
+   "owner": "",
+   "id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0",
+   "state": "completed",
+   "token": "",
+   "next_run_at_ms": "1797216086166",
+   "max_attempts": "3",
+   "role": "planner",
+   "payload": "{\"deps\":[],\"job_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-clean-pipeline-all-roles-via-a2a-an-a688-r1\"}",
+   "deps": "[]",
+   "lease_until_ms": "0",
+   "attempt_count": "1",
+   "updated_at_ms": "1797216086651",
+   "claimed_at_ms": "1797216086630",
+   "committed_attempt": "1",
+   "committed_token": "6c844b95e016915895a5f6c50f39df2e",
+   "created_at_ms": "1797216086166",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}"
+  }
+ },
+ "runs": {
+  "test-clean-pipeline-all-roles-via-a2a-an-a688-r1": {
+   "reason": "accepted_at_revision:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "created_at_ms": "1797216086164",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "finished_at_ms": "1797216086872",
+   "status": "succeeded",
+   "final_job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0",
+   "updated_at_ms": "1797216086872",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "test-clean-pipeline-all-roles-via-a2a-an-a688-r1"
+  ]
+ },
+ "run_jobs": {
+  "test-clean-pipeline-all-roles-via-a2a-an-a688-r1": [
+   "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "ts_ms": "1797216086164",
+   "stream_id": "1797216086164-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0",
+   "role": "planner",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "state": "pending",
+   "payload_hash": "f26bad48cfb34933372176c46a1150b8f95c12ac4a2f7876d36e01eea8f9e054",
+   "ts_ms": "1797216086166",
+   "stream_id": "1797216086166-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "owner": "test-clean-pipeline-all-roles-via-a2a-an-a688-w1",
+   "token_digest": "28c5606c6c55",
+   "lease_until_ms": "1797216088130",
+   "state": "running",
+   "ts_ms": "1797216086630",
+   "stream_id": "1797216086631-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:planner:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "token_digest": "28c5606c6c55",
+   "state": "completed",
+   "ts_ms": "1797216086651",
+   "stream_id": "1797216086651-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0",
+   "role": "researcher",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "state": "pending",
+   "payload_hash": "dec67ce464af5a703ba30d6520865d1bd5461270c7edbcd00b1cd12364315c00",
+   "ts_ms": "1797216086652",
+   "stream_id": "1797216086652-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "owner": "test-clean-pipeline-all-roles-via-a2a-an-a688-w1",
+   "token_digest": "d37077ba2e81",
+   "lease_until_ms": "1797216088153",
+   "state": "running",
+   "ts_ms": "1797216086653",
+   "stream_id": "1797216086653-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:researcher:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "result_hash": "fef99e8c732f4622a846d94470dba29209f46197d4a52f6a12c6ce96f827b666",
+   "token_digest": "d37077ba2e81",
+   "state": "completed",
+   "ts_ms": "1797216086754",
+   "stream_id": "1797216086754-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0",
+   "role": "coder",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "state": "pending",
+   "payload_hash": "0ca32a0277a7449a1cdfee18e0c8997c7c0bb732338b81e545765d9c8613c6c1",
+   "ts_ms": "1797216086756",
+   "stream_id": "1797216086756-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "owner": "test-clean-pipeline-all-roles-via-a2a-an-a688-w1",
+   "token_digest": "c673ccf10105",
+   "lease_until_ms": "1797216088256",
+   "state": "running",
+   "ts_ms": "1797216086756",
+   "stream_id": "1797216086756-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:coder:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "token_digest": "c673ccf10105",
+   "state": "completed",
+   "ts_ms": "1797216086767",
+   "stream_id": "1797216086767-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0",
+   "role": "verifier",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "state": "pending",
+   "payload_hash": "38ff2497fb96613f8155497f01ee0638a0e436d62dddd8698ba213ad2b743be4",
+   "ts_ms": "1797216086768",
+   "stream_id": "1797216086768-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "owner": "test-clean-pipeline-all-roles-via-a2a-an-a688-w1",
+   "token_digest": "65c0fdecc38c",
+   "lease_until_ms": "1797216088268",
+   "state": "running",
+   "ts_ms": "1797216086768",
+   "stream_id": "1797216086768-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "attempt": "1",
+   "result_hash": "6f342ffdc9e27f0646f5cdc82b7be4e4c43bc614780d9bf07fe16786220564f3",
+   "token_digest": "65c0fdecc38c",
+   "state": "completed",
+   "ts_ms": "1797216086870",
+   "stream_id": "1797216086870-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1",
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "final_job_id": "test-clean-pipeline-all-roles-via-a2a-an-a688-r1:verifier:0",
+   "ts_ms": "1797216086872",
+   "stream_id": "1797216086872-0"
+  }
+ ]
+}

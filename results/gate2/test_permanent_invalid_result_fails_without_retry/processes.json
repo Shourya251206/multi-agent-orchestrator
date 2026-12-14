@@ -1,0 +1,40 @@
+[
+ {
+  "name": "test-permanent-invalid-result-fails-with-21b8-coord-c",
+  "pid": 5817,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-permanent-invalid-result-fails-with-21b8"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-permanent-invalid-result-fails-with-21b8-coord-c.log"
+ },
+ {
+  "name": "test-permanent-invalid-result-fails-with-21b8-worker-w1",
+  "pid": 5818,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-permanent-invalid-result-fails-with-21b8",
+   "--worker-id",
+   "test-permanent-invalid-result-fails-with-21b8-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-permanent-invalid-result-fails-with-21b8-worker-w1.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-permanent-invalid-result-fails-with-21b8-coord-c",
+  "pid": 5817,
+  "ts_unix_ms": 1797216090995
+ },
+ {
+  "event": "spawn",
+  "name": "test-permanent-invalid-result-fails-with-21b8-worker-w1",
+  "pid": 5818,
+  "ts_unix_ms": 1797216090995
+ }
+]

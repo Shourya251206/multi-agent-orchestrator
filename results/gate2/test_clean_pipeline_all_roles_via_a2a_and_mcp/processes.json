@@ -1,0 +1,60 @@
+[
+ {
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-coord-c",
+  "pid": 5805,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-a688-coord-c.log"
+ },
+ {
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w1",
+  "pid": 5806,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688",
+   "--worker-id",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w1.log"
+ },
+ {
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w2",
+  "pid": 5807,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688",
+   "--worker-id",
+   "test-clean-pipeline-all-roles-via-a2a-an-a688-w2"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w2.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-coord-c",
+  "pid": 5805,
+  "ts_unix_ms": 1797216086161
+ },
+ {
+  "event": "spawn",
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w1",
+  "pid": 5806,
+  "ts_unix_ms": 1797216086162
+ },
+ {
+  "event": "spawn",
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w2",
+  "pid": 5807,
+  "ts_unix_ms": 1797216086162
+ }
+]

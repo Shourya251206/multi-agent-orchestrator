@@ -1,0 +1,40 @@
+[
+ {
+  "name": "test-agent-rejects-permanent-input-f4ed-coord-c",
+  "pid": 5819,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-agent-rejects-permanent-input-f4ed"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-agent-rejects-permanent-input-f4ed-coord-c.log"
+ },
+ {
+  "name": "test-agent-rejects-permanent-input-f4ed-worker-w1",
+  "pid": 5820,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-agent-rejects-permanent-input-f4ed",
+   "--worker-id",
+   "test-agent-rejects-permanent-input-f4ed-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-agent-rejects-permanent-input-f4ed-worker-w1.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-agent-rejects-permanent-input-f4ed-coord-c",
+  "pid": 5819,
+  "ts_unix_ms": 1797216092044
+ },
+ {
+  "event": "spawn",
+  "name": "test-agent-rejects-permanent-input-f4ed-worker-w1",
+  "pid": 5820,
+  "ts_unix_ms": 1797216092044
+ }
+]

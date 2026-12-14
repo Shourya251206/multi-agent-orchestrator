@@ -1,0 +1,32 @@
+{
+ "run_id": "compose-dev-001",
+ "status": "succeeded",
+ "reason": "accepted_at_revision:0",
+ "final_job_id": "compose-dev-001:verifier:0",
+ "jobs": {
+  "compose-dev-001:coder:0": {
+   "state": "completed",
+   "attempt_count": "1",
+   "failure_reason": null,
+   "last_error_code": null
+  },
+  "compose-dev-001:planner:0": {
+   "state": "completed",
+   "attempt_count": "1",
+   "failure_reason": null,
+   "last_error_code": null
+  },
+  "compose-dev-001:researcher:0": {
+   "state": "completed",
+   "attempt_count": "1",
+   "failure_reason": null,
+   "last_error_code": null
+  },
+  "compose-dev-001:verifier:0": {
+   "state": "completed",
+   "attempt_count": "1",
+   "failure_reason": null,
+   "last_error_code": null
+  }
+ }
+}
