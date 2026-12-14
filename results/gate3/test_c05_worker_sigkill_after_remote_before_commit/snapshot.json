@@ -1,0 +1,303 @@
+{
+ "namespace": "test-c05-worker-sigkill-after-remote-bef-dde9",
+ "prefix": "mao:test-c05-worker-sigkill-after-remote-bef-dde9",
+ "jobs": {
+  "test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216450777",
+   "committed_attempt": "1",
+   "role": "coder",
+   "deps": "[\"test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0\", \"test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0\"]",
+   "id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216450777",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "max_attempts": "3",
+   "payload_hash": "50d328e25ea33c49ed18f6a3f8bda90542f0bb56bcc26cffd595a5421670ac64",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "completed_at_ms": "1797216450787",
+   "payload": "{\"deps\":[\"test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0\",\"test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0\"],\"job_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r\"}",
+   "token": "",
+   "created_at_ms": "1797216450777",
+   "updated_at_ms": "1797216450787",
+   "result": "{\"assumptions\":[\"attempt numbering starts at 1 for the first retry delay\",\"no jitter in table\"],\"backend\":\"scripted\",\"citations\":[\"REF-001\",\"REF-007\"],\"formula\":\"delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"revision\":0,\"table\":[{\"attempt\":1,\"delay_ms\":200},{\"attempt\":2,\"delay_ms\":400},{\"attempt\":3,\"delay_ms\":800},{\"attempt\":4,\"delay_ms\":1600},{\"attempt\":5,\"delay_ms\":2000},{\"attempt\":6,\"delay_ms\":2000}],\"task_id\":\"dev-001\"}",
+   "state": "completed",
+   "committed_token": "7c793184f51d08022e01931cb5ec37de"
+  },
+  "test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216450697",
+   "committed_attempt": "1",
+   "role": "planner",
+   "deps": "[]",
+   "id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216450196",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "max_attempts": "3",
+   "payload_hash": "8e852a2b8d138723209b461bd30e935407c70a2a785ddd06130b40fa53ccf343",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "completed_at_ms": "1797216450717",
+   "payload": "{\"deps\":[],\"job_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r\"}",
+   "token": "",
+   "created_at_ms": "1797216450196",
+   "updated_at_ms": "1797216450717",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
+   "state": "completed",
+   "committed_token": "435c98bd32620f7edd86b01fafa0ebe8"
+  },
+  "test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216450719",
+   "committed_attempt": "1",
+   "role": "researcher",
+   "deps": "[\"test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0\"]",
+   "id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216450718",
+   "result_hash": "261f9bae58e4b8e3449c5e846d749bc3d86e6fbda49383731f30a434ad281655",
+   "max_attempts": "3",
+   "payload_hash": "94125f43c56a96b5e7bb780090c486ca681310f6e3894e4cc17b997b99381b65",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "completed_at_ms": "1797216450776",
+   "payload": "{\"deps\":[\"test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0\"],\"job_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r\"}",
+   "token": "",
+   "created_at_ms": "1797216450718",
+   "updated_at_ms": "1797216450776",
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":6.8,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.3,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":1.8,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.7,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}",
+   "state": "completed",
+   "committed_token": "2de176e634a1184ffdf603dc268d1675"
+  },
+  "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0": {
+   "owner": "",
+   "attempt_count": "2",
+   "claimed_at_ms": "1797216452451",
+   "committed_attempt": "2",
+   "role": "verifier",
+   "deps": "[\"test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0\", \"test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0\"]",
+   "id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216452401",
+   "result_hash": "23adc4e5ef810337f43be12ed69ee56cc56b8165f0a67b005113137e4706f1c9",
+   "max_attempts": "3",
+   "payload_hash": "2ee6278931bca5b66d8a31ad820a97db5c9edeefc577d3c7cfa909a22904c646",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "completed_at_ms": "1797216452519",
+   "payload": "{\"deps\":[\"test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0\",\"test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0\"],\"job_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0\",\"revision\":0,\"role\":\"verifier\",\"run_id\":\"test-c05-worker-sigkill-after-remote-bef-dde9-r\"}",
+   "token": "",
+   "created_at_ms": "1797216450788",
+   "last_error_code": "lease_expired",
+   "updated_at_ms": "1797216452519",
+   "result": "{\"accepted\":true,\"backend\":\"deterministic-rubric\",\"checks\":[{\"detail\":\"CandidateOutput valid\",\"name\":\"schema\",\"passed\":true},{\"detail\":\"artifact={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6} trusted={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6}\",\"name\":\"params_match_trusted\",\"passed\":true},{\"detail\":\"ok\",\"name\":\"table_matches_formula\",\"passed\":true},{\"detail\":\"cap=2000\",\"name\":\"cap_respected\",\"passed\":true},{\"detail\":\"unknown=[]\",\"name\":\"citations_exist\",\"passed\":true},{\"detail\":\"requires REF-001\",\"name\":\"cites_formula_reference\",\"passed\":true}],\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"artifact\\\": {\\\"assumptions\\\": [\\\"attempt numbering starts at 1 for the first retry delay\\\", \\\"no jitter in table\\\"], \\\"backend\",\"elapsed_ms\":6.9,\"event\":\"call_tool\",\"tool\":\"check_artifact\"}],\"revision\":0,\"rubric_id\":\"backoff-table:dev-001\"}",
+   "committed_token": "a1246ff519ad4c065751e4737f3f362a",
+   "state": "completed"
+  }
+ },
+ "runs": {
+  "test-c05-worker-sigkill-after-remote-bef-dde9-r": {
+   "created_at_ms": "1797216450196",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "reason": "accepted_at_revision:0",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "final_job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "updated_at_ms": "1797216452520",
+   "status": "succeeded",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "finished_at_ms": "1797216452520"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "test-c05-worker-sigkill-after-remote-bef-dde9-r"
+  ]
+ },
+ "run_jobs": {
+  "test-c05-worker-sigkill-after-remote-bef-dde9-r": [
+   "test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0",
+   "test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0",
+   "test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0",
+   "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "ts_ms": "1797216450196",
+   "stream_id": "1797216450196-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0",
+   "role": "planner",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "state": "pending",
+   "payload_hash": "8e852a2b8d138723209b461bd30e935407c70a2a785ddd06130b40fa53ccf343",
+   "ts_ms": "1797216450196",
+   "stream_id": "1797216450196-1"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "owner": "test-c05-worker-sigkill-after-remote-bef-dde9-w1",
+   "token_digest": "aecb2f2cdddb",
+   "lease_until_ms": "1797216452197",
+   "state": "running",
+   "ts_ms": "1797216450697",
+   "stream_id": "1797216450697-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:planner:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "token_digest": "aecb2f2cdddb",
+   "state": "completed",
+   "ts_ms": "1797216450717",
+   "stream_id": "1797216450717-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0",
+   "role": "researcher",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "state": "pending",
+   "payload_hash": "94125f43c56a96b5e7bb780090c486ca681310f6e3894e4cc17b997b99381b65",
+   "ts_ms": "1797216450718",
+   "stream_id": "1797216450719-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "owner": "test-c05-worker-sigkill-after-remote-bef-dde9-w1",
+   "token_digest": "3c13ceb46cb1",
+   "lease_until_ms": "1797216452219",
+   "state": "running",
+   "ts_ms": "1797216450719",
+   "stream_id": "1797216450719-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:researcher:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "result_hash": "261f9bae58e4b8e3449c5e846d749bc3d86e6fbda49383731f30a434ad281655",
+   "token_digest": "3c13ceb46cb1",
+   "state": "completed",
+   "ts_ms": "1797216450776",
+   "stream_id": "1797216450776-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0",
+   "role": "coder",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "state": "pending",
+   "payload_hash": "50d328e25ea33c49ed18f6a3f8bda90542f0bb56bcc26cffd595a5421670ac64",
+   "ts_ms": "1797216450777",
+   "stream_id": "1797216450777-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "owner": "test-c05-worker-sigkill-after-remote-bef-dde9-w1",
+   "token_digest": "83ada9c74cb5",
+   "lease_until_ms": "1797216452277",
+   "state": "running",
+   "ts_ms": "1797216450777",
+   "stream_id": "1797216450777-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:coder:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "token_digest": "83ada9c74cb5",
+   "state": "completed",
+   "ts_ms": "1797216450787",
+   "stream_id": "1797216450787-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "role": "verifier",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "state": "pending",
+   "payload_hash": "2ee6278931bca5b66d8a31ad820a97db5c9edeefc577d3c7cfa909a22904c646",
+   "ts_ms": "1797216450788",
+   "stream_id": "1797216450788-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "owner": "test-c05-worker-sigkill-after-remote-bef-dde9-w1",
+   "token_digest": "548a9a0b223e",
+   "lease_until_ms": "1797216452288",
+   "state": "running",
+   "ts_ms": "1797216450788",
+   "stream_id": "1797216450788-1"
+  },
+  {
+   "type": "retry_scheduled",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "1",
+   "error_class": "retryable",
+   "error_code": "lease_expired",
+   "by": "reaper",
+   "token_digest": "548a9a0b223e",
+   "delay_ms": "100",
+   "next_run_at_ms": "1797216452401",
+   "state": "pending",
+   "ts_ms": "1797216452301",
+   "stream_id": "1797216452302-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "2",
+   "owner": "test-c05-worker-sigkill-after-remote-bef-dde9-w2",
+   "token_digest": "0f60cd052dfd",
+   "lease_until_ms": "1797216453951",
+   "state": "running",
+   "ts_ms": "1797216452451",
+   "stream_id": "1797216452451-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "attempt": "2",
+   "result_hash": "23adc4e5ef810337f43be12ed69ee56cc56b8165f0a67b005113137e4706f1c9",
+   "token_digest": "0f60cd052dfd",
+   "state": "completed",
+   "ts_ms": "1797216452519",
+   "stream_id": "1797216452519-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r",
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "final_job_id": "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0",
+   "ts_ms": "1797216452520",
+   "stream_id": "1797216452520-0"
+  }
+ ]
+}

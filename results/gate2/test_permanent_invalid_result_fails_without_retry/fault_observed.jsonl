@@ -1,1 +1,1 @@
-{"a2a_task_id": "8a6dfdb3-d78e-4b9e-98e0-b48052cc70af", "action": "malformed_result", "attempt": 1, "boundary": "agent.on_request", "component": "agent-coder", "job_id": "test-permanent-invalid-result-fails-with-21b8-r:coder:0", "pid": 5803, "ts_unix_ms": 1797216091541}
+{"a2a_task_id": "8536aad0-d38e-46b2-83aa-ab2acfa06e6b", "action": "malformed_result", "attempt": 1, "boundary": "agent.on_request", "component": "agent-coder", "job_id": "test-permanent-invalid-result-fails-with-a995-r:coder:0", "pid": 6208, "ts_unix_ms": 1797216479251}

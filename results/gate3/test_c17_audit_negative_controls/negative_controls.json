@@ -1,0 +1,53 @@
+{
+ "duplicate_commit_event": {
+  "audit_ok": false,
+  "violations": [
+   "test-c17-audit-negative-controls-6067-r:coder:0: 2 authoritative commits",
+   "test-c17-audit-negative-controls-6067-r:coder:0: completed with 2 commit events"
+  ]
+ },
+ "missing_job_record": {
+  "audit_ok": false,
+  "violations": [
+   "test-c17-audit-negative-controls-6067-r:coder:0: registered in events but job record missing (lost)",
+   "run test-c17-audit-negative-controls-6067-r: run job index ['test-c17-audit-negative-controls-6067-r:coder:0'] mismatch"
+  ]
+ },
+ "stale_token_commit": {
+  "audit_ok": false,
+  "violations": [
+   "test-c17-audit-negative-controls-6067-r:coder:0: commit not made by the token of attempt 1 (stale commit)"
+  ]
+ },
+ "inconsistent_running_index": {
+  "audit_ok": false,
+  "violations": [
+   "test-c17-audit-negative-controls-6067-r:coder:0: in running index while completed"
+  ]
+ },
+ "success_without_accepted_verifier": {
+  "audit_ok": false,
+  "violations": [
+   "run test-c17-audit-negative-controls-6067-r: succeeded without a committed accepted verifier result"
+  ]
+ },
+ "success_pointing_at_rejected_verdict": {
+  "audit_ok": false,
+  "violations": [
+   "run test-c17-audit-negative-controls-6067-r: succeeded without a committed accepted verifier result"
+  ]
+ },
+ "pending_job_after_terminal_run": {
+  "audit_ok": false,
+  "violations": [
+   "test-c17-audit-negative-controls-6067-r:verifier:0: commit event but state=pending",
+   "run test-c17-audit-negative-controls-6067-r: terminal (succeeded) but jobs still active ['test-c17-audit-negative-controls-6067-r:verifier:0']"
+  ]
+ },
+ "expected_id_never_registered": {
+  "audit_ok": false,
+  "violations": [
+   "test-c17-audit-negative-controls-6067-r:ghost:0: expected job missing (lost)"
+  ]
+ }
+}

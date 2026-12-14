@@ -62,15 +62,16 @@ class E2E:
         self.names: list[str] = []
         self.tasks = {**load_tasks("dev"), **load_tasks("eval")}
 
-    def start_coordinator(self, tag: str = "c"):
+    def start_coordinator(self, tag: str = "c", extra_env: dict | None = None):
         name = f"{self.ns}-coord-{tag}"
         self.names.append(name)
-        return self.stack.py(name, "orchestrator.coordinator", "--namespace", self.ns)
+        return self.stack.py(name, "orchestrator.coordinator", "--namespace", self.ns, extra_env=extra_env)
 
-    def start_worker(self, wid: str):
+    def start_worker(self, wid: str, extra_env: dict | None = None):
         name = f"{self.ns}-worker-{wid}"
         self.names.append(name)
-        return self.stack.py(name, "orchestrator.worker", "--namespace", self.ns, "--worker-id", f"{self.ns}-{wid}")
+        return self.stack.py(name, "orchestrator.worker", "--namespace", self.ns, "--worker-id", f"{self.ns}-{wid}",
+                             extra_env=extra_env)
 
     def proc(self, short: str):
         return self.stack.procs[f"{self.ns}-{short}"]
@@ -94,8 +95,22 @@ class E2E:
         _, release = barrier_paths(self.s["fault_dir"], job_id, attempt, boundary)
         release.write_text("go")
 
-    async def submit(self, run_id: str, task_id: str):
-        return await self.coord.submit(run_id, self.tasks[task_id])
+    async def submit(self, run_id: str, task_id: str, coord: Coordinator | None = None):
+        return await (coord or self.coord).submit(run_id, self.tasks[task_id])
+
+    def remote_executions(self, run_prefix: str) -> dict[str, int]:
+        """Agent-side execution count per logical job (includes duplicates and hung attempts that finished later)."""
+        c: dict[str, int] = {}
+        for t in self.traces("agent", run_prefix):
+            c[t["job_id"]] = c.get(t["job_id"], 0) + 1
+        return c
+
+    def commits(self, events: list[dict]) -> dict[str, int]:
+        c: dict[str, int] = {}
+        for e in events:
+            if e["type"] == "committed":
+                c[e["job_id"]] = c.get(e["job_id"], 0) + 1
+        return c
 
     async def wait_run(self, run_id: str, timeout: float = 30) -> dict:
         deadline = time.monotonic() + timeout

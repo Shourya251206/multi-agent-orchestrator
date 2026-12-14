@@ -87,10 +87,13 @@ async def test_concurrent_claim_single_job_one_winner(queue, redis_server, test_
     await assert_consistent(queue)
 
 
-def _proc_claimer(url: str, ns: str, worker: str, out: "mp.Queue") -> None:
+def _proc_claimer(url: str, ns: str, worker: str, ready, go, out: "mp.Queue") -> None:
     async def run():
         r = aioredis.from_url(url, decode_responses=True)
         q = RedisQueue(r, ns, load_config("test"))
+        await r.ping()
+        ready.set()
+        go.wait(30)  # start both claimers together (spawn start-up time differs per process)
         got = []
         while True:
             c = await q.claim("planner", worker)
@@ -104,21 +107,28 @@ def _proc_claimer(url: str, ns: str, worker: str, out: "mp.Queue") -> None:
 
 
 async def test_two_os_processes_race_every_job_claimed_once(queue, redis_server):
-    n = 200
+    n = 1000
     for i in range(n):
-        await queue.register(spec(run=f"race{i:03d}"))
+        await queue.register(spec(run=f"race{i:04d}"))
     ctx = mp.get_context("spawn")
     out = ctx.Queue()
-    procs = [ctx.Process(target=_proc_claimer, args=(redis_server["url"], queue.ns, f"proc{i}", out)) for i in range(2)]
+    go = ctx.Event()
+    readies = [ctx.Event() for _ in range(2)]
+    procs = [ctx.Process(target=_proc_claimer, args=(redis_server["url"], queue.ns, f"proc{i}", readies[i], go, out))
+             for i in range(2)]
     for p in procs:
         p.start()
+    for e in readies:
+        assert e.wait(60)
+    go.set()
     results = dict(out.get(timeout=60) for _ in procs)
     for p in procs:
         p.join(10)
         assert p.exitcode == 0
     all_ids = [j for ids in results.values() for j in ids]
-    assert len(all_ids) == n and len(set(all_ids)) == n
-    assert all(len(ids) > 0 for ids in results.values()), "both processes should have competed"
+    assert len(all_ids) == n and len(set(all_ids)) == n  # the correctness property
+    print("RACE_SPLIT", {k: len(v) for k, v in results.items()})
+    assert all(len(ids) > 0 for ids in results.values()), "harness check: both processes should have competed"
     await assert_consistent(queue)
 
 
@@ -279,3 +289,12 @@ async def test_run_record_create_if_absent_and_finish_once(queue):
     assert await queue.finish_run("run1", "failed", "x", "run1:planner:0") == ("finished", "failed")
     assert (await queue.finish_run("run1", "succeeded", "y", "run1:verifier:0"))[0] == "conflict"
     assert (await queue.get_run("run1"))["status"] == "failed"
+
+
+async def test_graph_guard_self_or_unknown_dependency_never_registers(queue):
+    """Dependencies must already be committed, so a self-dependency or a cycle can never be registered."""
+    selfdep = JobSpec(job_id="g:coder:0", run_id="g", role="coder", deps=("g:coder:0",))
+    assert await queue.register(selfdep) == ("deps_not_ready", "g:coder:0")
+    ghost = JobSpec(job_id="g:verifier:0", run_id="g", role="verifier", deps=("g:ghost:0",))
+    assert (await queue.register(ghost))[0] == "deps_not_ready"
+    assert await queue.events() == []

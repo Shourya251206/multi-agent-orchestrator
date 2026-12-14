@@ -1,0 +1,1 @@
+{"action": "barrier", "attempt": 1, "boundary": "worker.after_commit", "component": "worker-test-c06-worker-sigkill-after-commit-liv-bd84-w1", "job_id": "test-c06-worker-sigkill-after-commit-liv-bd84-r:coder:0", "pid": 6195, "ts_unix_ms": 1797216453368, "worker": "test-c06-worker-sigkill-after-commit-liv-bd84-w1"}

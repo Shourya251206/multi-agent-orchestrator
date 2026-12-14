@@ -1,0 +1,18 @@
+{
+ "entries": {
+  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0|1|agent.on_request": {
+   "action": "hang",
+   "seconds": 1.0
+  },
+  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0|2|agent.on_request": {
+   "action": "hang",
+   "seconds": 1.0
+  },
+  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0|3|agent.on_request": {
+   "action": "hang",
+   "seconds": 1.0
+  }
+ },
+ "name": "test-c12-repeated-timeouts-exhaust-to-fa-5772-always-hang",
+ "seed": 0
+}

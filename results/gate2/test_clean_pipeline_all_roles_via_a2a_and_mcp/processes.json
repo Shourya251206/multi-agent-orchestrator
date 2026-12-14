@@ -1,60 +1,60 @@
 [
  {
-  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-coord-c",
-  "pid": 5805,
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-7d67-coord-c",
+  "pid": 6237,
   "argv": [
    "-m",
    "orchestrator.coordinator",
    "--namespace",
-   "test-clean-pipeline-all-roles-via-a2a-an-a688"
+   "test-clean-pipeline-all-roles-via-a2a-an-7d67"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-a688-coord-c.log"
+  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-7d67-coord-c.log"
  },
  {
-  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w1",
-  "pid": 5806,
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-7d67-worker-w1",
+  "pid": 6238,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-clean-pipeline-all-roles-via-a2a-an-a688",
+   "test-clean-pipeline-all-roles-via-a2a-an-7d67",
    "--worker-id",
-   "test-clean-pipeline-all-roles-via-a2a-an-a688-w1"
+   "test-clean-pipeline-all-roles-via-a2a-an-7d67-w1"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w1.log"
+  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-7d67-worker-w1.log"
  },
  {
-  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w2",
-  "pid": 5807,
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-7d67-worker-w2",
+  "pid": 6239,
   "argv": [
    "-m",
    "orchestrator.worker",
    "--namespace",
-   "test-clean-pipeline-all-roles-via-a2a-an-a688",
+   "test-clean-pipeline-all-roles-via-a2a-an-7d67",
    "--worker-id",
-   "test-clean-pipeline-all-roles-via-a2a-an-a688-w2"
+   "test-clean-pipeline-all-roles-via-a2a-an-7d67-w2"
   ],
   "returncode": null,
-  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w2.log"
+  "log": "/tmp/mao-e2e/logs/test-clean-pipeline-all-roles-via-a2a-an-7d67-worker-w2.log"
  },
  {
   "event": "spawn",
-  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-coord-c",
-  "pid": 5805,
-  "ts_unix_ms": 1797216086161
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-7d67-coord-c",
+  "pid": 6237,
+  "ts_unix_ms": 1797216473715
  },
  {
   "event": "spawn",
-  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w1",
-  "pid": 5806,
-  "ts_unix_ms": 1797216086162
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-7d67-worker-w1",
+  "pid": 6238,
+  "ts_unix_ms": 1797216473716
  },
  {
   "event": "spawn",
-  "name": "test-clean-pipeline-all-roles-via-a2a-an-a688-worker-w2",
-  "pid": 5807,
-  "ts_unix_ms": 1797216086162
+  "name": "test-clean-pipeline-all-roles-via-a2a-an-7d67-worker-w2",
+  "pid": 6239,
+  "ts_unix_ms": 1797216473716
  }
 ]

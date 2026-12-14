@@ -1,9 +1,9 @@
 {
  "entries": {
-  "test-agent-rejects-permanent-input-f4ed-r:researcher:0|1|agent.on_request": {
+  "test-agent-rejects-permanent-input-1259-r:researcher:0|1|agent.on_request": {
    "action": "permanent_error"
   }
  },
- "name": "test-agent-rejects-permanent-input-f4ed-perm",
+ "name": "test-agent-rejects-permanent-input-1259-perm",
  "seed": 0
 }

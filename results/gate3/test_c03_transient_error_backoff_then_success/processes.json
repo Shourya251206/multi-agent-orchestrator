@@ -1,0 +1,40 @@
+[
+ {
+  "name": "test-c03-transient-error-backoff-then-su-684c-coord-c",
+  "pid": 6186,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-c03-transient-error-backoff-then-su-684c"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c03-transient-error-backoff-then-su-684c-coord-c.log"
+ },
+ {
+  "name": "test-c03-transient-error-backoff-then-su-684c-worker-w1",
+  "pid": 6187,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-c03-transient-error-backoff-then-su-684c",
+   "--worker-id",
+   "test-c03-transient-error-backoff-then-su-684c-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c03-transient-error-backoff-then-su-684c-worker-w1.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-c03-transient-error-backoff-then-su-684c-coord-c",
+  "pid": 6186,
+  "ts_unix_ms": 1797216446660
+ },
+ {
+  "event": "spawn",
+  "name": "test-c03-transient-error-backoff-then-su-684c-worker-w1",
+  "pid": 6187,
+  "ts_unix_ms": 1797216446661
+ }
+]

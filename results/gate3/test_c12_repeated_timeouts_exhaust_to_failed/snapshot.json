@@ -1,0 +1,157 @@
+{
+ "namespace": "test-c12-repeated-timeouts-exhaust-to-fa-5772",
+ "prefix": "mao:test-c12-repeated-timeouts-exhaust-to-fa-5772",
+ "jobs": {
+  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0": {
+   "owner": "",
+   "attempt_count": "3",
+   "claimed_at_ms": "1797216463530",
+   "role": "planner",
+   "failed_at_ms": "1797216464133",
+   "deps": "[]",
+   "id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216463524",
+   "last_error_detail": "deadline 0.6s exceeded",
+   "max_attempts": "3",
+   "payload_hash": "eee462f3ce3b4c2e29ddeedc73316eb92e36e5988035fb6de37b329235815a36",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "payload": "{\"deps\":[],\"job_id\":\"test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-c12-repeated-timeouts-exhaust-to-fa-5772-r\"}",
+   "token": "",
+   "created_at_ms": "1797216461557",
+   "last_error_code": "timeout",
+   "failure_reason": "exhausted:timeout",
+   "updated_at_ms": "1797216464133",
+   "state": "failed"
+  }
+ },
+ "runs": {
+  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r": {
+   "created_at_ms": "1797216461556",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "reason": "job_failed:test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0:exhausted:timeout",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "final_job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "updated_at_ms": "1797216464140",
+   "status": "failed",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "finished_at_ms": "1797216464140"
+  }
+ },
+ "indexes": {
+  "failed": {
+   "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0": 1797216464133
+  },
+  "runs": [
+   "test-c12-repeated-timeouts-exhaust-to-fa-5772-r"
+  ]
+ },
+ "run_jobs": {
+  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r": [
+   "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "ts_ms": "1797216461556",
+   "stream_id": "1797216461556-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "role": "planner",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "state": "pending",
+   "payload_hash": "eee462f3ce3b4c2e29ddeedc73316eb92e36e5988035fb6de37b329235815a36",
+   "ts_ms": "1797216461557",
+   "stream_id": "1797216461557-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "attempt": "1",
+   "owner": "test-c12-repeated-timeouts-exhaust-to-fa-5772-w1",
+   "token_digest": "b6a5e7f1a0be",
+   "lease_until_ms": "1797216463503",
+   "state": "running",
+   "ts_ms": "1797216462003",
+   "stream_id": "1797216462003-0"
+  },
+  {
+   "type": "retry_scheduled",
+   "job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "attempt": "1",
+   "error_class": "retryable",
+   "error_code": "timeout",
+   "delay_ms": "100",
+   "next_run_at_ms": "1797216462717",
+   "state": "pending",
+   "ts_ms": "1797216462617",
+   "stream_id": "1797216462617-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "attempt": "2",
+   "owner": "test-c12-repeated-timeouts-exhaust-to-fa-5772-w1",
+   "token_digest": "4653a97a0180",
+   "lease_until_ms": "1797216464221",
+   "state": "running",
+   "ts_ms": "1797216462721",
+   "stream_id": "1797216462721-0"
+  },
+  {
+   "type": "retry_scheduled",
+   "job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "attempt": "2",
+   "error_class": "retryable",
+   "error_code": "timeout",
+   "delay_ms": "200",
+   "next_run_at_ms": "1797216463524",
+   "state": "pending",
+   "ts_ms": "1797216463324",
+   "stream_id": "1797216463324-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "attempt": "3",
+   "owner": "test-c12-repeated-timeouts-exhaust-to-fa-5772-w1",
+   "token_digest": "c8577cb6e3b1",
+   "lease_until_ms": "1797216465030",
+   "state": "running",
+   "ts_ms": "1797216463530",
+   "stream_id": "1797216463530-0"
+  },
+  {
+   "type": "failed",
+   "job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "attempt": "3",
+   "reason": "exhausted:timeout",
+   "error_class": "retryable",
+   "error_code": "timeout",
+   "state": "failed",
+   "ts_ms": "1797216464133",
+   "stream_id": "1797216464133-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r",
+   "status": "failed",
+   "reason": "job_failed:test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0:exhausted:timeout",
+   "final_job_id": "test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0",
+   "ts_ms": "1797216464140",
+   "stream_id": "1797216464140-0"
+  }
+ ]
+}

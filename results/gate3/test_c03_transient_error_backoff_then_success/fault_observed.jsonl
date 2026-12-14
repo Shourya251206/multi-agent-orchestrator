@@ -1,0 +1,1 @@
+{"a2a_task_id": "34911be6-96b0-47cc-a0be-6f079b67520c", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-coder", "job_id": "test-c03-transient-error-backoff-then-su-684c-r:coder:0", "pid": 6180, "ts_unix_ms": 1797216447227}

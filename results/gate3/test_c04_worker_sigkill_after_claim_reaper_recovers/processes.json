@@ -1,0 +1,68 @@
+[
+ {
+  "name": "test-c04-worker-sigkill-after-claim-reap-d498-coord-c",
+  "pid": 6188,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-c04-worker-sigkill-after-claim-reap-d498"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c04-worker-sigkill-after-claim-reap-d498-coord-c.log"
+ },
+ {
+  "name": "test-c04-worker-sigkill-after-claim-reap-d498-worker-w1",
+  "pid": 6189,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-c04-worker-sigkill-after-claim-reap-d498",
+   "--worker-id",
+   "test-c04-worker-sigkill-after-claim-reap-d498-w1"
+  ],
+  "returncode": -9,
+  "log": "/tmp/mao-e2e/logs/test-c04-worker-sigkill-after-claim-reap-d498-worker-w1.log"
+ },
+ {
+  "name": "test-c04-worker-sigkill-after-claim-reap-d498-worker-w2",
+  "pid": 6190,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-c04-worker-sigkill-after-claim-reap-d498",
+   "--worker-id",
+   "test-c04-worker-sigkill-after-claim-reap-d498-w2"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c04-worker-sigkill-after-claim-reap-d498-worker-w2.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-c04-worker-sigkill-after-claim-reap-d498-coord-c",
+  "pid": 6188,
+  "ts_unix_ms": 1797216447660
+ },
+ {
+  "event": "spawn",
+  "name": "test-c04-worker-sigkill-after-claim-reap-d498-worker-w1",
+  "pid": 6189,
+  "ts_unix_ms": 1797216447660
+ },
+ {
+  "event": "signal",
+  "name": "test-c04-worker-sigkill-after-claim-reap-d498-worker-w1",
+  "pid": 6189,
+  "signal": 9,
+  "returncode": -9,
+  "ts_unix_ms": 1797216448232
+ },
+ {
+  "event": "spawn",
+  "name": "test-c04-worker-sigkill-after-claim-reap-d498-worker-w2",
+  "pid": 6190,
+  "ts_unix_ms": 1797216448232
+ }
+]

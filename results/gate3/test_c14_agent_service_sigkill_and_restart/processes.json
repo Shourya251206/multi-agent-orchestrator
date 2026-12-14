@@ -1,0 +1,40 @@
+[
+ {
+  "name": "test-c14-agent-service-sigkill-and-resta-847a-coord-c",
+  "pid": 6206,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-c14-agent-service-sigkill-and-resta-847a"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c14-agent-service-sigkill-and-resta-847a-coord-c.log"
+ },
+ {
+  "name": "test-c14-agent-service-sigkill-and-resta-847a-worker-w1",
+  "pid": 6207,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-c14-agent-service-sigkill-and-resta-847a",
+   "--worker-id",
+   "test-c14-agent-service-sigkill-and-resta-847a-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c14-agent-service-sigkill-and-resta-847a-worker-w1.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-c14-agent-service-sigkill-and-resta-847a-coord-c",
+  "pid": 6206,
+  "ts_unix_ms": 1797216465631
+ },
+ {
+  "event": "spawn",
+  "name": "test-c14-agent-service-sigkill-and-resta-847a-worker-w1",
+  "pid": 6207,
+  "ts_unix_ms": 1797216465632
+ }
+]

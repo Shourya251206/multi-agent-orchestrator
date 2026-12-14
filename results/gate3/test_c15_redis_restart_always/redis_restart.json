@@ -1,0 +1,27 @@
+{
+ "appendfsync": "always",
+ "kill_exit": -9,
+ "aof_info_before": {
+  "aof_enabled": 1,
+  "aof_last_write_status": "ok"
+ },
+ "states_before": {
+  "p1:planner:0": "running",
+  "p0:planner:0": "completed",
+  "p2:planner:0": "pending"
+ },
+ "states_after_restart": {
+  "p0:planner:0": "completed",
+  "p2:planner:0": "pending",
+  "p1:planner:0": "running"
+ },
+ "reaped_after_restart": [
+  [
+   "p1:planner:0",
+   "retry"
+  ]
+ ],
+ "audit_ok": true,
+ "violations": [],
+ "note": "single host, process SIGKILL only; not a power-loss or disk-failure test"
+}

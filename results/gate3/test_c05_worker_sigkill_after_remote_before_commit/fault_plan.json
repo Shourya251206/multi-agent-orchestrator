@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "test-c05-worker-sigkill-after-remote-bef-dde9-r:verifier:0|1|worker.after_remote": {
+   "action": "barrier"
+  }
+ },
+ "name": "test-c05-worker-sigkill-after-remote-bef-dde9-kill-after-remote",
+ "seed": 0
+}

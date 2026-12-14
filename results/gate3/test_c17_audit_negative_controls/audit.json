@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "violations": [],
+ "job_states": {
+  "completed": 6
+ },
+ "jobs": 6,
+ "commit_events": 6,
+ "duplicate_authoritative_commits": 0,
+ "stale_or_expired_commit_rejections": 0,
+ "lost_registered_jobs": [],
+ "nonterminal_jobs": [],
+ "runs": {
+  "test-c17-audit-negative-controls-6067-r": {
+   "status": "succeeded",
+   "reason": "accepted_at_revision:1",
+   "jobs": 6,
+   "nonterminal": []
+  }
+ }
+}

@@ -1,0 +1,168 @@
+[
+ {
+  "runs": {
+   "seedrun-ecca-0": "succeeded",
+   "seedrun-548d-1": "succeeded",
+   "seedrun-1a0f-2": "succeeded"
+  },
+  "jobs": {
+   "seedrun-ecca-0:verifier:0": [
+    "completed",
+    "2"
+   ],
+   "seedrun-548d-1:verifier:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-548d-1:researcher:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-ecca-0:coder:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-1a0f-2:coder:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-1a0f-2:researcher:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-ecca-0:planner:0": [
+    "completed",
+    "2"
+   ],
+   "seedrun-ecca-0:researcher:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-548d-1:coder:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-1a0f-2:verifier:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-548d-1:planner:0": [
+    "completed",
+    "2"
+   ],
+   "seedrun-1a0f-2:planner:0": [
+    "completed",
+    "2"
+   ]
+  },
+  "observed": [
+   [
+    "seedrun-1a0f-2:planner:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ],
+   [
+    "seedrun-548d-1:planner:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ],
+   [
+    "seedrun-ecca-0:planner:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ],
+   [
+    "seedrun-ecca-0:verifier:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ]
+  ]
+ },
+ {
+  "runs": {
+   "seedrun-ecca-0": "succeeded",
+   "seedrun-548d-1": "succeeded",
+   "seedrun-1a0f-2": "succeeded"
+  },
+  "jobs": {
+   "seedrun-1a0f-2:verifier:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-548d-1:coder:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-548d-1:verifier:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-548d-1:researcher:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-548d-1:planner:0": [
+    "completed",
+    "2"
+   ],
+   "seedrun-1a0f-2:planner:0": [
+    "completed",
+    "2"
+   ],
+   "seedrun-ecca-0:planner:0": [
+    "completed",
+    "2"
+   ],
+   "seedrun-ecca-0:coder:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-1a0f-2:researcher:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-1a0f-2:coder:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-ecca-0:researcher:0": [
+    "completed",
+    "1"
+   ],
+   "seedrun-ecca-0:verifier:0": [
+    "completed",
+    "2"
+   ]
+  },
+  "observed": [
+   [
+    "seedrun-1a0f-2:planner:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ],
+   [
+    "seedrun-548d-1:planner:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ],
+   [
+    "seedrun-ecca-0:planner:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ],
+   [
+    "seedrun-ecca-0:verifier:0",
+    1,
+    "agent.on_request",
+    "transient_error"
+   ]
+  ]
+ }
+]

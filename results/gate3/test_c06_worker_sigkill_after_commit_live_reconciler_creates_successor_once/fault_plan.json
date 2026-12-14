@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "test-c06-worker-sigkill-after-commit-liv-bd84-r:coder:0|1|worker.after_commit": {
+   "action": "barrier"
+  }
+ },
+ "name": "test-c06-worker-sigkill-after-commit-liv-bd84-kill-after-commit",
+ "seed": 0
+}

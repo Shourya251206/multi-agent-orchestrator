@@ -18,10 +18,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import httpx
-from a2a.client import A2ACardResolver, A2AClientError, ClientCallContext, ClientConfig, ClientFactory
+from a2a.client import (A2ACardResolver, A2AClientError, A2AClientTimeoutError, AgentCardResolutionError,
+                        ClientCallContext, ClientConfig, ClientFactory)
 from a2a.helpers import get_data_parts, new_data_part
 from a2a.types import AgentCard, Message, Role, SendMessageRequest, TaskState
 from a2a.utils.constants import TransportProtocol
+from a2a.utils.errors import A2AError
 from google.protobuf.json_format import MessageToDict
 
 from orchestrator.agents.common import intify
@@ -50,6 +52,32 @@ class PermanentAgentError(AgentCallError):
 class CallResult:
     data: dict[str, Any]
     trace: dict[str, Any] = field(default_factory=dict)
+
+
+def classify_client_error(exc: BaseException, trace: dict) -> AgentCallError:
+    """Classify an a2a-sdk client error by its exception chain (the SDK wraps httpx errors)."""
+    cause: BaseException | None = exc
+    seen = 0
+    while cause is not None and seen < 5:
+        if isinstance(cause, (A2AClientTimeoutError, httpx.TimeoutException)):
+            return RetryableAgentError(f"timeout: {exc}"[:300], code="timeout", trace=trace)
+        if isinstance(cause, httpx.HTTPStatusError):
+            st = cause.response.status_code
+            cls = RetryableAgentError if st == 429 or st >= 500 else PermanentAgentError
+            return cls(f"http {st}", code=f"http_{st}", trace=trace)
+        if isinstance(cause, AgentCardResolutionError) and cause.status_code:
+            st = cause.status_code
+            cls = RetryableAgentError if st == 429 or st >= 500 else PermanentAgentError
+            return cls(f"card http {st}", code=f"card_http_{st}", trace=trace)
+        if isinstance(cause, httpx.RequestError):  # connect refused/reset, DNS, protocol errors
+            return RetryableAgentError(f"connection: {type(cause).__name__}", code="connection", trace=trace)
+        if isinstance(cause, json.JSONDecodeError):
+            return PermanentAgentError("invalid JSON from agent", code="malformed_response", trace=trace)
+        cause = cause.__cause__ or cause.__context__
+        seen += 1
+    # Unknown SDK error (e.g. JSON-RPC error object, response parse failure): treat as permanent so a
+    # protocol-level incompatibility cannot cause a retry storm.
+    return PermanentAgentError(f"a2a client error: {str(exc)[:300]}", code="a2a_client_error", trace=trace)
 
 
 class A2AGateway:
@@ -138,11 +166,17 @@ class A2AGateway:
             self._cards.pop(role, None)  # rediscover after restart
             raise RetryableAgentError(f"connection: {type(exc).__name__}", code="connection", trace=trace) from exc
         except A2AClientError as exc:
-            text = str(exc)
             self._cards.pop(role, None)
-            retry = any(s in text for s in ("429", "500", "502", "503", "504", "Connect", "connect", "timed out", "Timeout"))
-            cls = RetryableAgentError if retry else PermanentAgentError
-            raise cls(f"a2a client error: {text[:300]}", code="a2a_client_error", trace=trace) from exc
+            raise classify_client_error(exc, trace) from exc
+        except A2AError as exc:
+            # JSON-RPC error object returned by the agent (InternalError, InvalidParamsError, ...). Bug #3:
+            # these are NOT A2AClientError subclasses and used to escape and crash the worker.
+            raise PermanentAgentError(f"a2a rpc error {type(exc).__name__}: {str(exc)[:200]}",
+                                      code="a2a_rpc_error", trace=trace) from exc
+        except (ValueError, TypeError, KeyError) as exc:
+            # SDK response parsing (e.g. 'Response has neither task nor message') - protocol violation.
+            raise PermanentAgentError(f"unparseable a2a response: {str(exc)[:200]}",
+                                      code="malformed_response", trace=trace) from exc
         trace["elapsed_ms"] = round((time.monotonic() - t0) * 1000, 1)
         if ev is None:
             raise RetryableAgentError("no response event", code="empty_response", trace=trace)

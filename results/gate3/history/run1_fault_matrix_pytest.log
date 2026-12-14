@@ -1,0 +1,37 @@
+....................................F........................            [100%]
+=================================== FAILURES ===================================
+______________ test_two_os_processes_race_every_job_claimed_once _______________
+
+queue = <orchestrator.queue.RedisQueue object at 0x7f8e36c846b0>
+redis_server = {'url': 'redis://127.0.0.1:37425/0', 'port': 37425, 'pid': 6092, 'dir': PosixPath('/tmp/mao-redis-giacirk8')}
+
+    async def test_two_os_processes_race_every_job_claimed_once(queue, redis_server):
+        n = 200
+        for i in range(n):
+            await queue.register(spec(run=f"race{i:03d}"))
+        ctx = mp.get_context("spawn")
+        out = ctx.Queue()
+        procs = [ctx.Process(target=_proc_claimer, args=(redis_server["url"], queue.ns, f"proc{i}", out)) for i in range(2)]
+        for p in procs:
+            p.start()
+        results = dict(out.get(timeout=60) for _ in procs)
+        for p in procs:
+            p.join(10)
+            assert p.exitcode == 0
+        all_ids = [j for ids in results.values() for j in ids]
+        assert len(all_ids) == n and len(set(all_ids)) == n
+>       assert all(len(ids) > 0 for ids in results.values()), "both processes should have competed"
+E       AssertionError: both processes should have competed
+E       assert False
+E        +  where False = all(<generator object test_two_os_processes_race_every_job_claimed_once.<locals>.<genexpr> at 0x7f8e36fb45f0>)
+
+tests/integration/test_queue.py:121: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/a2a/utils/telemetry.py:119
+  /root/mao/.venv/lib/python3.12/site-packages/a2a/utils/telemetry.py:119: DeprecationWarning: Legacy A2A tracing is deprecated and will be removed soon. Use a2a.plugins.otel.OpenTelemetryPlugin, or set OTEL_INSTRUMENTATION_A2A_SDK_ENABLED=false.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once
+1 failed, 60 passed, 1 warning in 45.55s

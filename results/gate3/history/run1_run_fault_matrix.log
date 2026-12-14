@@ -1,0 +1,6 @@
+# cmd: .venv/bin/python scripts/run_fault_matrix.py
+# start_utc: 2026-12-14T02:46:12Z
+# git_sha: ad3230d
+{"PASS": 17, "FAIL": 1, "NOT RUN": 0} 1 failed, 60 passed, 1 warning in 45.55s
+# end_utc: 2026-12-14T02:46:58Z
+# exit_code: 1

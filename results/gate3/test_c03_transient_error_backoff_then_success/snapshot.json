@@ -1,0 +1,302 @@
+{
+ "namespace": "test-c03-transient-error-backoff-then-su-684c",
+ "prefix": "mao:test-c03-transient-error-backoff-then-su-684c",
+ "jobs": {
+  "test-c03-transient-error-backoff-then-su-684c-r:planner:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216447130",
+   "committed_attempt": "1",
+   "role": "planner",
+   "deps": "[]",
+   "id": "test-c03-transient-error-backoff-then-su-684c-r:planner:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216446663",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "max_attempts": "3",
+   "payload_hash": "51cf44409e6341cad3ce5bb3b2a85c65cc4663fecdbc43a5c9cc421ff8a07815",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "completed_at_ms": "1797216447150",
+   "payload": "{\"deps\":[],\"job_id\":\"test-c03-transient-error-backoff-then-su-684c-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-c03-transient-error-backoff-then-su-684c-r\"}",
+   "token": "",
+   "created_at_ms": "1797216446663",
+   "updated_at_ms": "1797216447150",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
+   "state": "completed",
+   "committed_token": "91c5b8dd356cf363d91a57a614eb8502"
+  },
+  "test-c03-transient-error-backoff-then-su-684c-r:verifier:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216447346",
+   "committed_attempt": "1",
+   "role": "verifier",
+   "deps": "[\"test-c03-transient-error-backoff-then-su-684c-r:planner:0\", \"test-c03-transient-error-backoff-then-su-684c-r:coder:0\"]",
+   "id": "test-c03-transient-error-backoff-then-su-684c-r:verifier:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216447346",
+   "result_hash": "5a1904641e76de1aae819b33f54e94075d1f979a2cb630542324b8c0214f6636",
+   "max_attempts": "3",
+   "payload_hash": "3a4329c61e617105ca24c2923c68dc38c08215278d65925eb0d02295f3c00552",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "completed_at_ms": "1797216447403",
+   "payload": "{\"deps\":[\"test-c03-transient-error-backoff-then-su-684c-r:planner:0\",\"test-c03-transient-error-backoff-then-su-684c-r:coder:0\"],\"job_id\":\"test-c03-transient-error-backoff-then-su-684c-r:verifier:0\",\"revision\":0,\"role\":\"verifier\",\"run_id\":\"test-c03-transient-error-backoff-then-su-684c-r\"}",
+   "token": "",
+   "created_at_ms": "1797216447346",
+   "updated_at_ms": "1797216447403",
+   "result": "{\"accepted\":true,\"backend\":\"deterministic-rubric\",\"checks\":[{\"detail\":\"CandidateOutput valid\",\"name\":\"schema\",\"passed\":true},{\"detail\":\"artifact={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6} trusted={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6}\",\"name\":\"params_match_trusted\",\"passed\":true},{\"detail\":\"ok\",\"name\":\"table_matches_formula\",\"passed\":true},{\"detail\":\"cap=2000\",\"name\":\"cap_respected\",\"passed\":true},{\"detail\":\"unknown=[]\",\"name\":\"citations_exist\",\"passed\":true},{\"detail\":\"requires REF-001\",\"name\":\"cites_formula_reference\",\"passed\":true}],\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"artifact\\\": {\\\"assumptions\\\": [\\\"attempt numbering starts at 1 for the first retry delay\\\", \\\"no jitter in table\\\"], \\\"backend\",\"elapsed_ms\":9.7,\"event\":\"call_tool\",\"tool\":\"check_artifact\"}],\"revision\":0,\"rubric_id\":\"backoff-table:dev-001\"}",
+   "state": "completed",
+   "committed_token": "3de53d397b7dea73f952b335a10845de"
+  },
+  "test-c03-transient-error-backoff-then-su-684c-r:coder:0": {
+   "owner": "",
+   "attempt_count": "2",
+   "claimed_at_ms": "1797216447333",
+   "committed_attempt": "2",
+   "role": "coder",
+   "deps": "[\"test-c03-transient-error-backoff-then-su-684c-r:planner:0\", \"test-c03-transient-error-backoff-then-su-684c-r:researcher:0\"]",
+   "id": "test-c03-transient-error-backoff-then-su-684c-r:coder:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216447329",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "last_error_detail": "agent failed: injected transient error",
+   "max_attempts": "3",
+   "payload_hash": "67d6ab61f32e00d9cfed9c4234da6efb0e8e8bbd7bab98fcf1f979aa0e4d50a0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "completed_at_ms": "1797216447344",
+   "payload": "{\"deps\":[\"test-c03-transient-error-backoff-then-su-684c-r:planner:0\",\"test-c03-transient-error-backoff-then-su-684c-r:researcher:0\"],\"job_id\":\"test-c03-transient-error-backoff-then-su-684c-r:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"test-c03-transient-error-backoff-then-su-684c-r\"}",
+   "token": "",
+   "created_at_ms": "1797216447219",
+   "last_error_code": "agent_failed",
+   "updated_at_ms": "1797216447344",
+   "result": "{\"assumptions\":[\"attempt numbering starts at 1 for the first retry delay\",\"no jitter in table\"],\"backend\":\"scripted\",\"citations\":[\"REF-001\",\"REF-007\"],\"formula\":\"delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"revision\":0,\"table\":[{\"attempt\":1,\"delay_ms\":200},{\"attempt\":2,\"delay_ms\":400},{\"attempt\":3,\"delay_ms\":800},{\"attempt\":4,\"delay_ms\":1600},{\"attempt\":5,\"delay_ms\":2000},{\"attempt\":6,\"delay_ms\":2000}],\"task_id\":\"dev-001\"}",
+   "committed_token": "b4720f3166e2ca645ed2ba2df722384b",
+   "state": "completed"
+  },
+  "test-c03-transient-error-backoff-then-su-684c-r:researcher:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216447152",
+   "committed_attempt": "1",
+   "role": "researcher",
+   "deps": "[\"test-c03-transient-error-backoff-then-su-684c-r:planner:0\"]",
+   "id": "test-c03-transient-error-backoff-then-su-684c-r:researcher:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216447151",
+   "result_hash": "6acea02622c0b4e3f9a40d9219f01581a9d6aba7f3c01525510caffe6d2e8789",
+   "max_attempts": "3",
+   "payload_hash": "24218b6d666f1000e78fab59df8f26fef9b6ade96d46b6a62eda4d9f2d362100",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "completed_at_ms": "1797216447217",
+   "payload": "{\"deps\":[\"test-c03-transient-error-backoff-then-su-684c-r:planner:0\"],\"job_id\":\"test-c03-transient-error-backoff-then-su-684c-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-c03-transient-error-backoff-then-su-684c-r\"}",
+   "token": "",
+   "created_at_ms": "1797216447151",
+   "updated_at_ms": "1797216447217",
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":10.8,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":3,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":2,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":2.6,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}",
+   "state": "completed",
+   "committed_token": "c15dcb9751693ed61d16fbc86200899a"
+  }
+ },
+ "runs": {
+  "test-c03-transient-error-backoff-then-su-684c-r": {
+   "created_at_ms": "1797216446662",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "reason": "accepted_at_revision:0",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "final_job_id": "test-c03-transient-error-backoff-then-su-684c-r:verifier:0",
+   "updated_at_ms": "1797216447405",
+   "status": "succeeded",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "finished_at_ms": "1797216447405"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "test-c03-transient-error-backoff-then-su-684c-r"
+  ]
+ },
+ "run_jobs": {
+  "test-c03-transient-error-backoff-then-su-684c-r": [
+   "test-c03-transient-error-backoff-then-su-684c-r:coder:0",
+   "test-c03-transient-error-backoff-then-su-684c-r:planner:0",
+   "test-c03-transient-error-backoff-then-su-684c-r:researcher:0",
+   "test-c03-transient-error-backoff-then-su-684c-r:verifier:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "ts_ms": "1797216446662",
+   "stream_id": "1797216446662-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:planner:0",
+   "role": "planner",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "state": "pending",
+   "payload_hash": "51cf44409e6341cad3ce5bb3b2a85c65cc4663fecdbc43a5c9cc421ff8a07815",
+   "ts_ms": "1797216446663",
+   "stream_id": "1797216446663-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:planner:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "owner": "test-c03-transient-error-backoff-then-su-684c-w1",
+   "token_digest": "abfafe9f03b0",
+   "lease_until_ms": "1797216448630",
+   "state": "running",
+   "ts_ms": "1797216447130",
+   "stream_id": "1797216447130-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:planner:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "token_digest": "abfafe9f03b0",
+   "state": "completed",
+   "ts_ms": "1797216447150",
+   "stream_id": "1797216447150-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:researcher:0",
+   "role": "researcher",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "state": "pending",
+   "payload_hash": "24218b6d666f1000e78fab59df8f26fef9b6ade96d46b6a62eda4d9f2d362100",
+   "ts_ms": "1797216447151",
+   "stream_id": "1797216447151-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:researcher:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "owner": "test-c03-transient-error-backoff-then-su-684c-w1",
+   "token_digest": "b341de81e186",
+   "lease_until_ms": "1797216448652",
+   "state": "running",
+   "ts_ms": "1797216447152",
+   "stream_id": "1797216447152-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:researcher:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "result_hash": "6acea02622c0b4e3f9a40d9219f01581a9d6aba7f3c01525510caffe6d2e8789",
+   "token_digest": "b341de81e186",
+   "state": "completed",
+   "ts_ms": "1797216447217",
+   "stream_id": "1797216447217-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:coder:0",
+   "role": "coder",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "state": "pending",
+   "payload_hash": "67d6ab61f32e00d9cfed9c4234da6efb0e8e8bbd7bab98fcf1f979aa0e4d50a0",
+   "ts_ms": "1797216447219",
+   "stream_id": "1797216447219-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:coder:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "owner": "test-c03-transient-error-backoff-then-su-684c-w1",
+   "token_digest": "20ed72a9d43f",
+   "lease_until_ms": "1797216448720",
+   "state": "running",
+   "ts_ms": "1797216447220",
+   "stream_id": "1797216447220-0"
+  },
+  {
+   "type": "retry_scheduled",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:coder:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "error_class": "retryable",
+   "error_code": "agent_failed",
+   "delay_ms": "100",
+   "next_run_at_ms": "1797216447329",
+   "state": "pending",
+   "ts_ms": "1797216447229",
+   "stream_id": "1797216447229-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:coder:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "2",
+   "owner": "test-c03-transient-error-backoff-then-su-684c-w1",
+   "token_digest": "0769aa205960",
+   "lease_until_ms": "1797216448833",
+   "state": "running",
+   "ts_ms": "1797216447333",
+   "stream_id": "1797216447333-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:coder:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "2",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "token_digest": "0769aa205960",
+   "state": "completed",
+   "ts_ms": "1797216447344",
+   "stream_id": "1797216447344-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:verifier:0",
+   "role": "verifier",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "state": "pending",
+   "payload_hash": "3a4329c61e617105ca24c2923c68dc38c08215278d65925eb0d02295f3c00552",
+   "ts_ms": "1797216447346",
+   "stream_id": "1797216447346-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:verifier:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "owner": "test-c03-transient-error-backoff-then-su-684c-w1",
+   "token_digest": "04d573c72704",
+   "lease_until_ms": "1797216448846",
+   "state": "running",
+   "ts_ms": "1797216447346",
+   "stream_id": "1797216447346-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c03-transient-error-backoff-then-su-684c-r:verifier:0",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "attempt": "1",
+   "result_hash": "5a1904641e76de1aae819b33f54e94075d1f979a2cb630542324b8c0214f6636",
+   "token_digest": "04d573c72704",
+   "state": "completed",
+   "ts_ms": "1797216447403",
+   "stream_id": "1797216447403-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "test-c03-transient-error-backoff-then-su-684c-r",
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "final_job_id": "test-c03-transient-error-backoff-then-su-684c-r:verifier:0",
+   "ts_ms": "1797216447405",
+   "stream_id": "1797216447405-0"
+  }
+ ]
+}

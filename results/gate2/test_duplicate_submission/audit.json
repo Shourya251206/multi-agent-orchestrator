@@ -11,7 +11,7 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-duplicate-submission-79f9-r": {
+  "test-duplicate-submission-7731-r": {
    "status": "succeeded",
    "reason": "accepted_at_revision:0",
    "jobs": 4,

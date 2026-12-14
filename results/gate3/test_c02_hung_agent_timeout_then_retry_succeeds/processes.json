@@ -1,0 +1,40 @@
+[
+ {
+  "name": "test-c02-hung-agent-timeout-then-retry-s-adbf-coord-c",
+  "pid": 6182,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-c02-hung-agent-timeout-then-retry-s-adbf"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c02-hung-agent-timeout-then-retry-s-adbf-coord-c.log"
+ },
+ {
+  "name": "test-c02-hung-agent-timeout-then-retry-s-adbf-worker-w1",
+  "pid": 6183,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-c02-hung-agent-timeout-then-retry-s-adbf",
+   "--worker-id",
+   "test-c02-hung-agent-timeout-then-retry-s-adbf-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c02-hung-agent-timeout-then-retry-s-adbf-worker-w1.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-c02-hung-agent-timeout-then-retry-s-adbf-coord-c",
+  "pid": 6182,
+  "ts_unix_ms": 1797216442739
+ },
+ {
+  "event": "spawn",
+  "name": "test-c02-hung-agent-timeout-then-retry-s-adbf-worker-w1",
+  "pid": 6183,
+  "ts_unix_ms": 1797216442740
+ }
+]

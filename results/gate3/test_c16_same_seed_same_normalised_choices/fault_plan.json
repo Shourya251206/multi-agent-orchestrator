@@ -1,0 +1,18 @@
+{
+ "name": "seed-a",
+ "seed": 1607,
+ "entries": {
+  "seedrun-1a0f-2:planner:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "seedrun-548d-1:planner:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "seedrun-ecca-0:planner:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "seedrun-ecca-0:verifier:0|1|agent.on_request": {
+   "action": "transient_error"
+  }
+ }
+}

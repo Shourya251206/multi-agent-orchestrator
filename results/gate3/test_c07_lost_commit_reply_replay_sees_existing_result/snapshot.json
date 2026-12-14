@@ -1,0 +1,275 @@
+{
+ "namespace": "test-c07-lost-commit-reply-replay-sees-e-0524",
+ "prefix": "mao:test-c07-lost-commit-reply-replay-sees-e-0524",
+ "jobs": {
+  "test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216455009",
+   "committed_attempt": "1",
+   "role": "coder",
+   "deps": "[\"test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0\", \"test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0\"]",
+   "id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216455009",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "max_attempts": "3",
+   "payload_hash": "08178e8e4f94cb5f48709e2a76abeb87e8a4dc424357704ec29cb40d3b1056d3",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "completed_at_ms": "1797216455020",
+   "payload": "{\"deps\":[\"test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0\",\"test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0\"],\"job_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r\"}",
+   "token": "",
+   "created_at_ms": "1797216455009",
+   "updated_at_ms": "1797216455020",
+   "result": "{\"assumptions\":[\"attempt numbering starts at 1 for the first retry delay\",\"no jitter in table\"],\"backend\":\"scripted\",\"citations\":[\"REF-001\",\"REF-007\"],\"formula\":\"delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"revision\":0,\"table\":[{\"attempt\":1,\"delay_ms\":200},{\"attempt\":2,\"delay_ms\":400},{\"attempt\":3,\"delay_ms\":800},{\"attempt\":4,\"delay_ms\":1600},{\"attempt\":5,\"delay_ms\":2000},{\"attempt\":6,\"delay_ms\":2000}],\"task_id\":\"dev-001\"}",
+   "state": "completed",
+   "committed_token": "3ac37101e07b11d62616ba518c83b771"
+  },
+  "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216455022",
+   "committed_attempt": "1",
+   "role": "verifier",
+   "deps": "[\"test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0\", \"test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0\"]",
+   "id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216455022",
+   "result_hash": "a49fcd06afc1c271f7e5637003554a08a1dbd06dddb961cd42c7c06402272e62",
+   "max_attempts": "3",
+   "payload_hash": "c10f97cbd8e3ce500e7747f5b86ee7bf80229a10828e638afc39b36c6bfd7eb8",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "completed_at_ms": "1797216455074",
+   "payload": "{\"deps\":[\"test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0\",\"test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0\"],\"job_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0\",\"revision\":0,\"role\":\"verifier\",\"run_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r\"}",
+   "token": "",
+   "created_at_ms": "1797216455022",
+   "updated_at_ms": "1797216455074",
+   "result": "{\"accepted\":true,\"backend\":\"deterministic-rubric\",\"checks\":[{\"detail\":\"CandidateOutput valid\",\"name\":\"schema\",\"passed\":true},{\"detail\":\"artifact={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6} trusted={'base_ms': 200, 'cap_ms': 2000, 'attempts': 6}\",\"name\":\"params_match_trusted\",\"passed\":true},{\"detail\":\"ok\",\"name\":\"table_matches_formula\",\"passed\":true},{\"detail\":\"cap=2000\",\"name\":\"cap_respected\",\"passed\":true},{\"detail\":\"unknown=[]\",\"name\":\"citations_exist\",\"passed\":true},{\"detail\":\"requires REF-001\",\"name\":\"cites_formula_reference\",\"passed\":true}],\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"artifact\\\": {\\\"assumptions\\\": [\\\"attempt numbering starts at 1 for the first retry delay\\\", \\\"no jitter in table\\\"], \\\"backend\",\"elapsed_ms\":7.1,\"event\":\"call_tool\",\"tool\":\"check_artifact\"}],\"revision\":0,\"rubric_id\":\"backoff-table:dev-001\"}",
+   "state": "completed",
+   "committed_token": "a4c6090850c29255a79ba94ab3c98d26"
+  },
+  "test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216454943",
+   "committed_attempt": "1",
+   "role": "researcher",
+   "deps": "[\"test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0\"]",
+   "id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216454942",
+   "result_hash": "f77a91c65eb2c3378808c82c8295a39212252afdd8069fa898b9d03cc4d08424",
+   "max_attempts": "3",
+   "payload_hash": "d33977307560ad7411a46e0d0b0adfe7fe79e12f612a6de459851fed8ab2b540",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "completed_at_ms": "1797216455007",
+   "payload": "{\"deps\":[\"test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0\"],\"job_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r\"}",
+   "token": "",
+   "created_at_ms": "1797216454942",
+   "updated_at_ms": "1797216455007",
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff delay\\\"}\",\"elapsed_ms\":7.6,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.7,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":2.7,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.9,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff delay\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"}]}",
+   "state": "completed",
+   "committed_token": "633760f7115f983b51fea6a0755141e3"
+  },
+  "test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0": {
+   "owner": "",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216454921",
+   "committed_attempt": "1",
+   "role": "planner",
+   "deps": "[]",
+   "id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216454452",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "max_attempts": "3",
+   "payload_hash": "625ebe2a517549d0f40ed1a2504747f5de932ac420ee1e58278a18daaef74e2c",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "completed_at_ms": "1797216454941",
+   "payload": "{\"deps\":[],\"job_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-c07-lost-commit-reply-replay-sees-e-0524-r\"}",
+   "token": "",
+   "created_at_ms": "1797216454452",
+   "updated_at_ms": "1797216454941",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
+   "state": "completed",
+   "committed_token": "ad0d313f0e0d3a996bdc7a3e965533de"
+  }
+ },
+ "runs": {
+  "test-c07-lost-commit-reply-replay-sees-e-0524-r": {
+   "created_at_ms": "1797216454452",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "reason": "accepted_at_revision:0",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "final_job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0",
+   "updated_at_ms": "1797216455076",
+   "status": "succeeded",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "finished_at_ms": "1797216455076"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "test-c07-lost-commit-reply-replay-sees-e-0524-r"
+  ]
+ },
+ "run_jobs": {
+  "test-c07-lost-commit-reply-replay-sees-e-0524-r": [
+   "test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0",
+   "test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0",
+   "test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0",
+   "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "ts_ms": "1797216454452",
+   "stream_id": "1797216454452-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0",
+   "role": "planner",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "state": "pending",
+   "payload_hash": "625ebe2a517549d0f40ed1a2504747f5de932ac420ee1e58278a18daaef74e2c",
+   "ts_ms": "1797216454452",
+   "stream_id": "1797216454452-1"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "owner": "test-c07-lost-commit-reply-replay-sees-e-0524-w1",
+   "token_digest": "b0dca8e9c878",
+   "lease_until_ms": "1797216456421",
+   "state": "running",
+   "ts_ms": "1797216454921",
+   "stream_id": "1797216454921-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:planner:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "token_digest": "b0dca8e9c878",
+   "state": "completed",
+   "ts_ms": "1797216454941",
+   "stream_id": "1797216454941-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0",
+   "role": "researcher",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "state": "pending",
+   "payload_hash": "d33977307560ad7411a46e0d0b0adfe7fe79e12f612a6de459851fed8ab2b540",
+   "ts_ms": "1797216454942",
+   "stream_id": "1797216454943-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "owner": "test-c07-lost-commit-reply-replay-sees-e-0524-w1",
+   "token_digest": "99740ed2703d",
+   "lease_until_ms": "1797216456443",
+   "state": "running",
+   "ts_ms": "1797216454943",
+   "stream_id": "1797216454943-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:researcher:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "result_hash": "f77a91c65eb2c3378808c82c8295a39212252afdd8069fa898b9d03cc4d08424",
+   "token_digest": "99740ed2703d",
+   "state": "completed",
+   "ts_ms": "1797216455007",
+   "stream_id": "1797216455007-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0",
+   "role": "coder",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "state": "pending",
+   "payload_hash": "08178e8e4f94cb5f48709e2a76abeb87e8a4dc424357704ec29cb40d3b1056d3",
+   "ts_ms": "1797216455009",
+   "stream_id": "1797216455009-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "owner": "test-c07-lost-commit-reply-replay-sees-e-0524-w1",
+   "token_digest": "10ec858b5f65",
+   "lease_until_ms": "1797216456509",
+   "state": "running",
+   "ts_ms": "1797216455009",
+   "stream_id": "1797216455009-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:coder:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "result_hash": "36002bbd963b69198a05face8d684535d1d83ccd1331ed8aa7f90d8d0743ec5b",
+   "token_digest": "10ec858b5f65",
+   "state": "completed",
+   "ts_ms": "1797216455020",
+   "stream_id": "1797216455020-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0",
+   "role": "verifier",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "state": "pending",
+   "payload_hash": "c10f97cbd8e3ce500e7747f5b86ee7bf80229a10828e638afc39b36c6bfd7eb8",
+   "ts_ms": "1797216455022",
+   "stream_id": "1797216455022-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "owner": "test-c07-lost-commit-reply-replay-sees-e-0524-w1",
+   "token_digest": "de9dde65f951",
+   "lease_until_ms": "1797216456522",
+   "state": "running",
+   "ts_ms": "1797216455022",
+   "stream_id": "1797216455022-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "attempt": "1",
+   "result_hash": "a49fcd06afc1c271f7e5637003554a08a1dbd06dddb961cd42c7c06402272e62",
+   "token_digest": "de9dde65f951",
+   "state": "completed",
+   "ts_ms": "1797216455074",
+   "stream_id": "1797216455074-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r",
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "final_job_id": "test-c07-lost-commit-reply-replay-sees-e-0524-r:verifier:0",
+   "ts_ms": "1797216455076",
+   "stream_id": "1797216455076-0"
+  }
+ ]
+}

@@ -1,1 +1,1 @@
-{"a2a_task_id": "1ead0705-6266-427a-9840-6cee89886c36", "action": "permanent_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "test-agent-rejects-permanent-input-f4ed-r:researcher:0", "pid": 5802, "ts_unix_ms": 1797216092538}
+{"a2a_task_id": "8921c842-64d2-4ee8-a3c0-8e5715fa7df9", "action": "permanent_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0", "pid": 6179, "ts_unix_ms": 1797216480249}

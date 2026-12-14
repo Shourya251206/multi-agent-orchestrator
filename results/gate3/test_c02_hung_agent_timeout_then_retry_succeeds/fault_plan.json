@@ -1,0 +1,10 @@
+{
+ "entries": {
+  "test-c02-hung-agent-timeout-then-retry-s-adbf-r:researcher:0|1|agent.on_request": {
+   "action": "hang",
+   "seconds": 2.0
+  }
+ },
+ "name": "test-c02-hung-agent-timeout-then-retry-s-adbf-hang",
+ "seed": 0
+}

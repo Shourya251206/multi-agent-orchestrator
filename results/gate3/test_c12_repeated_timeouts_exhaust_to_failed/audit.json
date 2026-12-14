@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "violations": [],
+ "job_states": {
+  "failed": 1
+ },
+ "jobs": 1,
+ "commit_events": 0,
+ "duplicate_authoritative_commits": 0,
+ "stale_or_expired_commit_rejections": 0,
+ "lost_registered_jobs": [],
+ "nonterminal_jobs": [],
+ "runs": {
+  "test-c12-repeated-timeouts-exhaust-to-fa-5772-r": {
+   "status": "failed",
+   "reason": "job_failed:test-c12-repeated-timeouts-exhaust-to-fa-5772-r:planner:0:exhausted:timeout",
+   "jobs": 1,
+   "nonterminal": []
+  }
+ }
+}

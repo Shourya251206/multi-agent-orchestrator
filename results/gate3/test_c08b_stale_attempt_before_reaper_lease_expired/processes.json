@@ -1,0 +1,40 @@
+[
+ {
+  "name": "test-c08b-stale-attempt-before-reaper-le-b600-worker-w1",
+  "pid": 6202,
+  "argv": [
+   "-m",
+   "orchestrator.worker",
+   "--namespace",
+   "test-c08b-stale-attempt-before-reaper-le-b600",
+   "--worker-id",
+   "test-c08b-stale-attempt-before-reaper-le-b600-w1"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c08b-stale-attempt-before-reaper-le-b600-worker-w1.log"
+ },
+ {
+  "name": "test-c08b-stale-attempt-before-reaper-le-b600-coord-c",
+  "pid": 6203,
+  "argv": [
+   "-m",
+   "orchestrator.coordinator",
+   "--namespace",
+   "test-c08b-stale-attempt-before-reaper-le-b600"
+  ],
+  "returncode": null,
+  "log": "/tmp/mao-e2e/logs/test-c08b-stale-attempt-before-reaper-le-b600-coord-c.log"
+ },
+ {
+  "event": "spawn",
+  "name": "test-c08b-stale-attempt-before-reaper-le-b600-worker-w1",
+  "pid": 6202,
+  "ts_unix_ms": 1797216458069
+ },
+ {
+  "event": "spawn",
+  "name": "test-c08b-stale-attempt-before-reaper-le-b600-coord-c",
+  "pid": 6203,
+  "ts_unix_ms": 1797216460860
+ }
+]

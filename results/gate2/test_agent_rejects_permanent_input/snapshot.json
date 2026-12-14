@@ -1,164 +1,164 @@
 {
- "namespace": "test-agent-rejects-permanent-input-f4ed",
- "prefix": "mao:test-agent-rejects-permanent-input-f4ed",
+ "namespace": "test-agent-rejects-permanent-input-1259",
+ "prefix": "mao:test-agent-rejects-permanent-input-1259",
  "jobs": {
-  "test-agent-rejects-permanent-input-f4ed-r:researcher:0": {
-   "created_at_ms": "1797216092533",
-   "last_error_detail": "agent rejected: injected permanent error",
-   "failure_reason": "permanent:agent_rejected",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
-   "payload_hash": "032356a7c091029b08261b5fcdf0b1e6c0e83eb1f939bb00c1a594a813f49736",
+  "test-agent-rejects-permanent-input-1259-r:researcher:0": {
    "owner": "",
-   "id": "test-agent-rejects-permanent-input-f4ed-r:researcher:0",
-   "state": "failed",
-   "token": "",
-   "failed_at_ms": "1797216092541",
-   "next_run_at_ms": "1797216092533",
-   "max_attempts": "3",
+   "attempt_count": "1",
+   "claimed_at_ms": "1797216480243",
    "role": "researcher",
-   "payload": "{\"deps\":[\"test-agent-rejects-permanent-input-f4ed-r:planner:0\"],\"job_id\":\"test-agent-rejects-permanent-input-f4ed-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-agent-rejects-permanent-input-f4ed-r\"}",
-   "deps": "[\"test-agent-rejects-permanent-input-f4ed-r:planner:0\"]",
+   "failed_at_ms": "1797216480252",
+   "deps": "[\"test-agent-rejects-permanent-input-1259-r:planner:0\"]",
+   "id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
    "lease_until_ms": "0",
-   "attempt_count": "1",
-   "updated_at_ms": "1797216092541",
-   "claimed_at_ms": "1797216092533",
-   "last_error_code": "agent_rejected"
-  },
-  "test-agent-rejects-permanent-input-f4ed-r:planner:0": {
-   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
-   "completed_at_ms": "1797216092532",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
-   "payload_hash": "7ae85b90adfb0d6508a5eddc4e9b9c0d9be587693b1b27524165731c62754dfb",
-   "owner": "",
-   "id": "test-agent-rejects-permanent-input-f4ed-r:planner:0",
-   "state": "completed",
-   "token": "",
-   "next_run_at_ms": "1797216092046",
+   "next_run_at_ms": "1797216480243",
+   "last_error_detail": "agent rejected: injected permanent error",
    "max_attempts": "3",
-   "role": "planner",
-   "payload": "{\"deps\":[],\"job_id\":\"test-agent-rejects-permanent-input-f4ed-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-agent-rejects-permanent-input-f4ed-r\"}",
-   "deps": "[]",
-   "lease_until_ms": "0",
+   "payload_hash": "d1bfbf0e7197bfb8d16332e7f898e1a24f9823dcf3dc13a29adbaabd1dd60b5c",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "payload": "{\"deps\":[\"test-agent-rejects-permanent-input-1259-r:planner:0\"],\"job_id\":\"test-agent-rejects-permanent-input-1259-r:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"test-agent-rejects-permanent-input-1259-r\"}",
+   "token": "",
+   "created_at_ms": "1797216480243",
+   "last_error_code": "agent_rejected",
+   "failure_reason": "permanent:agent_rejected",
+   "updated_at_ms": "1797216480252",
+   "state": "failed"
+  },
+  "test-agent-rejects-permanent-input-1259-r:planner:0": {
+   "owner": "",
    "attempt_count": "1",
-   "updated_at_ms": "1797216092532",
-   "claimed_at_ms": "1797216092512",
+   "claimed_at_ms": "1797216480222",
    "committed_attempt": "1",
-   "committed_token": "121114d30c3ceeb46d02e291dbecc217",
-   "created_at_ms": "1797216092046",
-   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}"
+   "role": "planner",
+   "deps": "[]",
+   "id": "test-agent-rejects-permanent-input-1259-r:planner:0",
+   "lease_until_ms": "0",
+   "next_run_at_ms": "1797216479755",
+   "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
+   "max_attempts": "3",
+   "payload_hash": "c8cb74d66eca84f33e576bfe2f2b5ede730c82c983f6aa55a365fdd4ba6d1914",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "completed_at_ms": "1797216480242",
+   "payload": "{\"deps\":[],\"job_id\":\"test-agent-rejects-permanent-input-1259-r:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"test-agent-rejects-permanent-input-1259-r\"}",
+   "token": "",
+   "created_at_ms": "1797216479755",
+   "updated_at_ms": "1797216480242",
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"research_query\":\"capped exponential backoff delay\",\"rubric_id\":\"backoff-table:dev-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"dev-001\"}",
+   "state": "completed",
+   "committed_token": "4792751392fc61d105585deb0e5c8c4e"
   }
  },
  "runs": {
-  "test-agent-rejects-permanent-input-f4ed-r": {
-   "reason": "job_failed:test-agent-rejects-permanent-input-f4ed-r:researcher:0:permanent:agent_rejected",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
-   "created_at_ms": "1797216092045",
+  "test-agent-rejects-permanent-input-1259-r": {
+   "created_at_ms": "1797216479754",
    "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":200,\"cap_ms\":2000},\"query\":\"capped exponential backoff delay\",\"scripted_flawed_revisions\":0,\"task_id\":\"dev-001\",\"title\":\"Retry delay table, default parameters\"}}",
+   "reason": "job_failed:test-agent-rejects-permanent-input-1259-r:researcher:0:permanent:agent_rejected",
    "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
-   "finished_at_ms": "1797216092827",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
+   "final_job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
+   "updated_at_ms": "1797216480536",
    "status": "failed",
-   "final_job_id": "test-agent-rejects-permanent-input-f4ed-r:researcher:0",
-   "updated_at_ms": "1797216092827",
-   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631"
+   "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
+   "finished_at_ms": "1797216480536"
   }
  },
  "indexes": {
-  "failed": {
-   "test-agent-rejects-permanent-input-f4ed-r:researcher:0": 1797216092541
-  },
   "runs": [
-   "test-agent-rejects-permanent-input-f4ed-r"
-  ]
+   "test-agent-rejects-permanent-input-1259-r"
+  ],
+  "failed": {
+   "test-agent-rejects-permanent-input-1259-r:researcher:0": 1797216480252
+  }
  },
  "run_jobs": {
-  "test-agent-rejects-permanent-input-f4ed-r": [
-   "test-agent-rejects-permanent-input-f4ed-r:planner:0",
-   "test-agent-rejects-permanent-input-f4ed-r:researcher:0"
+  "test-agent-rejects-permanent-input-1259-r": [
+   "test-agent-rejects-permanent-input-1259-r:planner:0",
+   "test-agent-rejects-permanent-input-1259-r:researcher:0"
   ]
  },
  "events": [
   {
    "type": "run_created",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "input_hash": "8e797bace8d19c2d87d43bd89422fbda2cc39afe1a9445f6eabd5ad34a077631",
-   "ts_ms": "1797216092045",
-   "stream_id": "1797216092045-0"
+   "ts_ms": "1797216479754",
+   "stream_id": "1797216479754-0"
   },
   {
    "type": "registered",
-   "job_id": "test-agent-rejects-permanent-input-f4ed-r:planner:0",
+   "job_id": "test-agent-rejects-permanent-input-1259-r:planner:0",
    "role": "planner",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "state": "pending",
-   "payload_hash": "7ae85b90adfb0d6508a5eddc4e9b9c0d9be587693b1b27524165731c62754dfb",
-   "ts_ms": "1797216092046",
-   "stream_id": "1797216092046-0"
+   "payload_hash": "c8cb74d66eca84f33e576bfe2f2b5ede730c82c983f6aa55a365fdd4ba6d1914",
+   "ts_ms": "1797216479755",
+   "stream_id": "1797216479755-0"
   },
   {
    "type": "claimed",
-   "job_id": "test-agent-rejects-permanent-input-f4ed-r:planner:0",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "job_id": "test-agent-rejects-permanent-input-1259-r:planner:0",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "attempt": "1",
-   "owner": "test-agent-rejects-permanent-input-f4ed-w1",
-   "token_digest": "506bb182663f",
-   "lease_until_ms": "1797216094012",
+   "owner": "test-agent-rejects-permanent-input-1259-w1",
+   "token_digest": "90a4f071d9e5",
+   "lease_until_ms": "1797216481722",
    "state": "running",
-   "ts_ms": "1797216092512",
-   "stream_id": "1797216092512-0"
+   "ts_ms": "1797216480222",
+   "stream_id": "1797216480222-0"
   },
   {
    "type": "committed",
-   "job_id": "test-agent-rejects-permanent-input-f4ed-r:planner:0",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "job_id": "test-agent-rejects-permanent-input-1259-r:planner:0",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "attempt": "1",
    "result_hash": "73df4f71fe3dc871d5f33bcbc4ba76c76d4ef03753bc8f0dabc9cdc045048ab5",
-   "token_digest": "506bb182663f",
+   "token_digest": "90a4f071d9e5",
    "state": "completed",
-   "ts_ms": "1797216092532",
-   "stream_id": "1797216092532-0"
+   "ts_ms": "1797216480242",
+   "stream_id": "1797216480242-0"
   },
   {
    "type": "registered",
-   "job_id": "test-agent-rejects-permanent-input-f4ed-r:researcher:0",
+   "job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
    "role": "researcher",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "state": "pending",
-   "payload_hash": "032356a7c091029b08261b5fcdf0b1e6c0e83eb1f939bb00c1a594a813f49736",
-   "ts_ms": "1797216092533",
-   "stream_id": "1797216092533-0"
+   "payload_hash": "d1bfbf0e7197bfb8d16332e7f898e1a24f9823dcf3dc13a29adbaabd1dd60b5c",
+   "ts_ms": "1797216480243",
+   "stream_id": "1797216480243-0"
   },
   {
    "type": "claimed",
-   "job_id": "test-agent-rejects-permanent-input-f4ed-r:researcher:0",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "attempt": "1",
-   "owner": "test-agent-rejects-permanent-input-f4ed-w1",
-   "token_digest": "a7a5ab296355",
-   "lease_until_ms": "1797216094033",
+   "owner": "test-agent-rejects-permanent-input-1259-w1",
+   "token_digest": "8cd8d573e185",
+   "lease_until_ms": "1797216481743",
    "state": "running",
-   "ts_ms": "1797216092533",
-   "stream_id": "1797216092533-1"
+   "ts_ms": "1797216480243",
+   "stream_id": "1797216480243-1"
   },
   {
    "type": "failed",
-   "job_id": "test-agent-rejects-permanent-input-f4ed-r:researcher:0",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "attempt": "1",
    "reason": "permanent:agent_rejected",
    "error_class": "permanent",
    "error_code": "agent_rejected",
    "state": "failed",
-   "ts_ms": "1797216092541",
-   "stream_id": "1797216092541-0"
+   "ts_ms": "1797216480252",
+   "stream_id": "1797216480252-0"
   },
   {
    "type": "run_finished",
-   "run_id": "test-agent-rejects-permanent-input-f4ed-r",
+   "run_id": "test-agent-rejects-permanent-input-1259-r",
    "status": "failed",
-   "reason": "job_failed:test-agent-rejects-permanent-input-f4ed-r:researcher:0:permanent:agent_rejected",
-   "final_job_id": "test-agent-rejects-permanent-input-f4ed-r:researcher:0",
-   "ts_ms": "1797216092827",
-   "stream_id": "1797216092828-0"
+   "reason": "job_failed:test-agent-rejects-permanent-input-1259-r:researcher:0:permanent:agent_rejected",
+   "final_job_id": "test-agent-rejects-permanent-input-1259-r:researcher:0",
+   "ts_ms": "1797216480536",
+   "stream_id": "1797216480536-0"
   }
  ]
 }

@@ -1,0 +1,190 @@
+{
+ "utc": "2026-12-14T02:48:08.079093+00:00",
+ "pytest_exit_code": 0,
+ "pytest_tail": "61 passed, 1 warning in 47.18s",
+ "cases": [
+  {
+   "case": 1,
+   "description": "clean pipeline, all 4 roles, real A2A/MCP",
+   "status": "PASS",
+   "mechanism": "real processes",
+   "tests": {
+    "tests/e2e/test_workflow.py::test_clean_pipeline_all_roles_via_a2a_and_mcp": "PASS"
+   }
+  },
+  {
+   "case": 2,
+   "description": "agent hangs > RPC deadline; retry succeeds",
+   "status": "PASS",
+   "mechanism": "injected hang in real agent",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c02_hung_agent_timeout_then_retry_succeeds": "PASS"
+   }
+  },
+  {
+   "case": 3,
+   "description": "transient agent error; backoff observed; next attempt succeeds",
+   "status": "PASS",
+   "mechanism": "injected error in real agent",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c03_transient_error_backoff_then_success": "PASS"
+   }
+  },
+  {
+   "case": 4,
+   "description": "worker SIGKILL after claim before remote call; reaper recovers",
+   "status": "PASS",
+   "mechanism": "real SIGKILL of owned worker process",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c04_worker_sigkill_after_claim_reaper_recovers": "PASS"
+   }
+  },
+  {
+   "case": 5,
+   "description": "worker SIGKILL after remote success before commit; remote twice, one commit",
+   "status": "PASS",
+   "mechanism": "real SIGKILL",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c05_worker_sigkill_after_remote_before_commit": "PASS"
+   }
+  },
+  {
+   "case": 6,
+   "description": "worker SIGKILL after commit before successor; reconciler creates successor once",
+   "status": "PASS",
+   "mechanism": "real SIGKILL + coordinator (re)start",
+   "tests": {
+    "tests/e2e/test_workflow.py::test_coordinator_restart_recovers_commit_before_successor": "PASS",
+    "tests/e2e/test_faults.py::test_c06_worker_sigkill_after_commit_live_reconciler_creates_successor_once": "PASS"
+   }
+  },
+  {
+   "case": 7,
+   "description": "lost commit reply after durable commit; replay sees existing result",
+   "status": "PASS",
+   "mechanism": "SIMULATED reply loss (exception after real commit)",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c07_lost_commit_reply_replay_sees_existing_result": "PASS"
+   }
+  },
+  {
+   "case": 8,
+   "description": "stale attempt returns after replacement; fencing rejects; valid result intact",
+   "status": "PASS",
+   "mechanism": "paused real worker process",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c08_stale_attempt_after_replacement_is_fenced": "PASS",
+    "tests/e2e/test_faults.py::test_c08b_stale_attempt_before_reaper_lease_expired": "PASS",
+    "tests/integration/test_queue.py::test_stale_token_rejected_after_reap_and_new_attempt": "PASS"
+   }
+  },
+  {
+   "case": 9,
+   "description": "two workers race to claim; one wins",
+   "status": "PASS",
+   "mechanism": "real Redis, 20 connections / 2 OS processes",
+   "tests": {
+    "tests/integration/test_queue.py::test_concurrent_claim_single_job_one_winner": "PASS",
+    "tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once": "PASS"
+   }
+  },
+  {
+   "case": 10,
+   "description": "duplicate submission identical -> existing; conflicting -> rejected",
+   "status": "PASS",
+   "mechanism": "real",
+   "tests": {
+    "tests/integration/test_queue.py::test_register_idempotent_and_conflict": "PASS",
+    "tests/e2e/test_workflow.py::test_duplicate_submission": "PASS"
+   }
+  },
+  {
+   "case": 11,
+   "description": "permanent invalid payload / nonretryable response -> failed, no retry storm",
+   "status": "PASS",
+   "mechanism": "injected",
+   "tests": {
+    "tests/e2e/test_workflow.py::test_permanent_invalid_result_fails_without_retry": "PASS",
+    "tests/e2e/test_workflow.py::test_agent_rejects_permanent_input": "PASS",
+    "tests/integration/test_queue.py::test_permanent_error_fails_first_attempt": "PASS"
+   }
+  },
+  {
+   "case": 12,
+   "description": "repeated timeouts -> exactly max attempts, failed + dead-letter, no dangling running",
+   "status": "PASS",
+   "mechanism": "injected hang x3",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c12_repeated_timeouts_exhaust_to_failed": "PASS",
+    "tests/integration/test_queue.py::test_reaper_exhausts_no_infinite_renewal": "PASS"
+   }
+  },
+  {
+   "case": 13,
+   "description": "verifier rejects then accepts revision; cap terminates",
+   "status": "PASS",
+   "mechanism": "scripted flawed revisions (fixture knob)",
+   "tests": {
+    "tests/e2e/test_workflow.py::test_verifier_rejection_then_revision_accepted": "PASS",
+    "tests/e2e/test_workflow.py::test_revision_cap_terminates_run": "PASS"
+   }
+  },
+  {
+   "case": 14,
+   "description": "kill/restart a real agent service; worker retries after recovery",
+   "status": "PASS",
+   "mechanism": "real SIGKILL + restart of agent process; max_attempts=6 override",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c14_agent_service_sigkill_and_restart": "PASS"
+   }
+  },
+  {
+   "case": 15,
+   "description": "Redis process restart on same AOF storage",
+   "status": "PASS",
+   "mechanism": "real SIGKILL of owned redis-server; queue level",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c15_redis_sigkill_restart_same_aof[always]": "PASS",
+    "tests/e2e/test_faults.py::test_c15_redis_sigkill_restart_same_aof[everysec]": "PASS"
+   }
+  },
+  {
+   "case": 16,
+   "description": "same seed -> same normalised fault choices",
+   "status": "PASS",
+   "mechanism": "two full executions",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c16_same_seed_same_normalised_choices": "PASS"
+   }
+  },
+  {
+   "case": 17,
+   "description": "independent audit negative controls fail",
+   "status": "PASS",
+   "mechanism": "mutated snapshot copies",
+   "tests": {
+    "tests/e2e/test_faults.py::test_c17_audit_negative_controls": "PASS"
+   }
+  },
+  {
+   "case": 18,
+   "description": "unauthorised tools, malformed A2A, invalid graph, bounded artifacts",
+   "status": "PASS",
+   "mechanism": "real HTTP fake agent + unit",
+   "tests": {
+    "tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified": "PASS",
+    "tests/integration/test_a2a_malformed.py::test_agent_down_is_retryable_connection_error": "PASS",
+    "tests/integration/test_a2a_malformed.py::test_role_not_in_allowlist_is_permanent": "PASS",
+    "tests/integration/test_queue.py::test_graph_guard_self_or_unknown_dependency_never_registers": "PASS",
+    "tests/integration/test_queue.py::test_result_size_bound": "PASS",
+    "tests/unit/test_policy_and_models.py::test_agent_request_schema_bounds": "PASS",
+    "tests/unit/test_policy_and_models.py::test_mcp_tool_bounds": "PASS"
+   }
+  }
+ ],
+ "counts": {
+  "PASS": 18,
+  "FAIL": 0,
+  "NOT RUN": 0
+ }
+}

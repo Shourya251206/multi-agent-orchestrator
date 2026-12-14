@@ -1,0 +1,1 @@
+{"old_pid": 6180, "new_pid": 6208, "kill_exit": -9, "config_overrides": {"MAO_CFG_MAX_ATTEMPTS": "6", "MAO_CFG_BACKOFF_BASE_MS": "400", "MAO_CFG_BACKOFF_CAP_MS": "2000"}, "coder_attempts": "3", "first_error": "connection"}

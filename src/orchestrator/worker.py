@@ -187,6 +187,13 @@ async def serve(namespace: str, cfg: Config, worker_id: str, stop: asyncio.Event
             await asyncio.sleep(backoff)
             backoff = min(backoff * 2, 2.0)
             continue
+        except Exception:
+            # Safety net: an unexpected bug must not kill the worker process. The claimed attempt (if any)
+            # stays running until its lease expires and the reaper applies the bounded retry policy.
+            log.exception("unexpected worker error; continuing after backoff")
+            await asyncio.sleep(backoff)
+            backoff = min(backoff * 2, 2.0)
+            continue
         if not busy:
             try:
                 await asyncio.wait_for(stop.wait(), timeout=cfg.poll_interval_ms / 1000)

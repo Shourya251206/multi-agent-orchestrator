@@ -76,6 +76,11 @@ def load_config(name: str | None = None, **overrides) -> Config:
     unknown = set(data) - known
     if unknown:
         raise ValueError(f"unknown config keys in {path}: {sorted(unknown)}")
+    # Test/operator overrides: MAO_CFG_<KEY>=<int>, e.g. MAO_CFG_MAX_ATTEMPTS=6 (recorded in evidence when used).
+    for f in fields(Config):
+        env = os.environ.get(f"MAO_CFG_{f.name.upper()}")
+        if env is not None and f.name not in ("name", "host", "ports"):
+            data[f.name] = int(env)
     data.update(overrides)
     data.setdefault("name", name)
     return Config(ports=ports, **{k: v for k, v in data.items() if k != "ports"})

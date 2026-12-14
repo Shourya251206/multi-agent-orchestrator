@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "test-c08-stale-attempt-after-replacement-6a82-r:verifier:0|1|worker.after_remote": {
+   "action": "barrier"
+  }
+ },
+ "name": "test-c08-stale-attempt-after-replacement-6a82-stale",
+ "seed": 0
+}

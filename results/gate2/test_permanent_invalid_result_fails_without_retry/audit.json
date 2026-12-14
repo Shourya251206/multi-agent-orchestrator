@@ -12,9 +12,9 @@
  "lost_registered_jobs": [],
  "nonterminal_jobs": [],
  "runs": {
-  "test-permanent-invalid-result-fails-with-21b8-r": {
+  "test-permanent-invalid-result-fails-with-a995-r": {
    "status": "failed",
-   "reason": "job_failed:test-permanent-invalid-result-fails-with-21b8-r:coder:0:permanent:malformed_result",
+   "reason": "job_failed:test-permanent-invalid-result-fails-with-a995-r:coder:0:permanent:malformed_result",
    "jobs": 3,
    "nonterminal": []
   }

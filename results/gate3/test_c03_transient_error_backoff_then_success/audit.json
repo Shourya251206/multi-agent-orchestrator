@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "violations": [],
+ "job_states": {
+  "completed": 4
+ },
+ "jobs": 4,
+ "commit_events": 4,
+ "duplicate_authoritative_commits": 0,
+ "stale_or_expired_commit_rejections": 0,
+ "lost_registered_jobs": [],
+ "nonterminal_jobs": [],
+ "runs": {
+  "test-c03-transient-error-backoff-then-su-684c-r": {
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "jobs": 4,
+   "nonterminal": []
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-14T02:36:52.843752+00:00",
+ "utc": "2026-12-14T02:48:19.750952+00:00",
  "ok": true,
  "rows": [
   {
@@ -36,7 +36,7 @@
      "tests/integration/test_queue.py::test_lease_boundary_is_strict"
     ],
     "exit_code": 1,
-    "summary": "2 failed in 0.23s"
+    "summary": "2 failed in 0.25s"
    },
    "restored_run": {
     "mutation": null,
@@ -45,7 +45,7 @@
      "tests/integration/test_queue.py::test_lease_boundary_is_strict"
     ],
     "exit_code": 0,
-    "summary": "2 passed in 0.24s"
+    "summary": "2 passed in 0.23s"
    }
   },
   {
@@ -59,7 +59,7 @@
      "tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once"
     ],
     "exit_code": 1,
-    "summary": "2 failed in 1.76s"
+    "summary": "2 failed in 6.68s"
    },
    "restored_run": {
     "mutation": null,
@@ -68,7 +68,7 @@
      "tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once"
     ],
     "exit_code": 0,
-    "summary": "2 passed in 0.53s"
+    "summary": "2 passed in 1.13s"
    }
   }
  ]

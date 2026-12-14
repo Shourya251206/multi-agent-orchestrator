@@ -1,0 +1,1 @@
+{"a2a_task_id": "125ebf3f-23a0-48d2-a66b-43e50c249bf7", "action": "hang", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "test-c02-hung-agent-timeout-then-retry-s-adbf-r:researcher:0", "pid": 6179, "ts_unix_ms": 1797216443248}
