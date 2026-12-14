@@ -1,0 +1,48 @@
+{
+  "version": "v1",
+  "frozen_note": "Written and committed BEFORE any held-out measured run. Any change => new version + disclosure.",
+  "comparison": "No-retry ABLATION (max_attempts=1) vs reliable configuration (max_attempts=3). The baseline is the same implementation with retries disabled; it is not a competing system.",
+  "backend": "scripted (deterministic). Results say nothing about LLM reasoning quality.",
+  "config": "configs/default.toml (rpc 2000 ms, lease 5000 ms, reaper 100 ms, backoff 200/2000 ms, jitter off); only max_attempts differs per arm via MAO_CFG_MAX_ATTEMPTS",
+  "arms": {"baseline_no_retry": {"max_attempts": 1}, "reliable": {"max_attempts": 3}},
+  "concurrency": {"workers": 2, "coordinator": 1, "runs_in_flight": 1},
+  "fixtures": {"split": "eval", "file": "fixtures/eval/tasks.json"},
+  "recoverable_scenarios": [
+    {"scenario": "s01", "task": "eval-001", "seed": 4001},
+    {"scenario": "s02", "task": "eval-002", "seed": 4002},
+    {"scenario": "s03", "task": "eval-003", "seed": 4003},
+    {"scenario": "s04", "task": "eval-004", "seed": 4004},
+    {"scenario": "s05", "task": "eval-005", "seed": 4005},
+    {"scenario": "s06", "task": "eval-006", "seed": 4006},
+    {"scenario": "s07", "task": "eval-007", "seed": 4007},
+    {"scenario": "s08", "task": "eval-008", "seed": 4008},
+    {"scenario": "s09", "task": "eval-009", "seed": 4009},
+    {"scenario": "s10", "task": "eval-010", "seed": 4010}
+  ],
+  "recoverable_rules": [
+    {"boundary": "agent.on_request", "attempt": 1, "rate": 0.20, "action": "transient_error", "salt": "transient"},
+    {"boundary": "agent.on_request", "attempt": 1, "rate": 0.10, "action": "hang", "seconds": 2.5, "salt": "hang"},
+    {"boundary": "worker.after_claim", "attempt": 1, "rate": 0.08, "action": "barrier", "salt": "kill", "harness": "SIGKILL worker at barrier, start replacement"}
+  ],
+  "rule_precedence": "rules evaluated in listed order per (job, attempt, boundary); a later rule overwrites an earlier one for the same key",
+  "plan_job_ids": "<run_id>:planner:0, :researcher:0, :coder:0..2, :verifier:0..2 (planned even if never registered; untriggered = not counted)",
+  "permanent_scenarios": [
+    {"scenario": "p01", "task": "eval-001", "seed": 0, "explicit": {"job": "coder:0", "attempt": 1, "boundary": "agent.on_request", "action": "permanent_error"}},
+    {"scenario": "p02", "task": "eval-004", "seed": 0, "explicit": {"job": "researcher:0", "attempt": 1, "boundary": "agent.on_request", "action": "permanent_error"}}
+  ],
+  "run_timeout_s": 90,
+  "metrics": {
+    "workflow_success": "runs with status succeeded / submitted runs (incl. failed and timed-out), reported for recoverable, permanent and all",
+    "recoverable_fault_recovery": "per observed fault event (fault_observed line with a recoverable action): recovered iff the affected job ends completed. numerator/denominator; untriggered planned faults excluded and listed",
+    "permanent_faults": "observed permanent faults and whether the job ended failed with reason permanent:* (expected)",
+    "lost_registered_jobs": "registered logical ids (registered events) absent from final job hashes",
+    "stuck_jobs": "jobs pending/running when the run is terminal or timed out",
+    "duplicate_authoritative_commits": "sum(max(0, committed events per job - 1))",
+    "remote_executions": "agent-side trace lines per job within the run's time window; duplicates = executions - 1 for jobs with >1",
+    "retries": "sum(attempt_count - 1) over jobs",
+    "stale_rejections": "commit_rejected events with reason stale_token/lease_expired/conflict_terminal",
+    "time_to_recovery_ms": "observed fault ts (host clock, ms) -> committed event ts_ms (Redis TIME, same host); only for recovered faults; non-recovered excluded and counted",
+    "run_duration_ms": "run_created ts_ms -> run_finished ts_ms (Redis TIME)",
+    "error_taxonomy": "counts of error_code over retry_scheduled and failed events"
+  }
+}

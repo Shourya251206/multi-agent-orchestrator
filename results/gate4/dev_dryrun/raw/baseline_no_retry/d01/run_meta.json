@@ -1,0 +1,20 @@
+{
+ "arm": "baseline_no_retry",
+ "max_attempts": 1,
+ "scenario": "d01",
+ "run_id": "evdev-d01",
+ "namespace": "ev-base-evdev-d01",
+ "kind": "recoverable",
+ "task_id": "dev-001",
+ "seed": 9001,
+ "status_at_harness_end": "failed",
+ "started_unix_ms": 1797216686156,
+ "ended_unix_ms": 1797216690066,
+ "processes": {
+  "coord": "ev-base-evdev-d01-coord",
+  "workers": [
+   "ev-base-evdev-d01-w1",
+   "ev-base-evdev-d01-w2"
+  ]
+ }
+}

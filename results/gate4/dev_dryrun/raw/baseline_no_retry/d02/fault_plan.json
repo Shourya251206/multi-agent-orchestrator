@@ -1,0 +1,20 @@
+{
+ "entries": {
+  "evdev-d02:coder:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "evdev-d02:coder:2|1|worker.after_claim": {
+   "action": "barrier",
+   "harness": "SIGKILL worker at barrier, start replacement"
+  },
+  "evdev-d02:planner:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "evdev-d02:verifier:1|1|agent.on_request": {
+   "action": "hang",
+   "seconds": 2.5
+  }
+ },
+ "name": "eval-evdev-d02",
+ "seed": 9002
+}

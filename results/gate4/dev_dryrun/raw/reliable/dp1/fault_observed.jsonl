@@ -1,0 +1,1 @@
+{"a2a_task_id": "361ff806-e346-4384-ae0c-2e3ffba9d8ea", "action": "permanent_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-coder", "job_id": "evdev-dp1:coder:0", "pid": 6425, "ts_unix_ms": 1797216712309}

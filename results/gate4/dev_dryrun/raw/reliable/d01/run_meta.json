@@ -1,0 +1,21 @@
+{
+ "arm": "reliable",
+ "max_attempts": 3,
+ "scenario": "d01",
+ "run_id": "evdev-d01",
+ "namespace": "ev-reli-evdev-d01",
+ "kind": "recoverable",
+ "task_id": "dev-001",
+ "seed": 9001,
+ "status_at_harness_end": "succeeded",
+ "started_unix_ms": 1797216690072,
+ "ended_unix_ms": 1797216699869,
+ "processes": {
+  "coord": "ev-reli-evdev-d01-coord",
+  "workers": [
+   "ev-reli-evdev-d01-w1",
+   "ev-reli-evdev-d01-w2",
+   "ev-reli-evdev-d01-w3"
+  ]
+ }
+}

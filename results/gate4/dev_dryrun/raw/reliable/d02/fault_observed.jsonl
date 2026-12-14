@@ -1,0 +1,3 @@
+{"a2a_task_id": "fa9b0f54-c7cb-4e6c-b69f-d7d049f59128", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-planner", "job_id": "evdev-d02:planner:0", "pid": 6423, "ts_unix_ms": 1797216704280}
+{"a2a_task_id": "d1de678a-6801-4d9e-a8ea-2bd31e1adc7a", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-coder", "job_id": "evdev-d02:coder:0", "pid": 6425, "ts_unix_ms": 1797216704574}
+{"a2a_task_id": "702e623f-3be3-4cc9-bbc9-29ec2c0630a6", "action": "hang", "attempt": 1, "boundary": "agent.on_request", "component": "agent-verifier", "job_id": "evdev-d02:verifier:1", "pid": 6426, "ts_unix_ms": 1797216704870}

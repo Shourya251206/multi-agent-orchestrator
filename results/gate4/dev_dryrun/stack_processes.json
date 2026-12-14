@@ -1,0 +1,819 @@
+{
+ "processes": [
+  {
+   "name": "redis",
+   "pid": 6417,
+   "argv": [
+    "--port",
+    "6390",
+    "--bind",
+    "127.0.0.1",
+    "--dir",
+    "/tmp/mao-eval-dev_dryrun/redis",
+    "--appendonly",
+    "yes",
+    "--appendfsync",
+    "everysec",
+    "--maxmemory-policy",
+    "noeviction",
+    "--save",
+    "",
+    "--protected-mode",
+    "yes"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/redis.log"
+  },
+  {
+   "name": "mcp",
+   "pid": 6422,
+   "argv": [
+    "-m",
+    "orchestrator.protocols.tools_server",
+    "--port",
+    "8110"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/mcp.log"
+  },
+  {
+   "name": "agent-planner",
+   "pid": 6423,
+   "argv": [
+    "-m",
+    "orchestrator.agents.planner",
+    "--port",
+    "8101"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/agent-planner.log"
+  },
+  {
+   "name": "agent-researcher",
+   "pid": 6424,
+   "argv": [
+    "-m",
+    "orchestrator.agents.researcher",
+    "--port",
+    "8102"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/agent-researcher.log"
+  },
+  {
+   "name": "agent-coder",
+   "pid": 6425,
+   "argv": [
+    "-m",
+    "orchestrator.agents.coder",
+    "--port",
+    "8103"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/agent-coder.log"
+  },
+  {
+   "name": "agent-verifier",
+   "pid": 6426,
+   "argv": [
+    "-m",
+    "orchestrator.agents.verifier",
+    "--port",
+    "8104"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/agent-verifier.log"
+  },
+  {
+   "name": "ev-base-evdev-d01-coord",
+   "pid": 6427,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-evdev-d01"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-d01-coord.log"
+  },
+  {
+   "name": "ev-base-evdev-d01-w1",
+   "pid": 6428,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-evdev-d01",
+    "--worker-id",
+    "ev-base-evdev-d01-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-d01-w1.log"
+  },
+  {
+   "name": "ev-base-evdev-d01-w2",
+   "pid": 6429,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-evdev-d01",
+    "--worker-id",
+    "ev-base-evdev-d01-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-d01-w2.log"
+  },
+  {
+   "name": "ev-reli-evdev-d01-coord",
+   "pid": 6431,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-evdev-d01"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-d01-coord.log"
+  },
+  {
+   "name": "ev-reli-evdev-d01-w1",
+   "pid": 6432,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-evdev-d01",
+    "--worker-id",
+    "ev-reli-evdev-d01-w1"
+   ],
+   "returncode": -9,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-d01-w1.log"
+  },
+  {
+   "name": "ev-reli-evdev-d01-w2",
+   "pid": 6433,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-evdev-d01",
+    "--worker-id",
+    "ev-reli-evdev-d01-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-d01-w2.log"
+  },
+  {
+   "name": "ev-reli-evdev-d01-w3",
+   "pid": 6435,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-evdev-d01",
+    "--worker-id",
+    "ev-reli-evdev-d01-w3"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-d01-w3.log"
+  },
+  {
+   "name": "ev-base-evdev-d02-coord",
+   "pid": 6436,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-evdev-d02"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-d02-coord.log"
+  },
+  {
+   "name": "ev-base-evdev-d02-w1",
+   "pid": 6437,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-evdev-d02",
+    "--worker-id",
+    "ev-base-evdev-d02-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-d02-w1.log"
+  },
+  {
+   "name": "ev-base-evdev-d02-w2",
+   "pid": 6438,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-evdev-d02",
+    "--worker-id",
+    "ev-base-evdev-d02-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-d02-w2.log"
+  },
+  {
+   "name": "ev-reli-evdev-d02-coord",
+   "pid": 6439,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-evdev-d02"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-d02-coord.log"
+  },
+  {
+   "name": "ev-reli-evdev-d02-w1",
+   "pid": 6440,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-evdev-d02",
+    "--worker-id",
+    "ev-reli-evdev-d02-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-d02-w1.log"
+  },
+  {
+   "name": "ev-reli-evdev-d02-w2",
+   "pid": 6441,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-evdev-d02",
+    "--worker-id",
+    "ev-reli-evdev-d02-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-d02-w2.log"
+  },
+  {
+   "name": "ev-base-evdev-dp1-coord",
+   "pid": 6442,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-evdev-dp1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-dp1-coord.log"
+  },
+  {
+   "name": "ev-base-evdev-dp1-w1",
+   "pid": 6443,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-evdev-dp1",
+    "--worker-id",
+    "ev-base-evdev-dp1-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-dp1-w1.log"
+  },
+  {
+   "name": "ev-base-evdev-dp1-w2",
+   "pid": 6444,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-evdev-dp1",
+    "--worker-id",
+    "ev-base-evdev-dp1-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-base-evdev-dp1-w2.log"
+  },
+  {
+   "name": "ev-reli-evdev-dp1-coord",
+   "pid": 6445,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-evdev-dp1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-dp1-coord.log"
+  },
+  {
+   "name": "ev-reli-evdev-dp1-w1",
+   "pid": 6446,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-evdev-dp1",
+    "--worker-id",
+    "ev-reli-evdev-dp1-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-dp1-w1.log"
+  },
+  {
+   "name": "ev-reli-evdev-dp1-w2",
+   "pid": 6447,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-evdev-dp1",
+    "--worker-id",
+    "ev-reli-evdev-dp1-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-dev_dryrun/logs/ev-reli-evdev-dp1-w2.log"
+  }
+ ],
+ "events": [
+  {
+   "event": "spawn",
+   "name": "redis",
+   "pid": 6417,
+   "ts_unix_ms": 1797216684635
+  },
+  {
+   "event": "spawn",
+   "name": "mcp",
+   "pid": 6422,
+   "ts_unix_ms": 1797216684686
+  },
+  {
+   "event": "spawn",
+   "name": "agent-planner",
+   "pid": 6423,
+   "ts_unix_ms": 1797216685240
+  },
+  {
+   "event": "spawn",
+   "name": "agent-researcher",
+   "pid": 6424,
+   "ts_unix_ms": 1797216685241
+  },
+  {
+   "event": "spawn",
+   "name": "agent-coder",
+   "pid": 6425,
+   "ts_unix_ms": 1797216685241
+  },
+  {
+   "event": "spawn",
+   "name": "agent-verifier",
+   "pid": 6426,
+   "ts_unix_ms": 1797216685242
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-d01-coord",
+   "pid": 6427,
+   "ts_unix_ms": 1797216686155
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-d01-w1",
+   "pid": 6428,
+   "ts_unix_ms": 1797216686156
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-d01-w2",
+   "pid": 6429,
+   "ts_unix_ms": 1797216686156
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d01-coord",
+   "pid": 6427,
+   "returncode": 0,
+   "ts_unix_ms": 1797216689736
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d01-w1",
+   "pid": 6428,
+   "returncode": 0,
+   "ts_unix_ms": 1797216689901
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d01-w2",
+   "pid": 6429,
+   "returncode": 0,
+   "ts_unix_ms": 1797216690065
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-d01-coord",
+   "pid": 6431,
+   "ts_unix_ms": 1797216690071
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-d01-w1",
+   "pid": 6432,
+   "ts_unix_ms": 1797216690072
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-d01-w2",
+   "pid": 6433,
+   "ts_unix_ms": 1797216690072
+  },
+  {
+   "event": "signal",
+   "name": "ev-reli-evdev-d01-w1",
+   "pid": 6432,
+   "signal": 9,
+   "returncode": -9,
+   "ts_unix_ms": 1797216690945
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-d01-w3",
+   "pid": 6435,
+   "ts_unix_ms": 1797216690946
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-coord",
+   "pid": 6431,
+   "returncode": 0,
+   "ts_unix_ms": 1797216699539
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-w1",
+   "pid": 6432,
+   "returncode": -9,
+   "ts_unix_ms": 1797216699539
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-w2",
+   "pid": 6433,
+   "returncode": 0,
+   "ts_unix_ms": 1797216699703
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-w3",
+   "pid": 6435,
+   "returncode": 0,
+   "ts_unix_ms": 1797216699868
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-d02-coord",
+   "pid": 6436,
+   "ts_unix_ms": 1797216699875
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-d02-w1",
+   "pid": 6437,
+   "ts_unix_ms": 1797216699875
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-d02-w2",
+   "pid": 6438,
+   "ts_unix_ms": 1797216699876
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d02-coord",
+   "pid": 6436,
+   "returncode": 0,
+   "ts_unix_ms": 1797216703460
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d02-w1",
+   "pid": 6437,
+   "returncode": 0,
+   "ts_unix_ms": 1797216703624
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d02-w2",
+   "pid": 6438,
+   "returncode": 0,
+   "ts_unix_ms": 1797216703787
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-d02-coord",
+   "pid": 6439,
+   "ts_unix_ms": 1797216703793
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-d02-w1",
+   "pid": 6440,
+   "ts_unix_ms": 1797216703793
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-d02-w2",
+   "pid": 6441,
+   "ts_unix_ms": 1797216703793
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d02-coord",
+   "pid": 6439,
+   "returncode": 0,
+   "ts_unix_ms": 1797216710010
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d02-w1",
+   "pid": 6440,
+   "returncode": 0,
+   "ts_unix_ms": 1797216710174
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d02-w2",
+   "pid": 6441,
+   "returncode": 0,
+   "ts_unix_ms": 1797216710338
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-dp1-coord",
+   "pid": 6442,
+   "ts_unix_ms": 1797216710345
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-dp1-w1",
+   "pid": 6443,
+   "ts_unix_ms": 1797216710345
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-evdev-dp1-w2",
+   "pid": 6444,
+   "ts_unix_ms": 1797216710346
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-dp1-coord",
+   "pid": 6442,
+   "returncode": 0,
+   "ts_unix_ms": 1797216711431
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-dp1-w1",
+   "pid": 6443,
+   "returncode": 0,
+   "ts_unix_ms": 1797216711595
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-dp1-w2",
+   "pid": 6444,
+   "returncode": 0,
+   "ts_unix_ms": 1797216711759
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-dp1-coord",
+   "pid": 6445,
+   "ts_unix_ms": 1797216711766
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-dp1-w1",
+   "pid": 6446,
+   "ts_unix_ms": 1797216711767
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-evdev-dp1-w2",
+   "pid": 6447,
+   "ts_unix_ms": 1797216711767
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-dp1-coord",
+   "pid": 6445,
+   "returncode": 0,
+   "ts_unix_ms": 1797216712843
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-dp1-w1",
+   "pid": 6446,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713007
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-dp1-w2",
+   "pid": 6447,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713121
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-dp1-w2",
+   "pid": 6447,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-dp1-w1",
+   "pid": 6446,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-dp1-coord",
+   "pid": 6445,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-dp1-w2",
+   "pid": 6444,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-dp1-w1",
+   "pid": 6443,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-dp1-coord",
+   "pid": 6442,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d02-w2",
+   "pid": 6441,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d02-w1",
+   "pid": 6440,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d02-coord",
+   "pid": 6439,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d02-w2",
+   "pid": 6438,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d02-w1",
+   "pid": 6437,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d02-coord",
+   "pid": 6436,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-w3",
+   "pid": 6435,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-w2",
+   "pid": 6433,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-w1",
+   "pid": 6432,
+   "returncode": -9,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-evdev-d01-coord",
+   "pid": 6431,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d01-w2",
+   "pid": 6429,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d01-w1",
+   "pid": 6428,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-evdev-d01-coord",
+   "pid": 6427,
+   "returncode": 0,
+   "ts_unix_ms": 1797216713124
+  },
+  {
+   "event": "stop",
+   "name": "agent-verifier",
+   "pid": 6426,
+   "returncode": -15,
+   "ts_unix_ms": 1797216713289
+  },
+  {
+   "event": "stop",
+   "name": "agent-coder",
+   "pid": 6425,
+   "returncode": -15,
+   "ts_unix_ms": 1797216713503
+  },
+  {
+   "event": "stop",
+   "name": "agent-researcher",
+   "pid": 6424,
+   "returncode": -15,
+   "ts_unix_ms": 1797216713668
+  },
+  {
+   "event": "stop",
+   "name": "agent-planner",
+   "pid": 6423,
+   "returncode": -15,
+   "ts_unix_ms": 1797216713882
+  },
+  {
+   "event": "stop",
+   "name": "mcp",
+   "pid": 6422,
+   "returncode": -15,
+   "ts_unix_ms": 1797216714097
+  },
+  {
+   "event": "stop",
+   "name": "redis",
+   "pid": 6417,
+   "returncode": 0,
+   "ts_unix_ms": 1797216714160
+  }
+ ],
+ "ports": {
+  "planner": 8101,
+  "researcher": 8102,
+  "coder": 8103,
+  "verifier": 8104,
+  "mcp": 8110,
+  "redis": 6390
+ },
+ "config": "default"
+}

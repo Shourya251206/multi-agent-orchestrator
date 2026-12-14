@@ -1,0 +1,103 @@
+{
+ "baseline_no_retry": {
+  "submitted_workflows": 3,
+  "workflow_success_all": "0/3",
+  "workflow_success_recoverable_scenarios": "0/2",
+  "workflow_success_permanent_scenarios": "0/1",
+  "recoverable_fault_recovery": "0/2",
+  "recoverable_faults_by_action": {
+   "transient_error": 2
+  },
+  "recovered_by_action": {},
+  "permanent_faults_terminal_as_expected": "1/1",
+  "planned_faults": 12,
+  "observed_faults": 3,
+  "untriggered_planned_faults": 9,
+  "lost_registered_jobs": 0,
+  "stuck_jobs": 0,
+  "runs_not_terminal": 0,
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 6,
+  "remote_duplicate_executions": 0,
+  "attempts": 6,
+  "retries": 0,
+  "stale_rejections": 0,
+  "time_to_recovery_ms": {
+   "n": 0,
+   "min": null,
+   "median": null,
+   "max": null,
+   "excluded_nonrecovered": 2
+  },
+  "run_duration_ms": {
+   "n": 3,
+   "median": 677,
+   "min": 675,
+   "max": 683
+  },
+  "error_taxonomy": {
+   "agent_failed": 2,
+   "agent_rejected": 1
+  },
+  "audits_ok": "3/3"
+ },
+ "reliable": {
+  "submitted_workflows": 3,
+  "workflow_success_all": "2/3",
+  "workflow_success_recoverable_scenarios": "2/2",
+  "workflow_success_permanent_scenarios": "0/1",
+  "recoverable_fault_recovery": "6/6",
+  "recoverable_faults_by_action": {
+   "transient_error": 4,
+   "barrier": 1,
+   "hang": 1
+  },
+  "recovered_by_action": {
+   "transient_error": 4,
+   "barrier": 1,
+   "hang": 1
+  },
+  "permanent_faults_terminal_as_expected": "1/1",
+  "planned_faults": 12,
+  "observed_faults": 7,
+  "untriggered_planned_faults": 5,
+  "lost_registered_jobs": 0,
+  "stuck_jobs": 0,
+  "runs_not_terminal": 0,
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 18,
+  "remote_duplicate_executions": 5,
+  "attempts": 19,
+  "retries": 6,
+  "stale_rejections": 0,
+  "time_to_recovery_ms": {
+   "n": 6,
+   "min": 218,
+   "median": 322.5,
+   "max": 5330,
+   "excluded_nonrecovered": 0
+  },
+  "run_duration_ms": {
+   "n": 3,
+   "median": 3341,
+   "min": 676,
+   "max": 6503
+  },
+  "error_taxonomy": {
+   "agent_failed": 4,
+   "lease_expired": 1,
+   "timeout": 1,
+   "agent_rejected": 1
+  },
+  "audits_ok": "3/3"
+ },
+ "_oracle_negative_controls": {
+  "audit_ok_on_mutated_copies (must all be false)": {
+   "duplicate_commit": false,
+   "missing_job": false,
+   "stale_commit": false
+  },
+  "pass": true
+ },
+ "_note": "Scripted backend; no-retry ablation vs reliable config; small synthetic sample, correlated runs on one host: descriptive only, not production reliability or LLM quality evidence."
+}

@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "evdev-dp1:coder:0|1|agent.on_request": {
+   "action": "permanent_error"
+  }
+ },
+ "name": "eval-evdev-dp1",
+ "seed": 0
+}

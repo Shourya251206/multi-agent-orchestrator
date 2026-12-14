@@ -1,0 +1,270 @@
+[
+ {
+  "arm": "baseline_no_retry",
+  "scenario": "d01",
+  "kind": "recoverable",
+  "task_id": "dev-001",
+  "seed": 9001,
+  "run_status": "failed",
+  "run_reason": "job_failed:evdev-d01:researcher:0:exhausted:agent_failed",
+  "planned_faults": 7,
+  "observed_faults": 1,
+  "untriggered_planned_faults": [
+   "evdev-d01:coder:0|1|agent.on_request",
+   "evdev-d01:coder:0|1|worker.after_claim",
+   "evdev-d01:coder:1|1|agent.on_request",
+   "evdev-d01:verifier:0|1|agent.on_request",
+   "evdev-d01:verifier:1|1|agent.on_request",
+   "evdev-d01:verifier:2|1|agent.on_request"
+  ],
+  "recoverable_faults": [
+   {
+    "fault": "evdev-d01:researcher:0|1|agent.on_request",
+    "action": "transient_error",
+    "job_final_state": "failed",
+    "recovered": false,
+    "time_to_recovery_ms": null
+   }
+  ],
+  "permanent_faults": [],
+  "jobs_registered": 2,
+  "lost_registered_jobs": [],
+  "stuck_jobs": [],
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 2,
+  "remote_duplicate_executions": 0,
+  "retries": 0,
+  "attempts": 2,
+  "stale_rejections": 0,
+  "run_duration_ms": 675,
+  "error_taxonomy": {
+   "agent_failed": 1
+  },
+  "audit_ok": true,
+  "audit_violations": []
+ },
+ {
+  "arm": "baseline_no_retry",
+  "scenario": "d02",
+  "kind": "recoverable",
+  "task_id": "dev-002",
+  "seed": 9002,
+  "run_status": "failed",
+  "run_reason": "job_failed:evdev-d02:planner:0:exhausted:agent_failed",
+  "planned_faults": 4,
+  "observed_faults": 1,
+  "untriggered_planned_faults": [
+   "evdev-d02:coder:0|1|agent.on_request",
+   "evdev-d02:coder:2|1|worker.after_claim",
+   "evdev-d02:verifier:1|1|agent.on_request"
+  ],
+  "recoverable_faults": [
+   {
+    "fault": "evdev-d02:planner:0|1|agent.on_request",
+    "action": "transient_error",
+    "job_final_state": "failed",
+    "recovered": false,
+    "time_to_recovery_ms": null
+   }
+  ],
+  "permanent_faults": [],
+  "jobs_registered": 1,
+  "lost_registered_jobs": [],
+  "stuck_jobs": [],
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 1,
+  "remote_duplicate_executions": 0,
+  "retries": 0,
+  "attempts": 1,
+  "stale_rejections": 0,
+  "run_duration_ms": 677,
+  "error_taxonomy": {
+   "agent_failed": 1
+  },
+  "audit_ok": true,
+  "audit_violations": []
+ },
+ {
+  "arm": "baseline_no_retry",
+  "scenario": "dp1",
+  "kind": "permanent",
+  "task_id": "dev-001",
+  "seed": 0,
+  "run_status": "failed",
+  "run_reason": "job_failed:evdev-dp1:coder:0:permanent:agent_rejected",
+  "planned_faults": 1,
+  "observed_faults": 1,
+  "untriggered_planned_faults": [],
+  "recoverable_faults": [],
+  "permanent_faults": [
+   {
+    "fault": "evdev-dp1:coder:0|1|agent.on_request",
+    "action": "permanent_error",
+    "job_final_state": "failed",
+    "failure_reason": "permanent:agent_rejected"
+   }
+  ],
+  "jobs_registered": 3,
+  "lost_registered_jobs": [],
+  "stuck_jobs": [],
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 3,
+  "remote_duplicate_executions": 0,
+  "retries": 0,
+  "attempts": 3,
+  "stale_rejections": 0,
+  "run_duration_ms": 683,
+  "error_taxonomy": {
+   "agent_rejected": 1
+  },
+  "audit_ok": true,
+  "audit_violations": []
+ },
+ {
+  "arm": "reliable",
+  "scenario": "d01",
+  "kind": "recoverable",
+  "task_id": "dev-001",
+  "seed": 9001,
+  "run_status": "succeeded",
+  "run_reason": "accepted_at_revision:0",
+  "planned_faults": 7,
+  "observed_faults": 3,
+  "untriggered_planned_faults": [
+   "evdev-d01:coder:0|1|agent.on_request",
+   "evdev-d01:coder:1|1|agent.on_request",
+   "evdev-d01:verifier:1|1|agent.on_request",
+   "evdev-d01:verifier:2|1|agent.on_request"
+  ],
+  "recoverable_faults": [
+   {
+    "fault": "evdev-d01:researcher:0|1|agent.on_request",
+    "action": "transient_error",
+    "job_final_state": "completed",
+    "recovered": true,
+    "time_to_recovery_ms": 329
+   },
+   {
+    "fault": "evdev-d01:coder:0|1|worker.after_claim",
+    "action": "barrier",
+    "job_final_state": "completed",
+    "recovered": true,
+    "time_to_recovery_ms": 5330
+   },
+   {
+    "fault": "evdev-d01:verifier:0|1|agent.on_request",
+    "action": "transient_error",
+    "job_final_state": "completed",
+    "recovered": true,
+    "time_to_recovery_ms": 316
+   }
+  ],
+  "permanent_faults": [],
+  "jobs_registered": 4,
+  "lost_registered_jobs": [],
+  "stuck_jobs": [],
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 6,
+  "remote_duplicate_executions": 2,
+  "retries": 3,
+  "attempts": 7,
+  "stale_rejections": 0,
+  "run_duration_ms": 6503,
+  "error_taxonomy": {
+   "agent_failed": 2,
+   "lease_expired": 1
+  },
+  "audit_ok": true,
+  "audit_violations": []
+ },
+ {
+  "arm": "reliable",
+  "scenario": "d02",
+  "kind": "recoverable",
+  "task_id": "dev-002",
+  "seed": 9002,
+  "run_status": "succeeded",
+  "run_reason": "accepted_at_revision:1",
+  "planned_faults": 4,
+  "observed_faults": 3,
+  "untriggered_planned_faults": [
+   "evdev-d02:coder:2|1|worker.after_claim"
+  ],
+  "recoverable_faults": [
+   {
+    "fault": "evdev-d02:planner:0|1|agent.on_request",
+    "action": "transient_error",
+    "job_final_state": "completed",
+    "recovered": true,
+    "time_to_recovery_ms": 218
+   },
+   {
+    "fault": "evdev-d02:coder:0|1|agent.on_request",
+    "action": "transient_error",
+    "job_final_state": "completed",
+    "recovered": true,
+    "time_to_recovery_ms": 222
+   },
+   {
+    "fault": "evdev-d02:verifier:1|1|agent.on_request",
+    "action": "hang",
+    "job_final_state": "completed",
+    "recovered": true,
+    "time_to_recovery_ms": 2263
+   }
+  ],
+  "permanent_faults": [],
+  "jobs_registered": 6,
+  "lost_registered_jobs": [],
+  "stuck_jobs": [],
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 9,
+  "remote_duplicate_executions": 3,
+  "retries": 3,
+  "attempts": 9,
+  "stale_rejections": 0,
+  "run_duration_ms": 3341,
+  "error_taxonomy": {
+   "agent_failed": 2,
+   "timeout": 1
+  },
+  "audit_ok": true,
+  "audit_violations": []
+ },
+ {
+  "arm": "reliable",
+  "scenario": "dp1",
+  "kind": "permanent",
+  "task_id": "dev-001",
+  "seed": 0,
+  "run_status": "failed",
+  "run_reason": "job_failed:evdev-dp1:coder:0:permanent:agent_rejected",
+  "planned_faults": 1,
+  "observed_faults": 1,
+  "untriggered_planned_faults": [],
+  "recoverable_faults": [],
+  "permanent_faults": [
+   {
+    "fault": "evdev-dp1:coder:0|1|agent.on_request",
+    "action": "permanent_error",
+    "job_final_state": "failed",
+    "failure_reason": "permanent:agent_rejected"
+   }
+  ],
+  "jobs_registered": 3,
+  "lost_registered_jobs": [],
+  "stuck_jobs": [],
+  "duplicate_authoritative_commits": 0,
+  "remote_executions": 3,
+  "remote_duplicate_executions": 0,
+  "retries": 0,
+  "attempts": 3,
+  "stale_rejections": 0,
+  "run_duration_ms": 676,
+  "error_taxonomy": {
+   "agent_rejected": 1
+  },
+  "audit_ok": true,
+  "audit_violations": []
+ }
+]

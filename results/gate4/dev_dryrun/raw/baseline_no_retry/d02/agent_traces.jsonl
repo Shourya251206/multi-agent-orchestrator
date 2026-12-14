@@ -1,0 +1,1 @@
+{"a2a_context_id": "a25c52d5-a53e-46f4-b4ef-abeca88c3497", "a2a_message_id": "e2fcce4d-a4bb-486a-ad35-6b4bdb063d2f", "a2a_task_id": "ca01b2db-35a8-4bef-b5c8-86f258cce712", "attempt": 1, "elapsed_ms": 0.6, "fault": "transient_error", "job_id": "evdev-d02:planner:0", "outcome": "failed_transient", "pid": 6423, "role": "planner", "run_id": "evdev-d02", "ts_unix_ms": 1797216700375}
