@@ -1,0 +1,1 @@
+{"a2a_context_id": "387d0c02-36b3-40fd-811c-9865f20dab01", "a2a_message_id": "43435ab6-2362-4fa5-9ae9-dfffe54776c6", "a2a_task_id": "57eacb81-3e0b-41ef-a9aa-6b6c9e1aa9e6", "attempt": 1, "elapsed_ms": 2501.9, "fault": "hang", "job_id": "ev-s02:planner:0", "outcome": "completed", "pid": 6482, "role": "planner", "run_id": "ev-s02", "ts_unix_ms": 1797216723417}

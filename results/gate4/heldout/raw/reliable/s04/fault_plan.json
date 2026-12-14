@@ -1,0 +1,22 @@
+{
+ "entries": {
+  "ev-s04:coder:2|1|agent.on_request": {
+   "action": "hang",
+   "seconds": 2.5
+  },
+  "ev-s04:planner:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "ev-s04:researcher:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "ev-s04:verifier:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "ev-s04:verifier:1|1|agent.on_request": {
+   "action": "transient_error"
+  }
+ },
+ "name": "eval-ev-s04",
+ "seed": 4004
+}

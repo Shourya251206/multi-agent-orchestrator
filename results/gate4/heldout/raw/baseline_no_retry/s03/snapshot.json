@@ -1,0 +1,164 @@
+{
+ "namespace": "ev-base-ev-s03",
+ "prefix": "mao:ev-base-ev-s03",
+ "jobs": {
+  "ev-s03:researcher:0": {
+   "id": "ev-s03:researcher:0",
+   "token": "",
+   "claimed_at_ms": "1797216737679",
+   "deps": "[\"ev-s03:planner:0\"]",
+   "max_attempts": "1",
+   "failure_reason": "exhausted:agent_failed",
+   "state": "failed",
+   "next_run_at_ms": "1797216737679",
+   "payload": "{\"deps\":[\"ev-s03:planner:0\"],\"job_id\":\"ev-s03:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"ev-s03\"}",
+   "role": "researcher",
+   "last_error_code": "agent_failed",
+   "run_id": "ev-s03",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216737686",
+   "failed_at_ms": "1797216737686",
+   "owner": "",
+   "last_error_detail": "agent failed: injected transient error",
+   "payload_hash": "3e67d848a6c5fc2da25be51fdc883a9af2d504f9d55be1ff8647e6ab3afdc87e",
+   "created_at_ms": "1797216737679"
+  },
+  "ev-s03:planner:0": {
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":7,\"base_ms\":80,\"cap_ms\":640},\"research_query\":\"backoff cap retry delay\",\"rubric_id\":\"backoff-table:eval-003\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"eval-003\"}",
+   "id": "ev-s03:planner:0",
+   "token": "",
+   "claimed_at_ms": "1797216737661",
+   "deps": "[]",
+   "completed_at_ms": "1797216737678",
+   "max_attempts": "1",
+   "result_hash": "ba564e06a505a926c27a13c92cca4d9a59532c8979e7602e0348bc71355961b0",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216737229",
+   "payload": "{\"deps\":[],\"job_id\":\"ev-s03:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"ev-s03\"}",
+   "role": "planner",
+   "committed_token": "5a45e545b2ad752106a9aab633c5e06a",
+   "run_id": "ev-s03",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216737678",
+   "owner": "",
+   "payload_hash": "75a1ea9a4d03e730502bc82f6e08287d713f7a6acf6e1bf83c0f335bb3abde8f",
+   "created_at_ms": "1797216737229"
+  }
+ },
+ "runs": {
+  "ev-s03": {
+   "created_at_ms": "1797216737228",
+   "run_id": "ev-s03",
+   "policy": "{\"max_attempts\":1,\"max_revisions\":2}",
+   "status": "failed",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":7,\"base_ms\":80,\"cap_ms\":640},\"query\":\"backoff cap retry delay\",\"scripted_flawed_revisions\":1,\"task_id\":\"eval-003\",\"title\":\"Held-out retry delay table 3\"}}",
+   "input_hash": "d8f2fac5f7109d6c8a6c5709364114fa9ebb0e5e7214004586e99646751582f6",
+   "finished_at_ms": "1797216737894",
+   "final_job_id": "ev-s03:researcher:0",
+   "updated_at_ms": "1797216737894",
+   "reason": "job_failed:ev-s03:researcher:0:exhausted:agent_failed"
+  }
+ },
+ "indexes": {
+  "failed": {
+   "ev-s03:researcher:0": 1797216737686
+  },
+  "runs": [
+   "ev-s03"
+  ]
+ },
+ "run_jobs": {
+  "ev-s03": [
+   "ev-s03:planner:0",
+   "ev-s03:researcher:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "ev-s03",
+   "input_hash": "d8f2fac5f7109d6c8a6c5709364114fa9ebb0e5e7214004586e99646751582f6",
+   "ts_ms": "1797216737228",
+   "stream_id": "1797216737228-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s03:planner:0",
+   "role": "planner",
+   "run_id": "ev-s03",
+   "state": "pending",
+   "payload_hash": "75a1ea9a4d03e730502bc82f6e08287d713f7a6acf6e1bf83c0f335bb3abde8f",
+   "ts_ms": "1797216737229",
+   "stream_id": "1797216737229-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s03:planner:0",
+   "run_id": "ev-s03",
+   "attempt": "1",
+   "owner": "ev-base-ev-s03-w2",
+   "token_digest": "6c6a4704a12b",
+   "lease_until_ms": "1797216742661",
+   "state": "running",
+   "ts_ms": "1797216737661",
+   "stream_id": "1797216737661-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s03:planner:0",
+   "run_id": "ev-s03",
+   "attempt": "1",
+   "result_hash": "ba564e06a505a926c27a13c92cca4d9a59532c8979e7602e0348bc71355961b0",
+   "token_digest": "6c6a4704a12b",
+   "state": "completed",
+   "ts_ms": "1797216737678",
+   "stream_id": "1797216737678-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s03:researcher:0",
+   "role": "researcher",
+   "run_id": "ev-s03",
+   "state": "pending",
+   "payload_hash": "3e67d848a6c5fc2da25be51fdc883a9af2d504f9d55be1ff8647e6ab3afdc87e",
+   "ts_ms": "1797216737679",
+   "stream_id": "1797216737679-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s03:researcher:0",
+   "run_id": "ev-s03",
+   "attempt": "1",
+   "owner": "ev-base-ev-s03-w2",
+   "token_digest": "412f481714b5",
+   "lease_until_ms": "1797216742679",
+   "state": "running",
+   "ts_ms": "1797216737679",
+   "stream_id": "1797216737679-1"
+  },
+  {
+   "type": "failed",
+   "job_id": "ev-s03:researcher:0",
+   "run_id": "ev-s03",
+   "attempt": "1",
+   "reason": "exhausted:agent_failed",
+   "error_class": "retryable",
+   "error_code": "agent_failed",
+   "state": "failed",
+   "ts_ms": "1797216737686",
+   "stream_id": "1797216737686-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "ev-s03",
+   "status": "failed",
+   "reason": "job_failed:ev-s03:researcher:0:exhausted:agent_failed",
+   "final_job_id": "ev-s03:researcher:0",
+   "ts_ms": "1797216737894",
+   "stream_id": "1797216737894-0"
+  }
+ ]
+}

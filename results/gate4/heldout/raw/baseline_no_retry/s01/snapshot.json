@@ -1,0 +1,221 @@
+{
+ "namespace": "ev-base-ev-s01",
+ "prefix": "mao:ev-base-ev-s01",
+ "jobs": {
+  "ev-s01:coder:0": {
+   "id": "ev-s01:coder:0",
+   "token": "",
+   "claimed_at_ms": "1797216720508",
+   "deps": "[\"ev-s01:planner:0\", \"ev-s01:researcher:0\"]",
+   "max_attempts": "1",
+   "failure_reason": "exhausted:agent_failed",
+   "state": "failed",
+   "next_run_at_ms": "1797216720508",
+   "payload": "{\"deps\":[\"ev-s01:planner:0\",\"ev-s01:researcher:0\"],\"job_id\":\"ev-s01:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"ev-s01\"}",
+   "role": "coder",
+   "last_error_code": "agent_failed",
+   "run_id": "ev-s01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216720521",
+   "failed_at_ms": "1797216720521",
+   "owner": "",
+   "last_error_detail": "agent failed: injected transient error",
+   "payload_hash": "5c1d47b021e35fe8feadd3a4d595e0b1548aaeaa92da76f473417b609f620b13",
+   "created_at_ms": "1797216720508"
+  },
+  "ev-s01:researcher:0": {
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff\\\"}\",\"elapsed_ms\":46,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":4.2,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":2.3,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":2.3,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"}]}",
+   "id": "ev-s01:researcher:0",
+   "token": "",
+   "claimed_at_ms": "1797216720385",
+   "deps": "[\"ev-s01:planner:0\"]",
+   "completed_at_ms": "1797216720506",
+   "max_attempts": "1",
+   "result_hash": "e89aee2b71b3fc2d9a29fcad6dae3006b0a2ebc7b1ec0e228db2a2725e419803",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216720385",
+   "payload": "{\"deps\":[\"ev-s01:planner:0\"],\"job_id\":\"ev-s01:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"ev-s01\"}",
+   "role": "researcher",
+   "committed_token": "86f5003e005d31c1d85ca5ad96eb0bef",
+   "run_id": "ev-s01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216720506",
+   "owner": "",
+   "payload_hash": "2143bfc74a71ce98b5f1e3629d147e5734ffbc32807a6904fbcd8b65babccf22",
+   "created_at_ms": "1797216720385"
+  },
+  "ev-s01:planner:0": {
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":150,\"cap_ms\":1200},\"research_query\":\"capped exponential backoff\",\"rubric_id\":\"backoff-table:eval-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"eval-001\"}",
+   "id": "ev-s01:planner:0",
+   "token": "",
+   "claimed_at_ms": "1797216720362",
+   "deps": "[]",
+   "completed_at_ms": "1797216720384",
+   "max_attempts": "1",
+   "result_hash": "71c79dbb21d8f8fd9f103f778cf159afe7d61a936467031789fdf8a5410146d6",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216719895",
+   "payload": "{\"deps\":[],\"job_id\":\"ev-s01:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"ev-s01\"}",
+   "role": "planner",
+   "committed_token": "d59627ab1e66b05e8ab49c6df4b88c1e",
+   "run_id": "ev-s01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216720384",
+   "owner": "",
+   "payload_hash": "ad753f27f999d1db0ff917e68af2a5bb1a9761ee157685bb5a41b79dacec09f9",
+   "created_at_ms": "1797216719895"
+  }
+ },
+ "runs": {
+  "ev-s01": {
+   "created_at_ms": "1797216719894",
+   "run_id": "ev-s01",
+   "policy": "{\"max_attempts\":1,\"max_revisions\":2}",
+   "status": "failed",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":150,\"cap_ms\":1200},\"query\":\"capped exponential backoff\",\"scripted_flawed_revisions\":0,\"task_id\":\"eval-001\",\"title\":\"Held-out retry delay table 1\"}}",
+   "input_hash": "0400523b2ce31479bf0af2f0f9ccc454b5a72b9dfd08f271bdc39c9506fb4d0d",
+   "finished_at_ms": "1797216720580",
+   "final_job_id": "ev-s01:coder:0",
+   "updated_at_ms": "1797216720580",
+   "reason": "job_failed:ev-s01:coder:0:exhausted:agent_failed"
+  }
+ },
+ "indexes": {
+  "failed": {
+   "ev-s01:coder:0": 1797216720521
+  },
+  "runs": [
+   "ev-s01"
+  ]
+ },
+ "run_jobs": {
+  "ev-s01": [
+   "ev-s01:coder:0",
+   "ev-s01:planner:0",
+   "ev-s01:researcher:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "ev-s01",
+   "input_hash": "0400523b2ce31479bf0af2f0f9ccc454b5a72b9dfd08f271bdc39c9506fb4d0d",
+   "ts_ms": "1797216719894",
+   "stream_id": "1797216719894-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s01:planner:0",
+   "role": "planner",
+   "run_id": "ev-s01",
+   "state": "pending",
+   "payload_hash": "ad753f27f999d1db0ff917e68af2a5bb1a9761ee157685bb5a41b79dacec09f9",
+   "ts_ms": "1797216719895",
+   "stream_id": "1797216719895-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:planner:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "owner": "ev-base-ev-s01-w1",
+   "token_digest": "6c9565677c32",
+   "lease_until_ms": "1797216725362",
+   "state": "running",
+   "ts_ms": "1797216720362",
+   "stream_id": "1797216720362-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s01:planner:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "result_hash": "71c79dbb21d8f8fd9f103f778cf159afe7d61a936467031789fdf8a5410146d6",
+   "token_digest": "6c9565677c32",
+   "state": "completed",
+   "ts_ms": "1797216720384",
+   "stream_id": "1797216720384-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s01:researcher:0",
+   "role": "researcher",
+   "run_id": "ev-s01",
+   "state": "pending",
+   "payload_hash": "2143bfc74a71ce98b5f1e3629d147e5734ffbc32807a6904fbcd8b65babccf22",
+   "ts_ms": "1797216720385",
+   "stream_id": "1797216720385-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:researcher:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "owner": "ev-base-ev-s01-w1",
+   "token_digest": "fd9bcf66ff2b",
+   "lease_until_ms": "1797216725385",
+   "state": "running",
+   "ts_ms": "1797216720385",
+   "stream_id": "1797216720385-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s01:researcher:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "result_hash": "e89aee2b71b3fc2d9a29fcad6dae3006b0a2ebc7b1ec0e228db2a2725e419803",
+   "token_digest": "fd9bcf66ff2b",
+   "state": "completed",
+   "ts_ms": "1797216720506",
+   "stream_id": "1797216720506-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s01:coder:0",
+   "role": "coder",
+   "run_id": "ev-s01",
+   "state": "pending",
+   "payload_hash": "5c1d47b021e35fe8feadd3a4d595e0b1548aaeaa92da76f473417b609f620b13",
+   "ts_ms": "1797216720508",
+   "stream_id": "1797216720508-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:coder:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "owner": "ev-base-ev-s01-w1",
+   "token_digest": "60492e03a895",
+   "lease_until_ms": "1797216725508",
+   "state": "running",
+   "ts_ms": "1797216720508",
+   "stream_id": "1797216720508-1"
+  },
+  {
+   "type": "failed",
+   "job_id": "ev-s01:coder:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "reason": "exhausted:agent_failed",
+   "error_class": "retryable",
+   "error_code": "agent_failed",
+   "state": "failed",
+   "ts_ms": "1797216720521",
+   "stream_id": "1797216720521-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "ev-s01",
+   "status": "failed",
+   "reason": "job_failed:ev-s01:coder:0:exhausted:agent_failed",
+   "final_job_id": "ev-s01:coder:0",
+   "ts_ms": "1797216720580",
+   "stream_id": "1797216720580-0"
+  }
+ ]
+}

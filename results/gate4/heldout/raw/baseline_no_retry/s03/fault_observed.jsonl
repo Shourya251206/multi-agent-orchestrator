@@ -1,0 +1,1 @@
+{"a2a_task_id": "b5f8fdd7-a82b-4b25-8069-a8995b4fadb8", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "ev-s03:researcher:0", "pid": 6483, "ts_unix_ms": 1797216737684}

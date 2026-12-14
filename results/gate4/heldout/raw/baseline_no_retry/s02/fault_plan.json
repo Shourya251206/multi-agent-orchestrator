@@ -1,0 +1,20 @@
+{
+ "entries": {
+  "ev-s02:planner:0|1|agent.on_request": {
+   "action": "hang",
+   "seconds": 2.5
+  },
+  "ev-s02:researcher:0|1|agent.on_request": {
+   "action": "hang",
+   "seconds": 2.5
+  },
+  "ev-s02:verifier:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "ev-s02:verifier:1|1|agent.on_request": {
+   "action": "transient_error"
+  }
+ },
+ "name": "eval-ev-s02",
+ "seed": 4002
+}

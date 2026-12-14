@@ -1,0 +1,769 @@
+{
+ "label": "heldout",
+ "split": "eval",
+ "is_dev_dryrun": false,
+ "definition": "eval/definition_v1.json",
+ "definition_sha256": "679ecf26acebeb3b84c599f885a8191e3c0c44bd88dc7eb5282533bfb22370d8",
+ "git_sha": "666ce8bcd6cb920a96c9c137c6b15f18fdb25d45",
+ "git_dirty_src": false,
+ "started_utc": "2026-12-14T02:51:58.345158+00:00",
+ "config": {
+  "name": "default",
+  "max_attempts": 3,
+  "rpc_timeout_ms": 2000,
+  "lease_ms": 5000,
+  "reaper_interval_ms": 100,
+  "reaper_batch": 50,
+  "backoff_base_ms": 200,
+  "backoff_cap_ms": 2000,
+  "jitter_max_ms": 0,
+  "poll_interval_ms": 50,
+  "reconcile_interval_ms": 500,
+  "max_revisions": 2,
+  "max_result_bytes": 65536,
+  "host": "127.0.0.1",
+  "ports": {
+   "planner": 8101,
+   "researcher": 8102,
+   "coder": 8103,
+   "verifier": 8104,
+   "mcp": 8110,
+   "redis": 6390
+  }
+ },
+ "arms": {
+  "baseline_no_retry": {
+   "max_attempts": 1
+  },
+  "reliable": {
+   "max_attempts": 3
+  }
+ },
+ "scenarios": [
+  {
+   "scenario": "s01",
+   "task": "eval-001",
+   "seed": 4001
+  },
+  {
+   "scenario": "s02",
+   "task": "eval-002",
+   "seed": 4002
+  },
+  {
+   "scenario": "s03",
+   "task": "eval-003",
+   "seed": 4003
+  },
+  {
+   "scenario": "s04",
+   "task": "eval-004",
+   "seed": 4004
+  },
+  {
+   "scenario": "s05",
+   "task": "eval-005",
+   "seed": 4005
+  },
+  {
+   "scenario": "s06",
+   "task": "eval-006",
+   "seed": 4006
+  },
+  {
+   "scenario": "s07",
+   "task": "eval-007",
+   "seed": 4007
+  },
+  {
+   "scenario": "s08",
+   "task": "eval-008",
+   "seed": 4008
+  },
+  {
+   "scenario": "s09",
+   "task": "eval-009",
+   "seed": 4009
+  },
+  {
+   "scenario": "s10",
+   "task": "eval-010",
+   "seed": 4010
+  },
+  {
+   "scenario": "p01",
+   "task": "eval-001",
+   "seed": 0,
+   "explicit": {
+    "job": "coder:0",
+    "attempt": 1,
+    "boundary": "agent.on_request",
+    "action": "permanent_error"
+   }
+  },
+  {
+   "scenario": "p02",
+   "task": "eval-004",
+   "seed": 0,
+   "explicit": {
+    "job": "researcher:0",
+    "attempt": 1,
+    "boundary": "agent.on_request",
+    "action": "permanent_error"
+   }
+  }
+ ],
+ "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "packages": {
+  "a2a-sdk": "1.4.1",
+  "mcp": "2.3.0",
+  "redis": "8.2.0",
+  "pydantic": "2.14.4",
+  "httpx": "0.29.0"
+ },
+ "redis_server": "Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=d064f9f48c901a92",
+ "planned_faults": {
+  "s01": {
+   "name": "eval-ev-s01",
+   "seed": 4001,
+   "entries": {
+    "ev-s01:coder:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s01:coder:1|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s02": {
+   "name": "eval-ev-s02",
+   "seed": 4002,
+   "entries": {
+    "ev-s02:planner:0|1|agent.on_request": {
+     "action": "hang",
+     "seconds": 2.5
+    },
+    "ev-s02:researcher:0|1|agent.on_request": {
+     "action": "hang",
+     "seconds": 2.5
+    },
+    "ev-s02:verifier:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s02:verifier:1|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s03": {
+   "name": "eval-ev-s03",
+   "seed": 4003,
+   "entries": {
+    "ev-s03:coder:0|1|agent.on_request": {
+     "action": "hang",
+     "seconds": 2.5
+    },
+    "ev-s03:coder:0|1|worker.after_claim": {
+     "action": "barrier",
+     "harness": "SIGKILL worker at barrier, start replacement"
+    },
+    "ev-s03:coder:2|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s03:researcher:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s03:verifier:0|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s04": {
+   "name": "eval-ev-s04",
+   "seed": 4004,
+   "entries": {
+    "ev-s04:coder:2|1|agent.on_request": {
+     "action": "hang",
+     "seconds": 2.5
+    },
+    "ev-s04:planner:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s04:researcher:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s04:verifier:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s04:verifier:1|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s05": {
+   "name": "eval-ev-s05",
+   "seed": 4005,
+   "entries": {
+    "ev-s05:researcher:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s05:verifier:0|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s06": {
+   "name": "eval-ev-s06",
+   "seed": 4006,
+   "entries": {
+    "ev-s06:researcher:0|1|agent.on_request": {
+     "action": "transient_error"
+    },
+    "ev-s06:verifier:0|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s07": {
+   "name": "eval-ev-s07",
+   "seed": 4007,
+   "entries": {
+    "ev-s07:coder:0|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s08": {
+   "name": "eval-ev-s08",
+   "seed": 4008,
+   "entries": {
+    "ev-s08:planner:0|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s09": {
+   "name": "eval-ev-s09",
+   "seed": 4009,
+   "entries": {
+    "ev-s09:coder:1|1|agent.on_request": {
+     "action": "transient_error"
+    }
+   }
+  },
+  "s10": {
+   "name": "eval-ev-s10",
+   "seed": 4010,
+   "entries": {
+    "ev-s10:verifier:1|1|agent.on_request": {
+     "action": "hang",
+     "seconds": 2.5
+    }
+   }
+  },
+  "p01": {
+   "name": "eval-ev-p01",
+   "seed": 0,
+   "entries": {
+    "ev-p01:coder:0|1|agent.on_request": {
+     "action": "permanent_error"
+    }
+   }
+  },
+  "p02": {
+   "name": "eval-ev-p02",
+   "seed": 0,
+   "entries": {
+    "ev-p02:researcher:0|1|agent.on_request": {
+     "action": "permanent_error"
+    }
+   }
+  }
+ },
+ "arm_order": "for each scenario: baseline_no_retry then reliable (same plan file contents, separate namespaces)",
+ "finished_utc": "2026-12-14T02:53:07.717225+00:00",
+ "runs": [
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s01",
+   "run_id": "ev-s01",
+   "namespace": "ev-base-ev-s01",
+   "kind": "recoverable",
+   "task_id": "eval-001",
+   "seed": 4001,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216719893,
+   "ended_unix_ms": 1797216721301,
+   "processes": {
+    "coord": "ev-base-ev-s01-coord",
+    "workers": [
+     "ev-base-ev-s01-w1",
+     "ev-base-ev-s01-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s01",
+   "run_id": "ev-s01",
+   "namespace": "ev-reli-ev-s01",
+   "kind": "recoverable",
+   "task_id": "eval-001",
+   "seed": 4001,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216721307,
+   "ended_unix_ms": 1797216722919,
+   "processes": {
+    "coord": "ev-reli-ev-s01-coord",
+    "workers": [
+     "ev-reli-ev-s01-w1",
+     "ev-reli-ev-s01-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s02",
+   "run_id": "ev-s02",
+   "namespace": "ev-base-ev-s02",
+   "kind": "recoverable",
+   "task_id": "eval-002",
+   "seed": 4002,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216722925,
+   "ended_unix_ms": 1797216728860,
+   "processes": {
+    "coord": "ev-base-ev-s02-coord",
+    "workers": [
+     "ev-base-ev-s02-w1",
+     "ev-base-ev-s02-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s02",
+   "run_id": "ev-s02",
+   "namespace": "ev-reli-ev-s02",
+   "kind": "recoverable",
+   "task_id": "eval-002",
+   "seed": 4002,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216728865,
+   "ended_unix_ms": 1797216737223,
+   "processes": {
+    "coord": "ev-reli-ev-s02-coord",
+    "workers": [
+     "ev-reli-ev-s02-w1",
+     "ev-reli-ev-s02-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s03",
+   "run_id": "ev-s03",
+   "namespace": "ev-base-ev-s03",
+   "kind": "recoverable",
+   "task_id": "eval-003",
+   "seed": 4003,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216737228,
+   "ended_unix_ms": 1797216741138,
+   "processes": {
+    "coord": "ev-base-ev-s03-coord",
+    "workers": [
+     "ev-base-ev-s03-w1",
+     "ev-base-ev-s03-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s03",
+   "run_id": "ev-s03",
+   "namespace": "ev-reli-ev-s03",
+   "kind": "recoverable",
+   "task_id": "eval-003",
+   "seed": 4003,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216741143,
+   "ended_unix_ms": 1797216750784,
+   "processes": {
+    "coord": "ev-reli-ev-s03-coord",
+    "workers": [
+     "ev-reli-ev-s03-w1",
+     "ev-reli-ev-s03-w2",
+     "ev-reli-ev-s03-w3"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s04",
+   "run_id": "ev-s04",
+   "namespace": "ev-base-ev-s04",
+   "kind": "recoverable",
+   "task_id": "eval-004",
+   "seed": 4004,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216750791,
+   "ended_unix_ms": 1797216754804,
+   "processes": {
+    "coord": "ev-base-ev-s04-coord",
+    "workers": [
+     "ev-base-ev-s04-w1",
+     "ev-base-ev-s04-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s04",
+   "run_id": "ev-s04",
+   "namespace": "ev-reli-ev-s04",
+   "kind": "recoverable",
+   "task_id": "eval-004",
+   "seed": 4004,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216754812,
+   "ended_unix_ms": 1797216759226,
+   "processes": {
+    "coord": "ev-reli-ev-s04-coord",
+    "workers": [
+     "ev-reli-ev-s04-w1",
+     "ev-reli-ev-s04-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s05",
+   "run_id": "ev-s05",
+   "namespace": "ev-base-ev-s05",
+   "kind": "recoverable",
+   "task_id": "eval-005",
+   "seed": 4005,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216759231,
+   "ended_unix_ms": 1797216760591,
+   "processes": {
+    "coord": "ev-base-ev-s05-coord",
+    "workers": [
+     "ev-base-ev-s05-w1",
+     "ev-base-ev-s05-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s05",
+   "run_id": "ev-s05",
+   "namespace": "ev-reli-ev-s05",
+   "kind": "recoverable",
+   "task_id": "eval-005",
+   "seed": 4005,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216760597,
+   "ended_unix_ms": 1797216762258,
+   "processes": {
+    "coord": "ev-reli-ev-s05-coord",
+    "workers": [
+     "ev-reli-ev-s05-w1",
+     "ev-reli-ev-s05-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s06",
+   "run_id": "ev-s06",
+   "namespace": "ev-base-ev-s06",
+   "kind": "recoverable",
+   "task_id": "eval-006",
+   "seed": 4006,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216762262,
+   "ended_unix_ms": 1797216763668,
+   "processes": {
+    "coord": "ev-base-ev-s06-coord",
+    "workers": [
+     "ev-base-ev-s06-w1",
+     "ev-base-ev-s06-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s06",
+   "run_id": "ev-s06",
+   "namespace": "ev-reli-ev-s06",
+   "kind": "recoverable",
+   "task_id": "eval-006",
+   "seed": 4006,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216763672,
+   "ended_unix_ms": 1797216765433,
+   "processes": {
+    "coord": "ev-reli-ev-s06-coord",
+    "workers": [
+     "ev-reli-ev-s06-w1",
+     "ev-reli-ev-s06-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s07",
+   "run_id": "ev-s07",
+   "namespace": "ev-base-ev-s07",
+   "kind": "recoverable",
+   "task_id": "eval-007",
+   "seed": 4007,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216765444,
+   "ended_unix_ms": 1797216766750,
+   "processes": {
+    "coord": "ev-base-ev-s07-coord",
+    "workers": [
+     "ev-base-ev-s07-w1",
+     "ev-base-ev-s07-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s07",
+   "run_id": "ev-s07",
+   "namespace": "ev-reli-ev-s07",
+   "kind": "recoverable",
+   "task_id": "eval-007",
+   "seed": 4007,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216766755,
+   "ended_unix_ms": 1797216768163,
+   "processes": {
+    "coord": "ev-reli-ev-s07-coord",
+    "workers": [
+     "ev-reli-ev-s07-w1",
+     "ev-reli-ev-s07-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s08",
+   "run_id": "ev-s08",
+   "namespace": "ev-base-ev-s08",
+   "kind": "recoverable",
+   "task_id": "eval-008",
+   "seed": 4008,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216768168,
+   "ended_unix_ms": 1797216769474,
+   "processes": {
+    "coord": "ev-base-ev-s08-coord",
+    "workers": [
+     "ev-base-ev-s08-w1",
+     "ev-base-ev-s08-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s08",
+   "run_id": "ev-s08",
+   "namespace": "ev-reli-ev-s08",
+   "kind": "recoverable",
+   "task_id": "eval-008",
+   "seed": 4008,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216769479,
+   "ended_unix_ms": 1797216770935,
+   "processes": {
+    "coord": "ev-reli-ev-s08-coord",
+    "workers": [
+     "ev-reli-ev-s08-w1",
+     "ev-reli-ev-s08-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s09",
+   "run_id": "ev-s09",
+   "namespace": "ev-base-ev-s09",
+   "kind": "recoverable",
+   "task_id": "eval-009",
+   "seed": 4009,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216770941,
+   "ended_unix_ms": 1797216772197,
+   "processes": {
+    "coord": "ev-base-ev-s09-coord",
+    "workers": [
+     "ev-base-ev-s09-w1",
+     "ev-base-ev-s09-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s09",
+   "run_id": "ev-s09",
+   "namespace": "ev-reli-ev-s09",
+   "kind": "recoverable",
+   "task_id": "eval-009",
+   "seed": 4009,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216772202,
+   "ended_unix_ms": 1797216773460,
+   "processes": {
+    "coord": "ev-reli-ev-s09-coord",
+    "workers": [
+     "ev-reli-ev-s09-w1",
+     "ev-reli-ev-s09-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "s10",
+   "run_id": "ev-s10",
+   "namespace": "ev-base-ev-s10",
+   "kind": "recoverable",
+   "task_id": "eval-010",
+   "seed": 4010,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216773465,
+   "ended_unix_ms": 1797216777275,
+   "processes": {
+    "coord": "ev-base-ev-s10-coord",
+    "workers": [
+     "ev-base-ev-s10-w1",
+     "ev-base-ev-s10-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "s10",
+   "run_id": "ev-s10",
+   "namespace": "ev-reli-ev-s10",
+   "kind": "recoverable",
+   "task_id": "eval-010",
+   "seed": 4010,
+   "status_at_harness_end": "succeeded",
+   "started_unix_ms": 1797216777280,
+   "ended_unix_ms": 1797216781088,
+   "processes": {
+    "coord": "ev-reli-ev-s10-coord",
+    "workers": [
+     "ev-reli-ev-s10-w1",
+     "ev-reli-ev-s10-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "p01",
+   "run_id": "ev-p01",
+   "namespace": "ev-base-ev-p01",
+   "kind": "permanent",
+   "task_id": "eval-001",
+   "seed": 0,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216781094,
+   "ended_unix_ms": 1797216782499,
+   "processes": {
+    "coord": "ev-base-ev-p01-coord",
+    "workers": [
+     "ev-base-ev-p01-w1",
+     "ev-base-ev-p01-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "p01",
+   "run_id": "ev-p01",
+   "namespace": "ev-reli-ev-p01",
+   "kind": "permanent",
+   "task_id": "eval-001",
+   "seed": 0,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216782504,
+   "ended_unix_ms": 1797216783910,
+   "processes": {
+    "coord": "ev-reli-ev-p01-coord",
+    "workers": [
+     "ev-reli-ev-p01-w1",
+     "ev-reli-ev-p01-w2"
+    ]
+   }
+  },
+  {
+   "arm": "baseline_no_retry",
+   "max_attempts": 1,
+   "scenario": "p02",
+   "run_id": "ev-p02",
+   "namespace": "ev-base-ev-p02",
+   "kind": "permanent",
+   "task_id": "eval-004",
+   "seed": 0,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216783915,
+   "ended_unix_ms": 1797216785321,
+   "processes": {
+    "coord": "ev-base-ev-p02-coord",
+    "workers": [
+     "ev-base-ev-p02-w1",
+     "ev-base-ev-p02-w2"
+    ]
+   }
+  },
+  {
+   "arm": "reliable",
+   "max_attempts": 3,
+   "scenario": "p02",
+   "run_id": "ev-p02",
+   "namespace": "ev-reli-ev-p02",
+   "kind": "permanent",
+   "task_id": "eval-004",
+   "seed": 0,
+   "status_at_harness_end": "failed",
+   "started_unix_ms": 1797216785327,
+   "ended_unix_ms": 1797216786729,
+   "processes": {
+    "coord": "ev-reli-ev-p02-coord",
+    "workers": [
+     "ev-reli-ev-p02-w1",
+     "ev-reli-ev-p02-w2"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "arm": "reliable",
+ "max_attempts": 3,
+ "scenario": "s04",
+ "run_id": "ev-s04",
+ "namespace": "ev-reli-ev-s04",
+ "kind": "recoverable",
+ "task_id": "eval-004",
+ "seed": 4004,
+ "status_at_harness_end": "succeeded",
+ "started_unix_ms": 1797216754812,
+ "ended_unix_ms": 1797216759226,
+ "processes": {
+  "coord": "ev-reli-ev-s04-coord",
+  "workers": [
+   "ev-reli-ev-s04-w1",
+   "ev-reli-ev-s04-w2"
+  ]
+ }
+}

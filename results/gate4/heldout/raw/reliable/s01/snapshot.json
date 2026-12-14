@@ -1,0 +1,302 @@
+{
+ "namespace": "ev-reli-ev-s01",
+ "prefix": "mao:ev-reli-ev-s01",
+ "jobs": {
+  "ev-s01:planner:0": {
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":150,\"cap_ms\":1200},\"research_query\":\"capped exponential backoff\",\"rubric_id\":\"backoff-table:eval-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"eval-001\"}",
+   "id": "ev-s01:planner:0",
+   "token": "",
+   "claimed_at_ms": "1797216721804",
+   "deps": "[]",
+   "completed_at_ms": "1797216721825",
+   "max_attempts": "3",
+   "result_hash": "71c79dbb21d8f8fd9f103f778cf159afe7d61a936467031789fdf8a5410146d6",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216721307",
+   "payload": "{\"deps\":[],\"job_id\":\"ev-s01:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"ev-s01\"}",
+   "role": "planner",
+   "committed_token": "d0c59f4684b3309a358b294a440a7a12",
+   "run_id": "ev-s01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216721825",
+   "owner": "",
+   "payload_hash": "ad753f27f999d1db0ff917e68af2a5bb1a9761ee157685bb5a41b79dacec09f9",
+   "created_at_ms": "1797216721307"
+  },
+  "ev-s01:verifier:0": {
+   "result": "{\"accepted\":true,\"backend\":\"deterministic-rubric\",\"checks\":[{\"detail\":\"CandidateOutput valid\",\"name\":\"schema\",\"passed\":true},{\"detail\":\"artifact={'base_ms': 150, 'cap_ms': 1200, 'attempts': 6} trusted={'base_ms': 150, 'cap_ms': 1200, 'attempts': 6}\",\"name\":\"params_match_trusted\",\"passed\":true},{\"detail\":\"ok\",\"name\":\"table_matches_formula\",\"passed\":true},{\"detail\":\"cap=1200\",\"name\":\"cap_respected\",\"passed\":true},{\"detail\":\"unknown=[]\",\"name\":\"citations_exist\",\"passed\":true},{\"detail\":\"requires REF-001\",\"name\":\"cites_formula_reference\",\"passed\":true}],\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"artifact\\\": {\\\"assumptions\\\": [\\\"attempt numbering starts at 1 for the first retry delay\\\", \\\"no jitter in table\\\"], \\\"backend\",\"elapsed_ms\":37.1,\"event\":\"call_tool\",\"tool\":\"check_artifact\"}],\"revision\":0,\"rubric_id\":\"backoff-table:eval-001\"}",
+   "id": "ev-s01:verifier:0",
+   "token": "",
+   "claimed_at_ms": "1797216722114",
+   "deps": "[\"ev-s01:planner:0\", \"ev-s01:coder:0\"]",
+   "completed_at_ms": "1797216722220",
+   "max_attempts": "3",
+   "result_hash": "e4b2bce12013edc76799f0be456d005678effe41380dd385daad26422b74184c",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216722113",
+   "payload": "{\"deps\":[\"ev-s01:planner:0\",\"ev-s01:coder:0\"],\"job_id\":\"ev-s01:verifier:0\",\"revision\":0,\"role\":\"verifier\",\"run_id\":\"ev-s01\"}",
+   "role": "verifier",
+   "committed_token": "bca9d6d95c6c64009a5809af72dd7bba",
+   "run_id": "ev-s01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216722220",
+   "owner": "",
+   "payload_hash": "18d4907d3e5bc13948bb34b0d9242a58ce4a4fead379160b9aad98b2973544f3",
+   "created_at_ms": "1797216722113"
+  },
+  "ev-s01:researcher:0": {
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff\\\"}\",\"elapsed_ms\":6.7,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.4,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.9,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":1.8,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"}]}",
+   "id": "ev-s01:researcher:0",
+   "token": "",
+   "claimed_at_ms": "1797216721827",
+   "deps": "[\"ev-s01:planner:0\"]",
+   "completed_at_ms": "1797216721885",
+   "max_attempts": "3",
+   "result_hash": "5d225a8709d2b8c776ab3327aec737f6a585481c27fc9847a57c29f7a57fb46b",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216721826",
+   "payload": "{\"deps\":[\"ev-s01:planner:0\"],\"job_id\":\"ev-s01:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"ev-s01\"}",
+   "role": "researcher",
+   "committed_token": "f50dd2eadc16bc765eec063a9c656fee",
+   "run_id": "ev-s01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216721885",
+   "owner": "",
+   "payload_hash": "2143bfc74a71ce98b5f1e3629d147e5734ffbc32807a6904fbcd8b65babccf22",
+   "created_at_ms": "1797216721826"
+  },
+  "ev-s01:coder:0": {
+   "result": "{\"assumptions\":[\"attempt numbering starts at 1 for the first retry delay\",\"no jitter in table\"],\"backend\":\"scripted\",\"citations\":[\"REF-001\",\"REF-002\"],\"formula\":\"delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))\",\"params\":{\"attempts\":6,\"base_ms\":150,\"cap_ms\":1200},\"revision\":0,\"table\":[{\"attempt\":1,\"delay_ms\":150},{\"attempt\":2,\"delay_ms\":300},{\"attempt\":3,\"delay_ms\":600},{\"attempt\":4,\"delay_ms\":1200},{\"attempt\":5,\"delay_ms\":1200},{\"attempt\":6,\"delay_ms\":1200}],\"task_id\":\"eval-001\"}",
+   "id": "ev-s01:coder:0",
+   "token": "",
+   "claimed_at_ms": "1797216722102",
+   "deps": "[\"ev-s01:planner:0\", \"ev-s01:researcher:0\"]",
+   "completed_at_ms": "1797216722112",
+   "max_attempts": "3",
+   "result_hash": "dff2085e770e5de8393e90f4b0ae3d44a47bde8a98a1ad60f661e8ee9beb0993",
+   "committed_attempt": "2",
+   "state": "completed",
+   "next_run_at_ms": "1797216722097",
+   "payload": "{\"deps\":[\"ev-s01:planner:0\",\"ev-s01:researcher:0\"],\"job_id\":\"ev-s01:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"ev-s01\"}",
+   "role": "coder",
+   "committed_token": "d932364057529be52a7e5d4cd5ccdf8f",
+   "last_error_code": "agent_failed",
+   "run_id": "ev-s01",
+   "attempt_count": "2",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216722112",
+   "owner": "",
+   "last_error_detail": "agent failed: injected transient error",
+   "payload_hash": "5c1d47b021e35fe8feadd3a4d595e0b1548aaeaa92da76f473417b609f620b13",
+   "created_at_ms": "1797216721887"
+  }
+ },
+ "runs": {
+  "ev-s01": {
+   "created_at_ms": "1797216721307",
+   "run_id": "ev-s01",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "status": "succeeded",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":150,\"cap_ms\":1200},\"query\":\"capped exponential backoff\",\"scripted_flawed_revisions\":0,\"task_id\":\"eval-001\",\"title\":\"Held-out retry delay table 1\"}}",
+   "input_hash": "0400523b2ce31479bf0af2f0f9ccc454b5a72b9dfd08f271bdc39c9506fb4d0d",
+   "finished_at_ms": "1797216722221",
+   "final_job_id": "ev-s01:verifier:0",
+   "updated_at_ms": "1797216722221",
+   "reason": "accepted_at_revision:0"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "ev-s01"
+  ]
+ },
+ "run_jobs": {
+  "ev-s01": [
+   "ev-s01:coder:0",
+   "ev-s01:planner:0",
+   "ev-s01:researcher:0",
+   "ev-s01:verifier:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "ev-s01",
+   "input_hash": "0400523b2ce31479bf0af2f0f9ccc454b5a72b9dfd08f271bdc39c9506fb4d0d",
+   "ts_ms": "1797216721307",
+   "stream_id": "1797216721307-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s01:planner:0",
+   "role": "planner",
+   "run_id": "ev-s01",
+   "state": "pending",
+   "payload_hash": "ad753f27f999d1db0ff917e68af2a5bb1a9761ee157685bb5a41b79dacec09f9",
+   "ts_ms": "1797216721307",
+   "stream_id": "1797216721308-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:planner:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "owner": "ev-reli-ev-s01-w1",
+   "token_digest": "7f0d220606a1",
+   "lease_until_ms": "1797216726804",
+   "state": "running",
+   "ts_ms": "1797216721804",
+   "stream_id": "1797216721804-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s01:planner:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "result_hash": "71c79dbb21d8f8fd9f103f778cf159afe7d61a936467031789fdf8a5410146d6",
+   "token_digest": "7f0d220606a1",
+   "state": "completed",
+   "ts_ms": "1797216721825",
+   "stream_id": "1797216721825-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s01:researcher:0",
+   "role": "researcher",
+   "run_id": "ev-s01",
+   "state": "pending",
+   "payload_hash": "2143bfc74a71ce98b5f1e3629d147e5734ffbc32807a6904fbcd8b65babccf22",
+   "ts_ms": "1797216721826",
+   "stream_id": "1797216721827-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:researcher:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "owner": "ev-reli-ev-s01-w1",
+   "token_digest": "f4e5b5f631aa",
+   "lease_until_ms": "1797216726827",
+   "state": "running",
+   "ts_ms": "1797216721827",
+   "stream_id": "1797216721827-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s01:researcher:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "result_hash": "5d225a8709d2b8c776ab3327aec737f6a585481c27fc9847a57c29f7a57fb46b",
+   "token_digest": "f4e5b5f631aa",
+   "state": "completed",
+   "ts_ms": "1797216721885",
+   "stream_id": "1797216721885-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s01:coder:0",
+   "role": "coder",
+   "run_id": "ev-s01",
+   "state": "pending",
+   "payload_hash": "5c1d47b021e35fe8feadd3a4d595e0b1548aaeaa92da76f473417b609f620b13",
+   "ts_ms": "1797216721887",
+   "stream_id": "1797216721887-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:coder:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "owner": "ev-reli-ev-s01-w1",
+   "token_digest": "dd486f65ef48",
+   "lease_until_ms": "1797216726887",
+   "state": "running",
+   "ts_ms": "1797216721887",
+   "stream_id": "1797216721887-1"
+  },
+  {
+   "type": "retry_scheduled",
+   "job_id": "ev-s01:coder:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "error_class": "retryable",
+   "error_code": "agent_failed",
+   "delay_ms": "200",
+   "next_run_at_ms": "1797216722097",
+   "state": "pending",
+   "ts_ms": "1797216721897",
+   "stream_id": "1797216721897-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:coder:0",
+   "run_id": "ev-s01",
+   "attempt": "2",
+   "owner": "ev-reli-ev-s01-w1",
+   "token_digest": "8d86df4617fc",
+   "lease_until_ms": "1797216727102",
+   "state": "running",
+   "ts_ms": "1797216722102",
+   "stream_id": "1797216722102-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s01:coder:0",
+   "run_id": "ev-s01",
+   "attempt": "2",
+   "result_hash": "dff2085e770e5de8393e90f4b0ae3d44a47bde8a98a1ad60f661e8ee9beb0993",
+   "token_digest": "8d86df4617fc",
+   "state": "completed",
+   "ts_ms": "1797216722112",
+   "stream_id": "1797216722112-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s01:verifier:0",
+   "role": "verifier",
+   "run_id": "ev-s01",
+   "state": "pending",
+   "payload_hash": "18d4907d3e5bc13948bb34b0d9242a58ce4a4fead379160b9aad98b2973544f3",
+   "ts_ms": "1797216722113",
+   "stream_id": "1797216722113-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s01:verifier:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "owner": "ev-reli-ev-s01-w1",
+   "token_digest": "d14a1859b235",
+   "lease_until_ms": "1797216727114",
+   "state": "running",
+   "ts_ms": "1797216722114",
+   "stream_id": "1797216722114-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s01:verifier:0",
+   "run_id": "ev-s01",
+   "attempt": "1",
+   "result_hash": "e4b2bce12013edc76799f0be456d005678effe41380dd385daad26422b74184c",
+   "token_digest": "d14a1859b235",
+   "state": "completed",
+   "ts_ms": "1797216722220",
+   "stream_id": "1797216722220-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "ev-s01",
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "final_job_id": "ev-s01:verifier:0",
+   "ts_ms": "1797216722221",
+   "stream_id": "1797216722222-0"
+  }
+ ]
+}

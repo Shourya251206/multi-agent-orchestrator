@@ -1,0 +1,1 @@
+{"event": "sigkill", "job_id": "ev-s03:coder:0", "attempt": 1, "victim": "ev-reli-ev-s03-w2", "pid": 6505, "returncode": -9, "replacement": "ev-reli-ev-s03-w3", "ts_unix_ms": 1797216741910}

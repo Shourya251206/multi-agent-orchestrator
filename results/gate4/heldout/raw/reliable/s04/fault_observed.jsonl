@@ -1,0 +1,3 @@
+{"a2a_task_id": "457632f3-a853-499d-b1d8-1ff6064de8cf", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-planner", "job_id": "ev-s04:planner:0", "pid": 6482, "ts_unix_ms": 1797216755319}
+{"a2a_task_id": "7c8ab3fa-7870-4ed1-bc80-8687bd9fe4b5", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "ev-s04:researcher:0", "pid": 6483, "ts_unix_ms": 1797216755541}
+{"a2a_task_id": "500dac21-7c4b-40a7-b1d8-c96bde647435", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-verifier", "job_id": "ev-s04:verifier:0", "pid": 6485, "ts_unix_ms": 1797216755820}

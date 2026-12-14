@@ -1,0 +1,275 @@
+{
+ "namespace": "ev-base-ev-s09",
+ "prefix": "mao:ev-base-ev-s09",
+ "jobs": {
+  "ev-s09:researcher:0": {
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped backoff retry\\\"}\",\"elapsed_ms\":5.8,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.2,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":1.6,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-003\\\"}\",\"elapsed_ms\":1.5,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped backoff retry\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"},{\"fact\":\"A maximum attempt count (including the first attempt) makes failure terminal instead of retrying forever.\",\"id\":\"REF-003\",\"title\":\"Bounded retry budgets\"}]}",
+   "id": "ev-s09:researcher:0",
+   "token": "",
+   "claimed_at_ms": "1797216771406",
+   "deps": "[\"ev-s09:planner:0\"]",
+   "completed_at_ms": "1797216771460",
+   "max_attempts": "1",
+   "result_hash": "4e4d602149725ff85d1d4429725f37a2c9a1b2d2d0a5c61b59da8c8327ca0391",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216771406",
+   "payload": "{\"deps\":[\"ev-s09:planner:0\"],\"job_id\":\"ev-s09:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"ev-s09\"}",
+   "role": "researcher",
+   "committed_token": "82a2e5acaee2276d44b50c68ebe5f851",
+   "run_id": "ev-s09",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216771460",
+   "owner": "",
+   "payload_hash": "f780e06c69eca6973f183b7cff12c5531f1cbac7557bc49a20cdc4caa1745091",
+   "created_at_ms": "1797216771406"
+  },
+  "ev-s09:planner:0": {
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":110,\"cap_ms\":880},\"research_query\":\"capped backoff retry\",\"rubric_id\":\"backoff-table:eval-009\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"eval-009\"}",
+   "id": "ev-s09:planner:0",
+   "token": "",
+   "claimed_at_ms": "1797216771388",
+   "deps": "[]",
+   "completed_at_ms": "1797216771405",
+   "max_attempts": "1",
+   "result_hash": "8305b2ebcb11f0d6d0a623c0a9fb258fd6453f2cfcefe1986e8dd865e383e8f9",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216770942",
+   "payload": "{\"deps\":[],\"job_id\":\"ev-s09:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"ev-s09\"}",
+   "role": "planner",
+   "committed_token": "c24c4cadfc8e63e4cdbf39e2f2379aee",
+   "run_id": "ev-s09",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216771405",
+   "owner": "",
+   "payload_hash": "f2fbdf4db26910578a522470aaefb6dd5a1a0b7cb823396705fe66904df20673",
+   "created_at_ms": "1797216770942"
+  },
+  "ev-s09:coder:0": {
+   "result": "{\"assumptions\":[\"attempt numbering starts at 1 for the first retry delay\",\"no jitter in table\"],\"backend\":\"scripted\",\"citations\":[\"REF-001\",\"REF-002\"],\"formula\":\"delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))\",\"params\":{\"attempts\":6,\"base_ms\":110,\"cap_ms\":880},\"revision\":0,\"table\":[{\"attempt\":1,\"delay_ms\":110},{\"attempt\":2,\"delay_ms\":220},{\"attempt\":3,\"delay_ms\":440},{\"attempt\":4,\"delay_ms\":880},{\"attempt\":5,\"delay_ms\":880},{\"attempt\":6,\"delay_ms\":880}],\"task_id\":\"eval-009\"}",
+   "id": "ev-s09:coder:0",
+   "token": "",
+   "claimed_at_ms": "1797216771461",
+   "deps": "[\"ev-s09:planner:0\", \"ev-s09:researcher:0\"]",
+   "completed_at_ms": "1797216771470",
+   "max_attempts": "1",
+   "result_hash": "e229a05c0cbb80bd1ce754b8dcf9242b8d6e4d733e41f543b3c2512d0b5f585b",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216771461",
+   "payload": "{\"deps\":[\"ev-s09:planner:0\",\"ev-s09:researcher:0\"],\"job_id\":\"ev-s09:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"ev-s09\"}",
+   "role": "coder",
+   "committed_token": "3346a6e53d902a4640eb6c8a6b238c5b",
+   "run_id": "ev-s09",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216771470",
+   "owner": "",
+   "payload_hash": "c423116a3b75c124167659ac6d978bd91051b526b60ca5c9bd9fc44580f87481",
+   "created_at_ms": "1797216771461"
+  },
+  "ev-s09:verifier:0": {
+   "result": "{\"accepted\":true,\"backend\":\"deterministic-rubric\",\"checks\":[{\"detail\":\"CandidateOutput valid\",\"name\":\"schema\",\"passed\":true},{\"detail\":\"artifact={'base_ms': 110, 'cap_ms': 880, 'attempts': 6} trusted={'base_ms': 110, 'cap_ms': 880, 'attempts': 6}\",\"name\":\"params_match_trusted\",\"passed\":true},{\"detail\":\"ok\",\"name\":\"table_matches_formula\",\"passed\":true},{\"detail\":\"cap=880\",\"name\":\"cap_respected\",\"passed\":true},{\"detail\":\"unknown=[]\",\"name\":\"citations_exist\",\"passed\":true},{\"detail\":\"requires REF-001\",\"name\":\"cites_formula_reference\",\"passed\":true}],\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"artifact\\\": {\\\"assumptions\\\": [\\\"attempt numbering starts at 1 for the first retry delay\\\", \\\"no jitter in table\\\"], \\\"backend\",\"elapsed_ms\":6.4,\"event\":\"call_tool\",\"tool\":\"check_artifact\"}],\"revision\":0,\"rubric_id\":\"backoff-table:eval-009\"}",
+   "id": "ev-s09:verifier:0",
+   "token": "",
+   "claimed_at_ms": "1797216771472",
+   "deps": "[\"ev-s09:planner:0\", \"ev-s09:coder:0\"]",
+   "completed_at_ms": "1797216771523",
+   "max_attempts": "1",
+   "result_hash": "5f4703383c12f4c6bbdea38676e378c9694221f689164f5fd5ef7448f637243e",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216771472",
+   "payload": "{\"deps\":[\"ev-s09:planner:0\",\"ev-s09:coder:0\"],\"job_id\":\"ev-s09:verifier:0\",\"revision\":0,\"role\":\"verifier\",\"run_id\":\"ev-s09\"}",
+   "role": "verifier",
+   "committed_token": "389900325486cab0fcce5bfac1538e58",
+   "run_id": "ev-s09",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216771523",
+   "owner": "",
+   "payload_hash": "4f9d97b3199b7690f5490862f2591b8204c988f4c2cb6408dd22a846351e178d",
+   "created_at_ms": "1797216771472"
+  }
+ },
+ "runs": {
+  "ev-s09": {
+   "created_at_ms": "1797216770942",
+   "run_id": "ev-s09",
+   "policy": "{\"max_attempts\":1,\"max_revisions\":2}",
+   "status": "succeeded",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":110,\"cap_ms\":880},\"query\":\"capped backoff retry\",\"scripted_flawed_revisions\":0,\"task_id\":\"eval-009\",\"title\":\"Held-out retry delay table 9\"}}",
+   "input_hash": "14636065a78d650a3da596a868b8fd3376ce26022f6a0b47c6d9664d14859bcc",
+   "finished_at_ms": "1797216771525",
+   "final_job_id": "ev-s09:verifier:0",
+   "updated_at_ms": "1797216771525",
+   "reason": "accepted_at_revision:0"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "ev-s09"
+  ]
+ },
+ "run_jobs": {
+  "ev-s09": [
+   "ev-s09:coder:0",
+   "ev-s09:planner:0",
+   "ev-s09:researcher:0",
+   "ev-s09:verifier:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "ev-s09",
+   "input_hash": "14636065a78d650a3da596a868b8fd3376ce26022f6a0b47c6d9664d14859bcc",
+   "ts_ms": "1797216770942",
+   "stream_id": "1797216770942-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s09:planner:0",
+   "role": "planner",
+   "run_id": "ev-s09",
+   "state": "pending",
+   "payload_hash": "f2fbdf4db26910578a522470aaefb6dd5a1a0b7cb823396705fe66904df20673",
+   "ts_ms": "1797216770942",
+   "stream_id": "1797216770942-1"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s09:planner:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "owner": "ev-base-ev-s09-w2",
+   "token_digest": "0afa65efb69f",
+   "lease_until_ms": "1797216776388",
+   "state": "running",
+   "ts_ms": "1797216771388",
+   "stream_id": "1797216771389-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s09:planner:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "result_hash": "8305b2ebcb11f0d6d0a623c0a9fb258fd6453f2cfcefe1986e8dd865e383e8f9",
+   "token_digest": "0afa65efb69f",
+   "state": "completed",
+   "ts_ms": "1797216771405",
+   "stream_id": "1797216771405-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s09:researcher:0",
+   "role": "researcher",
+   "run_id": "ev-s09",
+   "state": "pending",
+   "payload_hash": "f780e06c69eca6973f183b7cff12c5531f1cbac7557bc49a20cdc4caa1745091",
+   "ts_ms": "1797216771406",
+   "stream_id": "1797216771406-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s09:researcher:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "owner": "ev-base-ev-s09-w2",
+   "token_digest": "56e4bf5a65b1",
+   "lease_until_ms": "1797216776406",
+   "state": "running",
+   "ts_ms": "1797216771406",
+   "stream_id": "1797216771406-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s09:researcher:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "result_hash": "4e4d602149725ff85d1d4429725f37a2c9a1b2d2d0a5c61b59da8c8327ca0391",
+   "token_digest": "56e4bf5a65b1",
+   "state": "completed",
+   "ts_ms": "1797216771460",
+   "stream_id": "1797216771460-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s09:coder:0",
+   "role": "coder",
+   "run_id": "ev-s09",
+   "state": "pending",
+   "payload_hash": "c423116a3b75c124167659ac6d978bd91051b526b60ca5c9bd9fc44580f87481",
+   "ts_ms": "1797216771461",
+   "stream_id": "1797216771461-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s09:coder:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "owner": "ev-base-ev-s09-w2",
+   "token_digest": "c2e15ba3d138",
+   "lease_until_ms": "1797216776461",
+   "state": "running",
+   "ts_ms": "1797216771461",
+   "stream_id": "1797216771461-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s09:coder:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "result_hash": "e229a05c0cbb80bd1ce754b8dcf9242b8d6e4d733e41f543b3c2512d0b5f585b",
+   "token_digest": "c2e15ba3d138",
+   "state": "completed",
+   "ts_ms": "1797216771470",
+   "stream_id": "1797216771470-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-s09:verifier:0",
+   "role": "verifier",
+   "run_id": "ev-s09",
+   "state": "pending",
+   "payload_hash": "4f9d97b3199b7690f5490862f2591b8204c988f4c2cb6408dd22a846351e178d",
+   "ts_ms": "1797216771472",
+   "stream_id": "1797216771472-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-s09:verifier:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "owner": "ev-base-ev-s09-w2",
+   "token_digest": "abfbd924c4cf",
+   "lease_until_ms": "1797216776472",
+   "state": "running",
+   "ts_ms": "1797216771472",
+   "stream_id": "1797216771472-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-s09:verifier:0",
+   "run_id": "ev-s09",
+   "attempt": "1",
+   "result_hash": "5f4703383c12f4c6bbdea38676e378c9694221f689164f5fd5ef7448f637243e",
+   "token_digest": "abfbd924c4cf",
+   "state": "completed",
+   "ts_ms": "1797216771523",
+   "stream_id": "1797216771523-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "ev-s09",
+   "status": "succeeded",
+   "reason": "accepted_at_revision:0",
+   "final_job_id": "ev-s09:verifier:0",
+   "ts_ms": "1797216771525",
+   "stream_id": "1797216771525-0"
+  }
+ ]
+}

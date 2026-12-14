@@ -1,0 +1,9 @@
+{
+ "entries": {
+  "ev-p02:researcher:0|1|agent.on_request": {
+   "action": "permanent_error"
+  }
+ },
+ "name": "eval-ev-p02",
+ "seed": 0
+}

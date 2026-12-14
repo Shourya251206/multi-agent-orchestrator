@@ -1,0 +1,1 @@
+{"a2a_task_id": "630632eb-f7f2-4113-bfac-1cd97505dc32", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-coder", "job_id": "ev-s07:coder:0", "pid": 6484, "ts_unix_ms": 1797216767276}

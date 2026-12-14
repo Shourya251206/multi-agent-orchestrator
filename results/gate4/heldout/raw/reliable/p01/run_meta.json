@@ -1,0 +1,20 @@
+{
+ "arm": "reliable",
+ "max_attempts": 3,
+ "scenario": "p01",
+ "run_id": "ev-p01",
+ "namespace": "ev-reli-ev-p01",
+ "kind": "permanent",
+ "task_id": "eval-001",
+ "seed": 0,
+ "status_at_harness_end": "failed",
+ "started_unix_ms": 1797216782504,
+ "ended_unix_ms": 1797216783910,
+ "processes": {
+  "coord": "ev-reli-ev-p01-coord",
+  "workers": [
+   "ev-reli-ev-p01-w1",
+   "ev-reli-ev-p01-w2"
+  ]
+ }
+}

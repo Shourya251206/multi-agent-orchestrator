@@ -1,0 +1,2619 @@
+{
+ "processes": [
+  {
+   "name": "redis",
+   "pid": 6476,
+   "argv": [
+    "--port",
+    "6390",
+    "--bind",
+    "127.0.0.1",
+    "--dir",
+    "/tmp/mao-eval-heldout/redis",
+    "--appendonly",
+    "yes",
+    "--appendfsync",
+    "everysec",
+    "--maxmemory-policy",
+    "noeviction",
+    "--save",
+    "",
+    "--protected-mode",
+    "yes"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/redis.log"
+  },
+  {
+   "name": "mcp",
+   "pid": 6481,
+   "argv": [
+    "-m",
+    "orchestrator.protocols.tools_server",
+    "--port",
+    "8110"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-heldout/logs/mcp.log"
+  },
+  {
+   "name": "agent-planner",
+   "pid": 6482,
+   "argv": [
+    "-m",
+    "orchestrator.agents.planner",
+    "--port",
+    "8101"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-heldout/logs/agent-planner.log"
+  },
+  {
+   "name": "agent-researcher",
+   "pid": 6483,
+   "argv": [
+    "-m",
+    "orchestrator.agents.researcher",
+    "--port",
+    "8102"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-heldout/logs/agent-researcher.log"
+  },
+  {
+   "name": "agent-coder",
+   "pid": 6484,
+   "argv": [
+    "-m",
+    "orchestrator.agents.coder",
+    "--port",
+    "8103"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-heldout/logs/agent-coder.log"
+  },
+  {
+   "name": "agent-verifier",
+   "pid": 6485,
+   "argv": [
+    "-m",
+    "orchestrator.agents.verifier",
+    "--port",
+    "8104"
+   ],
+   "returncode": -15,
+   "log": "/tmp/mao-eval-heldout/logs/agent-verifier.log"
+  },
+  {
+   "name": "ev-base-ev-s01-coord",
+   "pid": 6486,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s01"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s01-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s01-w1",
+   "pid": 6487,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s01",
+    "--worker-id",
+    "ev-base-ev-s01-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s01-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s01-w2",
+   "pid": 6488,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s01",
+    "--worker-id",
+    "ev-base-ev-s01-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s01-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s01-coord",
+   "pid": 6491,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s01"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s01-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s01-w1",
+   "pid": 6492,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s01",
+    "--worker-id",
+    "ev-reli-ev-s01-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s01-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s01-w2",
+   "pid": 6493,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s01",
+    "--worker-id",
+    "ev-reli-ev-s01-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s01-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s02-coord",
+   "pid": 6494,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s02"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s02-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s02-w1",
+   "pid": 6495,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s02",
+    "--worker-id",
+    "ev-base-ev-s02-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s02-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s02-w2",
+   "pid": 6496,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s02",
+    "--worker-id",
+    "ev-base-ev-s02-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s02-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s02-coord",
+   "pid": 6497,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s02"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s02-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s02-w1",
+   "pid": 6498,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s02",
+    "--worker-id",
+    "ev-reli-ev-s02-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s02-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s02-w2",
+   "pid": 6499,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s02",
+    "--worker-id",
+    "ev-reli-ev-s02-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s02-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s03-coord",
+   "pid": 6500,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s03"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s03-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s03-w1",
+   "pid": 6501,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s03",
+    "--worker-id",
+    "ev-base-ev-s03-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s03-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s03-w2",
+   "pid": 6502,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s03",
+    "--worker-id",
+    "ev-base-ev-s03-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s03-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s03-coord",
+   "pid": 6503,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s03"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s03-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s03-w1",
+   "pid": 6504,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s03",
+    "--worker-id",
+    "ev-reli-ev-s03-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s03-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s03-w2",
+   "pid": 6505,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s03",
+    "--worker-id",
+    "ev-reli-ev-s03-w2"
+   ],
+   "returncode": -9,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s03-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s03-w3",
+   "pid": 6506,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s03",
+    "--worker-id",
+    "ev-reli-ev-s03-w3"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s03-w3.log"
+  },
+  {
+   "name": "ev-base-ev-s04-coord",
+   "pid": 6507,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s04"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s04-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s04-w1",
+   "pid": 6508,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s04",
+    "--worker-id",
+    "ev-base-ev-s04-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s04-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s04-w2",
+   "pid": 6509,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s04",
+    "--worker-id",
+    "ev-base-ev-s04-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s04-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s04-coord",
+   "pid": 6510,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s04"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s04-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s04-w1",
+   "pid": 6511,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s04",
+    "--worker-id",
+    "ev-reli-ev-s04-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s04-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s04-w2",
+   "pid": 6512,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s04",
+    "--worker-id",
+    "ev-reli-ev-s04-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s04-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s05-coord",
+   "pid": 6513,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s05"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s05-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s05-w1",
+   "pid": 6514,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s05",
+    "--worker-id",
+    "ev-base-ev-s05-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s05-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s05-w2",
+   "pid": 6515,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s05",
+    "--worker-id",
+    "ev-base-ev-s05-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s05-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s05-coord",
+   "pid": 6516,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s05"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s05-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s05-w1",
+   "pid": 6517,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s05",
+    "--worker-id",
+    "ev-reli-ev-s05-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s05-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s05-w2",
+   "pid": 6518,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s05",
+    "--worker-id",
+    "ev-reli-ev-s05-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s05-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s06-coord",
+   "pid": 6519,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s06"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s06-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s06-w1",
+   "pid": 6520,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s06",
+    "--worker-id",
+    "ev-base-ev-s06-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s06-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s06-w2",
+   "pid": 6521,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s06",
+    "--worker-id",
+    "ev-base-ev-s06-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s06-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s06-coord",
+   "pid": 6522,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s06"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s06-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s06-w1",
+   "pid": 6523,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s06",
+    "--worker-id",
+    "ev-reli-ev-s06-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s06-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s06-w2",
+   "pid": 6524,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s06",
+    "--worker-id",
+    "ev-reli-ev-s06-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s06-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s07-coord",
+   "pid": 6525,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s07"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s07-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s07-w1",
+   "pid": 6526,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s07",
+    "--worker-id",
+    "ev-base-ev-s07-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s07-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s07-w2",
+   "pid": 6527,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s07",
+    "--worker-id",
+    "ev-base-ev-s07-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s07-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s07-coord",
+   "pid": 6528,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s07"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s07-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s07-w1",
+   "pid": 6529,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s07",
+    "--worker-id",
+    "ev-reli-ev-s07-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s07-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s07-w2",
+   "pid": 6530,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s07",
+    "--worker-id",
+    "ev-reli-ev-s07-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s07-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s08-coord",
+   "pid": 6531,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s08"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s08-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s08-w1",
+   "pid": 6532,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s08",
+    "--worker-id",
+    "ev-base-ev-s08-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s08-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s08-w2",
+   "pid": 6533,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s08",
+    "--worker-id",
+    "ev-base-ev-s08-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s08-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s08-coord",
+   "pid": 6534,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s08"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s08-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s08-w1",
+   "pid": 6535,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s08",
+    "--worker-id",
+    "ev-reli-ev-s08-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s08-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s08-w2",
+   "pid": 6536,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s08",
+    "--worker-id",
+    "ev-reli-ev-s08-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s08-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s09-coord",
+   "pid": 6537,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s09"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s09-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s09-w1",
+   "pid": 6538,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s09",
+    "--worker-id",
+    "ev-base-ev-s09-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s09-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s09-w2",
+   "pid": 6539,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s09",
+    "--worker-id",
+    "ev-base-ev-s09-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s09-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s09-coord",
+   "pid": 6540,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s09"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s09-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s09-w1",
+   "pid": 6541,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s09",
+    "--worker-id",
+    "ev-reli-ev-s09-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s09-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s09-w2",
+   "pid": 6542,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s09",
+    "--worker-id",
+    "ev-reli-ev-s09-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s09-w2.log"
+  },
+  {
+   "name": "ev-base-ev-s10-coord",
+   "pid": 6543,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-s10"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s10-coord.log"
+  },
+  {
+   "name": "ev-base-ev-s10-w1",
+   "pid": 6544,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s10",
+    "--worker-id",
+    "ev-base-ev-s10-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s10-w1.log"
+  },
+  {
+   "name": "ev-base-ev-s10-w2",
+   "pid": 6545,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-s10",
+    "--worker-id",
+    "ev-base-ev-s10-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-s10-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-s10-coord",
+   "pid": 6546,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-s10"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s10-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-s10-w1",
+   "pid": 6547,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s10",
+    "--worker-id",
+    "ev-reli-ev-s10-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s10-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-s10-w2",
+   "pid": 6548,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-s10",
+    "--worker-id",
+    "ev-reli-ev-s10-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-s10-w2.log"
+  },
+  {
+   "name": "ev-base-ev-p01-coord",
+   "pid": 6549,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-p01"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-p01-coord.log"
+  },
+  {
+   "name": "ev-base-ev-p01-w1",
+   "pid": 6550,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-p01",
+    "--worker-id",
+    "ev-base-ev-p01-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-p01-w1.log"
+  },
+  {
+   "name": "ev-base-ev-p01-w2",
+   "pid": 6551,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-p01",
+    "--worker-id",
+    "ev-base-ev-p01-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-p01-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-p01-coord",
+   "pid": 6552,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-p01"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-p01-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-p01-w1",
+   "pid": 6553,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-p01",
+    "--worker-id",
+    "ev-reli-ev-p01-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-p01-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-p01-w2",
+   "pid": 6554,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-p01",
+    "--worker-id",
+    "ev-reli-ev-p01-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-p01-w2.log"
+  },
+  {
+   "name": "ev-base-ev-p02-coord",
+   "pid": 6555,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-base-ev-p02"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-p02-coord.log"
+  },
+  {
+   "name": "ev-base-ev-p02-w1",
+   "pid": 6556,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-p02",
+    "--worker-id",
+    "ev-base-ev-p02-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-p02-w1.log"
+  },
+  {
+   "name": "ev-base-ev-p02-w2",
+   "pid": 6557,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-base-ev-p02",
+    "--worker-id",
+    "ev-base-ev-p02-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-base-ev-p02-w2.log"
+  },
+  {
+   "name": "ev-reli-ev-p02-coord",
+   "pid": 6558,
+   "argv": [
+    "-m",
+    "orchestrator.coordinator",
+    "--namespace",
+    "ev-reli-ev-p02"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-p02-coord.log"
+  },
+  {
+   "name": "ev-reli-ev-p02-w1",
+   "pid": 6559,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-p02",
+    "--worker-id",
+    "ev-reli-ev-p02-w1"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-p02-w1.log"
+  },
+  {
+   "name": "ev-reli-ev-p02-w2",
+   "pid": 6560,
+   "argv": [
+    "-m",
+    "orchestrator.worker",
+    "--namespace",
+    "ev-reli-ev-p02",
+    "--worker-id",
+    "ev-reli-ev-p02-w2"
+   ],
+   "returncode": 0,
+   "log": "/tmp/mao-eval-heldout/logs/ev-reli-ev-p02-w2.log"
+  }
+ ],
+ "events": [
+  {
+   "event": "spawn",
+   "name": "redis",
+   "pid": 6476,
+   "ts_unix_ms": 1797216718357
+  },
+  {
+   "event": "spawn",
+   "name": "mcp",
+   "pid": 6481,
+   "ts_unix_ms": 1797216718408
+  },
+  {
+   "event": "spawn",
+   "name": "agent-planner",
+   "pid": 6482,
+   "ts_unix_ms": 1797216718962
+  },
+  {
+   "event": "spawn",
+   "name": "agent-researcher",
+   "pid": 6483,
+   "ts_unix_ms": 1797216718962
+  },
+  {
+   "event": "spawn",
+   "name": "agent-coder",
+   "pid": 6484,
+   "ts_unix_ms": 1797216718963
+  },
+  {
+   "event": "spawn",
+   "name": "agent-verifier",
+   "pid": 6485,
+   "ts_unix_ms": 1797216718963
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s01-coord",
+   "pid": 6486,
+   "ts_unix_ms": 1797216719892
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s01-w1",
+   "pid": 6487,
+   "ts_unix_ms": 1797216719893
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s01-w2",
+   "pid": 6488,
+   "ts_unix_ms": 1797216719893
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s01-coord",
+   "pid": 6486,
+   "returncode": 0,
+   "ts_unix_ms": 1797216720972
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s01-w1",
+   "pid": 6487,
+   "returncode": 0,
+   "ts_unix_ms": 1797216721136
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s01-w2",
+   "pid": 6488,
+   "returncode": 0,
+   "ts_unix_ms": 1797216721300
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s01-coord",
+   "pid": 6491,
+   "ts_unix_ms": 1797216721306
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s01-w1",
+   "pid": 6492,
+   "ts_unix_ms": 1797216721306
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s01-w2",
+   "pid": 6493,
+   "ts_unix_ms": 1797216721307
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s01-coord",
+   "pid": 6491,
+   "returncode": 0,
+   "ts_unix_ms": 1797216722590
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s01-w1",
+   "pid": 6492,
+   "returncode": 0,
+   "ts_unix_ms": 1797216722754
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s01-w2",
+   "pid": 6493,
+   "returncode": 0,
+   "ts_unix_ms": 1797216722918
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s02-coord",
+   "pid": 6494,
+   "ts_unix_ms": 1797216722924
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s02-w1",
+   "pid": 6495,
+   "ts_unix_ms": 1797216722924
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s02-w2",
+   "pid": 6496,
+   "ts_unix_ms": 1797216722925
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s02-coord",
+   "pid": 6494,
+   "returncode": 0,
+   "ts_unix_ms": 1797216728530
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s02-w1",
+   "pid": 6495,
+   "returncode": 0,
+   "ts_unix_ms": 1797216728695
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s02-w2",
+   "pid": 6496,
+   "returncode": 0,
+   "ts_unix_ms": 1797216728859
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s02-coord",
+   "pid": 6497,
+   "ts_unix_ms": 1797216728864
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s02-w1",
+   "pid": 6498,
+   "ts_unix_ms": 1797216728865
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s02-w2",
+   "pid": 6499,
+   "ts_unix_ms": 1797216728865
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s02-coord",
+   "pid": 6497,
+   "returncode": 0,
+   "ts_unix_ms": 1797216736994
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s02-w1",
+   "pid": 6498,
+   "returncode": 0,
+   "ts_unix_ms": 1797216737108
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s02-w2",
+   "pid": 6499,
+   "returncode": 0,
+   "ts_unix_ms": 1797216737221
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s03-coord",
+   "pid": 6500,
+   "ts_unix_ms": 1797216737227
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s03-w1",
+   "pid": 6501,
+   "ts_unix_ms": 1797216737228
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s03-w2",
+   "pid": 6502,
+   "ts_unix_ms": 1797216737228
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s03-coord",
+   "pid": 6500,
+   "returncode": 0,
+   "ts_unix_ms": 1797216740808
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s03-w1",
+   "pid": 6501,
+   "returncode": 0,
+   "ts_unix_ms": 1797216740972
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s03-w2",
+   "pid": 6502,
+   "returncode": 0,
+   "ts_unix_ms": 1797216741137
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s03-coord",
+   "pid": 6503,
+   "ts_unix_ms": 1797216741142
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s03-w1",
+   "pid": 6504,
+   "ts_unix_ms": 1797216741143
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s03-w2",
+   "pid": 6505,
+   "ts_unix_ms": 1797216741143
+  },
+  {
+   "event": "signal",
+   "name": "ev-reli-ev-s03-w2",
+   "pid": 6505,
+   "signal": 9,
+   "returncode": -9,
+   "ts_unix_ms": 1797216741909
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s03-w3",
+   "pid": 6506,
+   "ts_unix_ms": 1797216741910
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-coord",
+   "pid": 6503,
+   "returncode": 0,
+   "ts_unix_ms": 1797216750453
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-w1",
+   "pid": 6504,
+   "returncode": 0,
+   "ts_unix_ms": 1797216750617
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-w2",
+   "pid": 6505,
+   "returncode": -9,
+   "ts_unix_ms": 1797216750617
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-w3",
+   "pid": 6506,
+   "returncode": 0,
+   "ts_unix_ms": 1797216750782
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s04-coord",
+   "pid": 6507,
+   "ts_unix_ms": 1797216750790
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s04-w1",
+   "pid": 6508,
+   "ts_unix_ms": 1797216750791
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s04-w2",
+   "pid": 6509,
+   "ts_unix_ms": 1797216750791
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s04-coord",
+   "pid": 6507,
+   "returncode": 0,
+   "ts_unix_ms": 1797216754375
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s04-w1",
+   "pid": 6508,
+   "returncode": 0,
+   "ts_unix_ms": 1797216754539
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s04-w2",
+   "pid": 6509,
+   "returncode": 0,
+   "ts_unix_ms": 1797216754803
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s04-coord",
+   "pid": 6510,
+   "ts_unix_ms": 1797216754811
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s04-w1",
+   "pid": 6511,
+   "ts_unix_ms": 1797216754812
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s04-w2",
+   "pid": 6512,
+   "ts_unix_ms": 1797216754812
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s04-coord",
+   "pid": 6510,
+   "returncode": 0,
+   "ts_unix_ms": 1797216758996
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s04-w1",
+   "pid": 6511,
+   "returncode": 0,
+   "ts_unix_ms": 1797216759109
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s04-w2",
+   "pid": 6512,
+   "returncode": 0,
+   "ts_unix_ms": 1797216759225
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s05-coord",
+   "pid": 6513,
+   "ts_unix_ms": 1797216759230
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s05-w1",
+   "pid": 6514,
+   "ts_unix_ms": 1797216759230
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s05-w2",
+   "pid": 6515,
+   "ts_unix_ms": 1797216759231
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s05-coord",
+   "pid": 6513,
+   "returncode": 0,
+   "ts_unix_ms": 1797216760312
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s05-w1",
+   "pid": 6514,
+   "returncode": 0,
+   "ts_unix_ms": 1797216760476
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s05-w2",
+   "pid": 6515,
+   "returncode": 0,
+   "ts_unix_ms": 1797216760590
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s05-coord",
+   "pid": 6516,
+   "ts_unix_ms": 1797216760595
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s05-w1",
+   "pid": 6517,
+   "ts_unix_ms": 1797216760596
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s05-w2",
+   "pid": 6518,
+   "ts_unix_ms": 1797216760597
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s05-coord",
+   "pid": 6516,
+   "returncode": 0,
+   "ts_unix_ms": 1797216761979
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s05-w1",
+   "pid": 6517,
+   "returncode": 0,
+   "ts_unix_ms": 1797216762143
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s05-w2",
+   "pid": 6518,
+   "returncode": 0,
+   "ts_unix_ms": 1797216762257
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s06-coord",
+   "pid": 6519,
+   "ts_unix_ms": 1797216762262
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s06-w1",
+   "pid": 6520,
+   "ts_unix_ms": 1797216762262
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s06-w2",
+   "pid": 6521,
+   "ts_unix_ms": 1797216762262
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s06-coord",
+   "pid": 6519,
+   "returncode": 0,
+   "ts_unix_ms": 1797216763339
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s06-w1",
+   "pid": 6520,
+   "returncode": 0,
+   "ts_unix_ms": 1797216763503
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s06-w2",
+   "pid": 6521,
+   "returncode": 0,
+   "ts_unix_ms": 1797216763667
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s06-coord",
+   "pid": 6522,
+   "ts_unix_ms": 1797216763671
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s06-w1",
+   "pid": 6523,
+   "ts_unix_ms": 1797216763672
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s06-w2",
+   "pid": 6524,
+   "ts_unix_ms": 1797216763672
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s06-coord",
+   "pid": 6522,
+   "returncode": 0,
+   "ts_unix_ms": 1797216765153
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s06-w1",
+   "pid": 6523,
+   "returncode": 0,
+   "ts_unix_ms": 1797216765267
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s06-w2",
+   "pid": 6524,
+   "returncode": 0,
+   "ts_unix_ms": 1797216765431
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s07-coord",
+   "pid": 6525,
+   "ts_unix_ms": 1797216765443
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s07-w1",
+   "pid": 6526,
+   "ts_unix_ms": 1797216765444
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s07-w2",
+   "pid": 6527,
+   "ts_unix_ms": 1797216765444
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s07-coord",
+   "pid": 6525,
+   "returncode": 0,
+   "ts_unix_ms": 1797216766521
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s07-w1",
+   "pid": 6526,
+   "returncode": 0,
+   "ts_unix_ms": 1797216766635
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s07-w2",
+   "pid": 6527,
+   "returncode": 0,
+   "ts_unix_ms": 1797216766749
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s07-coord",
+   "pid": 6528,
+   "ts_unix_ms": 1797216766754
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s07-w1",
+   "pid": 6529,
+   "ts_unix_ms": 1797216766754
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s07-w2",
+   "pid": 6530,
+   "ts_unix_ms": 1797216766755
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s07-coord",
+   "pid": 6528,
+   "returncode": 0,
+   "ts_unix_ms": 1797216767935
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s07-w1",
+   "pid": 6529,
+   "returncode": 0,
+   "ts_unix_ms": 1797216768049
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s07-w2",
+   "pid": 6530,
+   "returncode": 0,
+   "ts_unix_ms": 1797216768162
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s08-coord",
+   "pid": 6531,
+   "ts_unix_ms": 1797216768168
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s08-w1",
+   "pid": 6532,
+   "ts_unix_ms": 1797216768168
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s08-w2",
+   "pid": 6533,
+   "ts_unix_ms": 1797216768168
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s08-coord",
+   "pid": 6531,
+   "returncode": 0,
+   "ts_unix_ms": 1797216769245
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s08-w1",
+   "pid": 6532,
+   "returncode": 0,
+   "ts_unix_ms": 1797216769359
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s08-w2",
+   "pid": 6533,
+   "returncode": 0,
+   "ts_unix_ms": 1797216769473
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s08-coord",
+   "pid": 6534,
+   "ts_unix_ms": 1797216769478
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s08-w1",
+   "pid": 6535,
+   "ts_unix_ms": 1797216769479
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s08-w2",
+   "pid": 6536,
+   "ts_unix_ms": 1797216769479
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s08-coord",
+   "pid": 6534,
+   "returncode": 0,
+   "ts_unix_ms": 1797216770656
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s08-w1",
+   "pid": 6535,
+   "returncode": 0,
+   "ts_unix_ms": 1797216770770
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s08-w2",
+   "pid": 6536,
+   "returncode": 0,
+   "ts_unix_ms": 1797216770934
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s09-coord",
+   "pid": 6537,
+   "ts_unix_ms": 1797216770940
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s09-w1",
+   "pid": 6538,
+   "ts_unix_ms": 1797216770941
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s09-w2",
+   "pid": 6539,
+   "ts_unix_ms": 1797216770941
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s09-coord",
+   "pid": 6537,
+   "returncode": 0,
+   "ts_unix_ms": 1797216771915
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s09-w1",
+   "pid": 6538,
+   "returncode": 0,
+   "ts_unix_ms": 1797216772079
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s09-w2",
+   "pid": 6539,
+   "returncode": 0,
+   "ts_unix_ms": 1797216772195
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s09-coord",
+   "pid": 6540,
+   "ts_unix_ms": 1797216772201
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s09-w1",
+   "pid": 6541,
+   "ts_unix_ms": 1797216772202
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s09-w2",
+   "pid": 6542,
+   "ts_unix_ms": 1797216772202
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s09-coord",
+   "pid": 6540,
+   "returncode": 0,
+   "ts_unix_ms": 1797216773180
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s09-w1",
+   "pid": 6541,
+   "returncode": 0,
+   "ts_unix_ms": 1797216773344
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s09-w2",
+   "pid": 6542,
+   "returncode": 0,
+   "ts_unix_ms": 1797216773458
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s10-coord",
+   "pid": 6543,
+   "ts_unix_ms": 1797216773464
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s10-w1",
+   "pid": 6544,
+   "ts_unix_ms": 1797216773465
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-s10-w2",
+   "pid": 6545,
+   "ts_unix_ms": 1797216773465
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s10-coord",
+   "pid": 6543,
+   "returncode": 0,
+   "ts_unix_ms": 1797216776946
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s10-w1",
+   "pid": 6544,
+   "returncode": 0,
+   "ts_unix_ms": 1797216777110
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s10-w2",
+   "pid": 6545,
+   "returncode": 0,
+   "ts_unix_ms": 1797216777274
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s10-coord",
+   "pid": 6546,
+   "ts_unix_ms": 1797216777279
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s10-w1",
+   "pid": 6547,
+   "ts_unix_ms": 1797216777279
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-s10-w2",
+   "pid": 6548,
+   "ts_unix_ms": 1797216777280
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s10-coord",
+   "pid": 6546,
+   "returncode": 0,
+   "ts_unix_ms": 1797216780759
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s10-w1",
+   "pid": 6547,
+   "returncode": 0,
+   "ts_unix_ms": 1797216780922
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s10-w2",
+   "pid": 6548,
+   "returncode": 0,
+   "ts_unix_ms": 1797216781086
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-p01-coord",
+   "pid": 6549,
+   "ts_unix_ms": 1797216781093
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-p01-w1",
+   "pid": 6550,
+   "ts_unix_ms": 1797216781093
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-p01-w2",
+   "pid": 6551,
+   "ts_unix_ms": 1797216781094
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p01-coord",
+   "pid": 6549,
+   "returncode": 0,
+   "ts_unix_ms": 1797216782169
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p01-w1",
+   "pid": 6550,
+   "returncode": 0,
+   "ts_unix_ms": 1797216782333
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p01-w2",
+   "pid": 6551,
+   "returncode": 0,
+   "ts_unix_ms": 1797216782497
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-p01-coord",
+   "pid": 6552,
+   "ts_unix_ms": 1797216782503
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-p01-w1",
+   "pid": 6553,
+   "ts_unix_ms": 1797216782503
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-p01-w2",
+   "pid": 6554,
+   "ts_unix_ms": 1797216782504
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p01-coord",
+   "pid": 6552,
+   "returncode": 0,
+   "ts_unix_ms": 1797216783581
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p01-w1",
+   "pid": 6553,
+   "returncode": 0,
+   "ts_unix_ms": 1797216783744
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p01-w2",
+   "pid": 6554,
+   "returncode": 0,
+   "ts_unix_ms": 1797216783908
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-p02-coord",
+   "pid": 6555,
+   "ts_unix_ms": 1797216783914
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-p02-w1",
+   "pid": 6556,
+   "ts_unix_ms": 1797216783914
+  },
+  {
+   "event": "spawn",
+   "name": "ev-base-ev-p02-w2",
+   "pid": 6557,
+   "ts_unix_ms": 1797216783915
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p02-coord",
+   "pid": 6555,
+   "returncode": 0,
+   "ts_unix_ms": 1797216784992
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p02-w1",
+   "pid": 6556,
+   "returncode": 0,
+   "ts_unix_ms": 1797216785156
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p02-w2",
+   "pid": 6557,
+   "returncode": 0,
+   "ts_unix_ms": 1797216785320
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-p02-coord",
+   "pid": 6558,
+   "ts_unix_ms": 1797216785326
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-p02-w1",
+   "pid": 6559,
+   "ts_unix_ms": 1797216785326
+  },
+  {
+   "event": "spawn",
+   "name": "ev-reli-ev-p02-w2",
+   "pid": 6560,
+   "ts_unix_ms": 1797216785327
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p02-coord",
+   "pid": 6558,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786400
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p02-w1",
+   "pid": 6559,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786564
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p02-w2",
+   "pid": 6560,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786728
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p02-w2",
+   "pid": 6560,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p02-w1",
+   "pid": 6559,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p02-coord",
+   "pid": 6558,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p02-w2",
+   "pid": 6557,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p02-w1",
+   "pid": 6556,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p02-coord",
+   "pid": 6555,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p01-w2",
+   "pid": 6554,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p01-w1",
+   "pid": 6553,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-p01-coord",
+   "pid": 6552,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p01-w2",
+   "pid": 6551,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p01-w1",
+   "pid": 6550,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-p01-coord",
+   "pid": 6549,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s10-w2",
+   "pid": 6548,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s10-w1",
+   "pid": 6547,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s10-coord",
+   "pid": 6546,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s10-w2",
+   "pid": 6545,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s10-w1",
+   "pid": 6544,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s10-coord",
+   "pid": 6543,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s09-w2",
+   "pid": 6542,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s09-w1",
+   "pid": 6541,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s09-coord",
+   "pid": 6540,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s09-w2",
+   "pid": 6539,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s09-w1",
+   "pid": 6538,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s09-coord",
+   "pid": 6537,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s08-w2",
+   "pid": 6536,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s08-w1",
+   "pid": 6535,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s08-coord",
+   "pid": 6534,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s08-w2",
+   "pid": 6533,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s08-w1",
+   "pid": 6532,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s08-coord",
+   "pid": 6531,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s07-w2",
+   "pid": 6530,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s07-w1",
+   "pid": 6529,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s07-coord",
+   "pid": 6528,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s07-w2",
+   "pid": 6527,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s07-w1",
+   "pid": 6526,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s07-coord",
+   "pid": 6525,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s06-w2",
+   "pid": 6524,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s06-w1",
+   "pid": 6523,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s06-coord",
+   "pid": 6522,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s06-w2",
+   "pid": 6521,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s06-w1",
+   "pid": 6520,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s06-coord",
+   "pid": 6519,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s05-w2",
+   "pid": 6518,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s05-w1",
+   "pid": 6517,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s05-coord",
+   "pid": 6516,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s05-w2",
+   "pid": 6515,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s05-w1",
+   "pid": 6514,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s05-coord",
+   "pid": 6513,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s04-w2",
+   "pid": 6512,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s04-w1",
+   "pid": 6511,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s04-coord",
+   "pid": 6510,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s04-w2",
+   "pid": 6509,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s04-w1",
+   "pid": 6508,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s04-coord",
+   "pid": 6507,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-w3",
+   "pid": 6506,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-w2",
+   "pid": 6505,
+   "returncode": -9,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-w1",
+   "pid": 6504,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s03-coord",
+   "pid": 6503,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s03-w2",
+   "pid": 6502,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s03-w1",
+   "pid": 6501,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s03-coord",
+   "pid": 6500,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s02-w2",
+   "pid": 6499,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s02-w1",
+   "pid": 6498,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s02-coord",
+   "pid": 6497,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s02-w2",
+   "pid": 6496,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s02-w1",
+   "pid": 6495,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s02-coord",
+   "pid": 6494,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s01-w2",
+   "pid": 6493,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s01-w1",
+   "pid": 6492,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-reli-ev-s01-coord",
+   "pid": 6491,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s01-w2",
+   "pid": 6488,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s01-w1",
+   "pid": 6487,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "ev-base-ev-s01-coord",
+   "pid": 6486,
+   "returncode": 0,
+   "ts_unix_ms": 1797216786731
+  },
+  {
+   "event": "stop",
+   "name": "agent-verifier",
+   "pid": 6485,
+   "returncode": -15,
+   "ts_unix_ms": 1797216786945
+  },
+  {
+   "event": "stop",
+   "name": "agent-coder",
+   "pid": 6484,
+   "returncode": -15,
+   "ts_unix_ms": 1797216787109
+  },
+  {
+   "event": "stop",
+   "name": "agent-researcher",
+   "pid": 6483,
+   "returncode": -15,
+   "ts_unix_ms": 1797216787273
+  },
+  {
+   "event": "stop",
+   "name": "agent-planner",
+   "pid": 6482,
+   "returncode": -15,
+   "ts_unix_ms": 1797216787437
+  },
+  {
+   "event": "stop",
+   "name": "mcp",
+   "pid": 6481,
+   "returncode": -15,
+   "ts_unix_ms": 1797216787601
+  },
+  {
+   "event": "stop",
+   "name": "redis",
+   "pid": 6476,
+   "returncode": 0,
+   "ts_unix_ms": 1797216787715
+  }
+ ],
+ "ports": {
+  "planner": 8101,
+  "researcher": 8102,
+  "coder": 8103,
+  "verifier": 8104,
+  "mcp": 8110,
+  "redis": 6390
+ },
+ "config": "default"
+}

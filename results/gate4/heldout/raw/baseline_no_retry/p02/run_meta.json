@@ -1,0 +1,20 @@
+{
+ "arm": "baseline_no_retry",
+ "max_attempts": 1,
+ "scenario": "p02",
+ "run_id": "ev-p02",
+ "namespace": "ev-base-ev-p02",
+ "kind": "permanent",
+ "task_id": "eval-004",
+ "seed": 0,
+ "status_at_harness_end": "failed",
+ "started_unix_ms": 1797216783915,
+ "ended_unix_ms": 1797216785321,
+ "processes": {
+  "coord": "ev-base-ev-p02-coord",
+  "workers": [
+   "ev-base-ev-p02-w1",
+   "ev-base-ev-p02-w2"
+  ]
+ }
+}

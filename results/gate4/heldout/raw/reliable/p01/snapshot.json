@@ -1,0 +1,221 @@
+{
+ "namespace": "ev-reli-ev-p01",
+ "prefix": "mao:ev-reli-ev-p01",
+ "jobs": {
+  "ev-p01:planner:0": {
+   "result": "{\"backend\":\"scripted\",\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":150,\"cap_ms\":1200},\"research_query\":\"capped exponential backoff\",\"rubric_id\":\"backoff-table:eval-001\",\"steps\":[\"Restate parameters (base_ms, cap_ms, attempts)\",\"Retrieve formula and convention references from the fixture catalog\",\"Produce per-attempt delay table in integer milliseconds\",\"Verify table against trusted rubric\"],\"task_id\":\"eval-001\"}",
+   "id": "ev-p01:planner:0",
+   "token": "",
+   "claimed_at_ms": "1797216782956",
+   "deps": "[]",
+   "completed_at_ms": "1797216782973",
+   "max_attempts": "3",
+   "result_hash": "71c79dbb21d8f8fd9f103f778cf159afe7d61a936467031789fdf8a5410146d6",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216782507",
+   "payload": "{\"deps\":[],\"job_id\":\"ev-p01:planner:0\",\"revision\":0,\"role\":\"planner\",\"run_id\":\"ev-p01\"}",
+   "role": "planner",
+   "committed_token": "d97cb47ff33c345a9118bfa25e06dfb0",
+   "run_id": "ev-p01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216782973",
+   "owner": "",
+   "payload_hash": "7ddaabc0c1c27e67fb4b58e59249ed5609e0e4c183e13e8b55ca43c2465fafe4",
+   "created_at_ms": "1797216782507"
+  },
+  "ev-p01:researcher:0": {
+   "result": "{\"backend\":\"deterministic-tools\",\"mcp_calls\":[{\"event\":\"connected\",\"protocol_version\":\"2025-11-25\",\"server\":\"mao-fixture-tools\",\"url\":\"http://127.0.0.1:8110/mcp\"},{\"args_digest\":\"{\\\"limit\\\": 3, \\\"query\\\": \\\"capped exponential backoff\\\"}\",\"elapsed_ms\":6.4,\"event\":\"call_tool\",\"tool\":\"search_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-001\\\"}\",\"elapsed_ms\":2.5,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-002\\\"}\",\"elapsed_ms\":2.3,\"event\":\"call_tool\",\"tool\":\"get_reference\"},{\"args_digest\":\"{\\\"id\\\": \\\"REF-007\\\"}\",\"elapsed_ms\":1.9,\"event\":\"call_tool\",\"tool\":\"get_reference\"}],\"query\":\"capped exponential backoff\",\"references\":[{\"fact\":\"Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait.\",\"id\":\"REF-001\",\"title\":\"Capped exponential backoff\"},{\"fact\":\"Adding bounded random jitter to backoff delays de-synchronises clients that failed together.\",\"id\":\"REF-002\",\"title\":\"Jitter for retry storms\"},{\"fact\":\"Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables.\",\"id\":\"REF-007\",\"title\":\"Integer millisecond delays\"}]}",
+   "id": "ev-p01:researcher:0",
+   "token": "",
+   "claimed_at_ms": "1797216782974",
+   "deps": "[\"ev-p01:planner:0\"]",
+   "completed_at_ms": "1797216783033",
+   "max_attempts": "3",
+   "result_hash": "53c88422081775b1a7581ee20fc8afb1e8ed83789e40939c72f432a87c758e65",
+   "committed_attempt": "1",
+   "state": "completed",
+   "next_run_at_ms": "1797216782974",
+   "payload": "{\"deps\":[\"ev-p01:planner:0\"],\"job_id\":\"ev-p01:researcher:0\",\"revision\":0,\"role\":\"researcher\",\"run_id\":\"ev-p01\"}",
+   "role": "researcher",
+   "committed_token": "2cee91dcfa58e4a5b8927ae7f30feb5c",
+   "run_id": "ev-p01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216783033",
+   "owner": "",
+   "payload_hash": "c0ff6f8e28f29ff6b1e604e5ddc2a006142e9801cc011cff3024c616f2b63364",
+   "created_at_ms": "1797216782974"
+  },
+  "ev-p01:coder:0": {
+   "id": "ev-p01:coder:0",
+   "token": "",
+   "claimed_at_ms": "1797216783034",
+   "deps": "[\"ev-p01:planner:0\", \"ev-p01:researcher:0\"]",
+   "max_attempts": "3",
+   "failure_reason": "permanent:agent_rejected",
+   "state": "failed",
+   "next_run_at_ms": "1797216783034",
+   "payload": "{\"deps\":[\"ev-p01:planner:0\",\"ev-p01:researcher:0\"],\"job_id\":\"ev-p01:coder:0\",\"revision\":0,\"role\":\"coder\",\"run_id\":\"ev-p01\"}",
+   "role": "coder",
+   "last_error_code": "agent_rejected",
+   "run_id": "ev-p01",
+   "attempt_count": "1",
+   "lease_until_ms": "0",
+   "updated_at_ms": "1797216783043",
+   "failed_at_ms": "1797216783043",
+   "owner": "",
+   "last_error_detail": "agent rejected: injected permanent error",
+   "payload_hash": "9b62327485e9aae50589f75cac79c5397b94cd3471648cbc95755305b6b2d6ad",
+   "created_at_ms": "1797216783034"
+  }
+ },
+ "runs": {
+  "ev-p01": {
+   "created_at_ms": "1797216782506",
+   "run_id": "ev-p01",
+   "policy": "{\"max_attempts\":3,\"max_revisions\":2}",
+   "status": "failed",
+   "input": "{\"task\":{\"kind\":\"backoff_table\",\"params\":{\"attempts\":6,\"base_ms\":150,\"cap_ms\":1200},\"query\":\"capped exponential backoff\",\"scripted_flawed_revisions\":0,\"task_id\":\"eval-001\",\"title\":\"Held-out retry delay table 1\"}}",
+   "input_hash": "0400523b2ce31479bf0af2f0f9ccc454b5a72b9dfd08f271bdc39c9506fb4d0d",
+   "finished_at_ms": "1797216783185",
+   "final_job_id": "ev-p01:coder:0",
+   "updated_at_ms": "1797216783185",
+   "reason": "job_failed:ev-p01:coder:0:permanent:agent_rejected"
+  }
+ },
+ "indexes": {
+  "runs": [
+   "ev-p01"
+  ],
+  "failed": {
+   "ev-p01:coder:0": 1797216783043
+  }
+ },
+ "run_jobs": {
+  "ev-p01": [
+   "ev-p01:coder:0",
+   "ev-p01:planner:0",
+   "ev-p01:researcher:0"
+  ]
+ },
+ "events": [
+  {
+   "type": "run_created",
+   "run_id": "ev-p01",
+   "input_hash": "0400523b2ce31479bf0af2f0f9ccc454b5a72b9dfd08f271bdc39c9506fb4d0d",
+   "ts_ms": "1797216782506",
+   "stream_id": "1797216782506-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-p01:planner:0",
+   "role": "planner",
+   "run_id": "ev-p01",
+   "state": "pending",
+   "payload_hash": "7ddaabc0c1c27e67fb4b58e59249ed5609e0e4c183e13e8b55ca43c2465fafe4",
+   "ts_ms": "1797216782507",
+   "stream_id": "1797216782507-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-p01:planner:0",
+   "run_id": "ev-p01",
+   "attempt": "1",
+   "owner": "ev-reli-ev-p01-w1",
+   "token_digest": "ffb908b1661e",
+   "lease_until_ms": "1797216787956",
+   "state": "running",
+   "ts_ms": "1797216782956",
+   "stream_id": "1797216782956-0"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-p01:planner:0",
+   "run_id": "ev-p01",
+   "attempt": "1",
+   "result_hash": "71c79dbb21d8f8fd9f103f778cf159afe7d61a936467031789fdf8a5410146d6",
+   "token_digest": "ffb908b1661e",
+   "state": "completed",
+   "ts_ms": "1797216782973",
+   "stream_id": "1797216782973-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-p01:researcher:0",
+   "role": "researcher",
+   "run_id": "ev-p01",
+   "state": "pending",
+   "payload_hash": "c0ff6f8e28f29ff6b1e604e5ddc2a006142e9801cc011cff3024c616f2b63364",
+   "ts_ms": "1797216782974",
+   "stream_id": "1797216782974-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-p01:researcher:0",
+   "run_id": "ev-p01",
+   "attempt": "1",
+   "owner": "ev-reli-ev-p01-w1",
+   "token_digest": "a725b73d5c41",
+   "lease_until_ms": "1797216787974",
+   "state": "running",
+   "ts_ms": "1797216782974",
+   "stream_id": "1797216782974-1"
+  },
+  {
+   "type": "committed",
+   "job_id": "ev-p01:researcher:0",
+   "run_id": "ev-p01",
+   "attempt": "1",
+   "result_hash": "53c88422081775b1a7581ee20fc8afb1e8ed83789e40939c72f432a87c758e65",
+   "token_digest": "a725b73d5c41",
+   "state": "completed",
+   "ts_ms": "1797216783033",
+   "stream_id": "1797216783033-0"
+  },
+  {
+   "type": "registered",
+   "job_id": "ev-p01:coder:0",
+   "role": "coder",
+   "run_id": "ev-p01",
+   "state": "pending",
+   "payload_hash": "9b62327485e9aae50589f75cac79c5397b94cd3471648cbc95755305b6b2d6ad",
+   "ts_ms": "1797216783034",
+   "stream_id": "1797216783034-0"
+  },
+  {
+   "type": "claimed",
+   "job_id": "ev-p01:coder:0",
+   "run_id": "ev-p01",
+   "attempt": "1",
+   "owner": "ev-reli-ev-p01-w1",
+   "token_digest": "806ee3db695e",
+   "lease_until_ms": "1797216788034",
+   "state": "running",
+   "ts_ms": "1797216783034",
+   "stream_id": "1797216783034-1"
+  },
+  {
+   "type": "failed",
+   "job_id": "ev-p01:coder:0",
+   "run_id": "ev-p01",
+   "attempt": "1",
+   "reason": "permanent:agent_rejected",
+   "error_class": "permanent",
+   "error_code": "agent_rejected",
+   "state": "failed",
+   "ts_ms": "1797216783043",
+   "stream_id": "1797216783043-0"
+  },
+  {
+   "type": "run_finished",
+   "run_id": "ev-p01",
+   "status": "failed",
+   "reason": "job_failed:ev-p01:coder:0:permanent:agent_rejected",
+   "final_job_id": "ev-p01:coder:0",
+   "ts_ms": "1797216783185",
+   "stream_id": "1797216783185-0"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"a2a_task_id": "e57e5966-0c8a-48ab-82fd-40bad6d2c763", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-planner", "job_id": "ev-s08:planner:0", "pid": 6482, "ts_unix_ms": 1797216769930}

@@ -1,0 +1,2 @@
+{"a2a_task_id": "18eedb4d-db79-4f4f-8e44-7239f63af9b9", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-researcher", "job_id": "ev-s06:researcher:0", "pid": 6483, "ts_unix_ms": 1797216764145}
+{"a2a_task_id": "54faf01b-a456-4e6a-b394-fe80f92ef57f", "action": "transient_error", "attempt": 1, "boundary": "agent.on_request", "component": "agent-verifier", "job_id": "ev-s06:verifier:0", "pid": 6485, "ts_unix_ms": 1797216764440}

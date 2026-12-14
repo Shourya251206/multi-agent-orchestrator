@@ -1,0 +1,12 @@
+{
+ "entries": {
+  "ev-s05:researcher:0|1|agent.on_request": {
+   "action": "transient_error"
+  },
+  "ev-s05:verifier:0|1|agent.on_request": {
+   "action": "transient_error"
+  }
+ },
+ "name": "eval-ev-s05",
+ "seed": 4005
+}

@@ -1,0 +1,20 @@
+{
+ "arm": "baseline_no_retry",
+ "max_attempts": 1,
+ "scenario": "s06",
+ "run_id": "ev-s06",
+ "namespace": "ev-base-ev-s06",
+ "kind": "recoverable",
+ "task_id": "eval-006",
+ "seed": 4006,
+ "status_at_harness_end": "failed",
+ "started_unix_ms": 1797216762262,
+ "ended_unix_ms": 1797216763668,
+ "processes": {
+  "coord": "ev-base-ev-s06-coord",
+  "workers": [
+   "ev-base-ev-s06-w1",
+   "ev-base-ev-s06-w2"
+  ]
+ }
+}
