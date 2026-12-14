@@ -1,0 +1,85 @@
+# Private-network deployment of the reconstruction. No ports are published to the host.
+# Build first: scripts/build_images.sh  (pre-downloads pinned wheels; docker build needs no network)
+name: mao
+x-app: &app
+  image: mao:local
+  networks: [mao]
+  environment: &appenv
+    MAO_CONFIG: default
+    MAO_REDIS_URL: redis://redis:6379/0
+    MAO_MCP_URL: http://mcp:8110/mcp
+    MAO_AGENT_URL_PLANNER: http://planner:8101
+    MAO_AGENT_URL_RESEARCHER: http://researcher:8102
+    MAO_AGENT_URL_CODER: http://coder:8103
+    MAO_AGENT_URL_VERIFIER: http://verifier:8104
+    MAO_BACKEND: scripted
+  restart: "no"
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec",
+              "--maxmemory-policy", "noeviction", "--save", ""]
+    volumes: [redisdata:/data]
+    networks: [mao]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  mcp:
+    <<: *app
+    command: ["python", "-m", "orchestrator.protocols.tools_server", "--host", "0.0.0.0", "--port", "8110"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('127.0.0.1',8110),1)"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  planner:
+    <<: *app
+    command: ["python", "-m", "orchestrator.agents.planner", "--host", "0.0.0.0", "--port", "8101", "--public-url", "http://planner:8101"]
+    healthcheck: &agenthc
+      test: ["CMD", "python", "-c", "import urllib.request,sys,os;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:'+os.environ['HC_PORT']+'/healthz',timeout=1).status==200 else 1)"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    environment: {<<: *appenv, HC_PORT: "8101"}
+
+  researcher:
+    <<: *app
+    command: ["python", "-m", "orchestrator.agents.researcher", "--host", "0.0.0.0", "--port", "8102", "--public-url", "http://researcher:8102"]
+    healthcheck: *agenthc
+    environment: {<<: *appenv, HC_PORT: "8102"}
+    depends_on: {mcp: {condition: service_healthy}}
+
+  coder:
+    <<: *app
+    command: ["python", "-m", "orchestrator.agents.coder", "--host", "0.0.0.0", "--port", "8103", "--public-url", "http://coder:8103"]
+    healthcheck: *agenthc
+    environment: {<<: *appenv, HC_PORT: "8103"}
+
+  verifier:
+    <<: *app
+    command: ["python", "-m", "orchestrator.agents.verifier", "--host", "0.0.0.0", "--port", "8104", "--public-url", "http://verifier:8104"]
+    healthcheck: *agenthc
+    environment: {<<: *appenv, HC_PORT: "8104"}
+    depends_on: {mcp: {condition: service_healthy}}
+
+  smoke:
+    <<: *app
+    profiles: ["smoke"]
+    command: ["python", "-m", "orchestrator.smoke"]
+    depends_on:
+      redis: {condition: service_healthy}
+      planner: {condition: service_healthy}
+      researcher: {condition: service_healthy}
+      coder: {condition: service_healthy}
+      verifier: {condition: service_healthy}
+
+networks:
+  mao: {}
+
+volumes:
+  redisdata: {}

@@ -1,0 +1,598 @@
+{
+ "started_utc": "2026-12-14T02:32:04.460971+00:00",
+ "versions": {
+  "a2a-sdk": "1.4.1",
+  "mcp": "2.3.0",
+  "mcp-types": "2.3.0",
+  "fastapi": "0.168.0",
+  "starlette": "1.10.0",
+  "uvicorn": "0.56.0",
+  "httpx": "0.29.0",
+  "redis": "8.2.0",
+  "hiredis": "3.5.0",
+  "pydantic": "2.14.4",
+  "protobuf": "7.37.0",
+  "pytest": "9.2.0",
+  "pytest-asyncio": "1.5.0",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "redis-server": "Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=d064f9f48c901a92",
+  "docker": "29.9.3"
+ },
+ "checks": {
+  "redis_ping": true,
+  "mcp_tools_listed": true,
+  "mcp_bounds_all_rejected": true,
+  "a2a_all_roles_completed": true,
+  "a2a_task_ids_distinct_from_job_ids": true,
+  "verifier_rejects_flawed_rev0_accepts_rev1": true,
+  "researcher_used_mcp": true,
+  "role_mismatch_rejected": true
+ },
+ "redis_info": {
+  "redis_version": "7.0.15",
+  "aof_enabled": 1,
+  "process_id": 3112,
+  "tcp_port": 6390
+ },
+ "redis_config": {
+  "appendonly": "yes",
+  "appendfsync": "everysec",
+  "maxmemory-policy": "noeviction"
+ },
+ "mcp": {
+  "legacy_protocol_version": "2025-11-25",
+  "tools": [
+   "search_reference",
+   "get_reference",
+   "check_artifact"
+  ],
+  "search": {
+   "query": "capped exponential backoff",
+   "ids": [
+    "REF-001",
+    "REF-002",
+    "REF-007"
+   ],
+   "catalog_size": 8
+  },
+  "get": {
+   "id": "REF-001",
+   "title": "Capped exponential backoff",
+   "fact": "Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait."
+  },
+  "bounds": {
+   "0:search_reference:{\"query\": \"x\", \"limit\": 6}": "rejected: Error executing tool search_reference: limit must be 1..5",
+   "1:search_reference:{\"query\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy": "rejected: Error executing tool search_reference: query must be 1..200 chars",
+   "2:get_reference:{\"id\": \"../etc/passwd\"}": "rejected: Error executing tool get_reference: id must match REF-NNN",
+   "3:check_artifact:{\"artifact\": {}, \"rubric_id\": \"http://evil\"}": "rejected: Error executing tool check_artifact: unknown rubric id format",
+   "client_allowlist:shell": "rejected: ToolNotAllowed"
+  },
+  "trace": [
+   {
+    "event": "connected",
+    "url": "http://127.0.0.1:8110/mcp",
+    "protocol_version": "2025-11-25",
+    "server": "mao-fixture-tools"
+   },
+   {
+    "event": "list_tools",
+    "tools": [
+     "search_reference",
+     "get_reference",
+     "check_artifact"
+    ]
+   },
+   {
+    "event": "call_tool",
+    "tool": "search_reference",
+    "args_digest": "{\"limit\": 3, \"query\": \"capped exponential backoff\"}",
+    "elapsed_ms": 37.7
+   },
+   {
+    "event": "call_tool",
+    "tool": "get_reference",
+    "args_digest": "{\"id\": \"REF-001\"}",
+    "elapsed_ms": 3.0
+   }
+  ],
+  "auto_negotiated_protocol_version": "2026-07-28"
+ },
+ "agent_cards": {
+  "planner": {
+   "name": "mao-planner",
+   "description": "Planner role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://127.0.0.1:8101",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "plan-backoff-table",
+     "name": "Plan backoff table task",
+     "description": "Produces a bounded plan (<=6 steps), parameters, research query and rubric id.",
+     "tags": [
+      "planning"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  },
+  "researcher": {
+   "name": "mao-researcher",
+   "description": "Researcher role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://127.0.0.1:8102",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "research-fixture-catalog",
+     "name": "Research fixture catalog",
+     "description": "Searches the read-only fixture reference catalog over MCP and returns cited findings.",
+     "tags": [
+      "research",
+      "mcp"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  },
+  "coder": {
+   "name": "mao-coder",
+   "description": "Coder role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://127.0.0.1:8103",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "produce-candidate-table",
+     "name": "Produce candidate delay table",
+     "description": "Builds a bounded JSON candidate artifact from the committed plan and findings.",
+     "tags": [
+      "coding"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  },
+  "verifier": {
+   "name": "mao-verifier",
+   "description": "Verifier role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://127.0.0.1:8104",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "verify-candidate",
+     "name": "Verify candidate against rubric",
+     "description": "Runs deterministic rubric checks over MCP; returns accepted true/false with checks.",
+     "tags": [
+      "verification",
+      "mcp"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  }
+ },
+ "a2a_calls": [
+  {
+   "job_id": "gate0-smoke:planner:0",
+   "trace": {
+    "role": "planner",
+    "a2a_message_id": "79b2289b-3111-457c-ad06-8edd975023ef",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 8.3,
+    "a2a_task_id": "ff2aad9b-9392-4884-8c4f-fa2736f25403",
+    "a2a_context_id": "9ad7c365-0e3b-4cab-8983-26b340238e66",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "backend",
+    "kind",
+    "params",
+    "research_query",
+    "rubric_id",
+    "steps",
+    "task_id"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:researcher:0",
+   "trace": {
+    "role": "researcher",
+    "a2a_message_id": "0b1ab44a-b673-42ba-9e3c-9e0bc5bcd904",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 98.9,
+    "a2a_task_id": "4534aaa9-32e2-4685-8ed7-293d116fcbe6",
+    "a2a_context_id": "fb5648e0-4cd3-4110-97ba-01523ce87560",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "backend",
+    "mcp_calls",
+    "query",
+    "references"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:coder:0",
+   "trace": {
+    "role": "coder",
+    "a2a_message_id": "cb1c7fd4-098c-4f6d-80e7-2c087c9637ce",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 7.2,
+    "a2a_task_id": "9a5ccd6c-b0e3-49bf-81fb-1fdc632aad71",
+    "a2a_context_id": "ec332fab-6c47-4491-b082-0af2c745916e",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "assumptions",
+    "backend",
+    "citations",
+    "formula",
+    "params",
+    "revision",
+    "table",
+    "task_id"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:verifier:0",
+   "trace": {
+    "role": "verifier",
+    "a2a_message_id": "87e401af-187a-476e-80e8-1339761e8c60",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 87.2,
+    "a2a_task_id": "7ed03f1f-d443-4dc2-829e-0cbddec24654",
+    "a2a_context_id": "1f0df39f-6de0-443d-a83e-8b15a1143d0c",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "accepted",
+    "backend",
+    "checks",
+    "mcp_calls",
+    "revision",
+    "rubric_id"
+   ],
+   "accepted": false
+  },
+  {
+   "job_id": "gate0-smoke:coder:1",
+   "trace": {
+    "role": "coder",
+    "a2a_message_id": "0ed8ec4b-1c95-4a65-bb87-c6a7b0a655b4",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 8.3,
+    "a2a_task_id": "6e5d91cb-96b8-4144-8a65-f84a1e381e10",
+    "a2a_context_id": "b4354bf7-c0b4-403f-8fb3-e711b2ee5252",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "assumptions",
+    "backend",
+    "citations",
+    "formula",
+    "params",
+    "revision",
+    "table",
+    "task_id"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:verifier:1",
+   "trace": {
+    "role": "verifier",
+    "a2a_message_id": "da7acfac-2144-47f3-97a3-e8b84b94f1d3",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 44.7,
+    "a2a_task_id": "4b7ebc55-8ed8-4d3e-9c9f-b50fc7e8aa5a",
+    "a2a_context_id": "3109dd86-6bc8-4253-ad60-8da1819decf3",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "accepted",
+    "backend",
+    "checks",
+    "mcp_calls",
+    "revision",
+    "rubric_id"
+   ],
+   "accepted": true
+  }
+ ],
+ "a2a_wire_sample": [
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://127.0.0.1:8101/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://127.0.0.1:8101/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://127.0.0.1:8102/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://127.0.0.1:8102/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://127.0.0.1:8103/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://127.0.0.1:8103/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://127.0.0.1:8104/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://127.0.0.1:8104/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "POST",
+   "url": "http://127.0.0.1:8101",
+   "a2a_version": "1.0",
+   "jsonrpc_method": "SendMessage",
+   "jsonrpc_id": "8e53cce4-cf16-4534-8781-11112a52ac5f"
+  },
+  {
+   "dir": "response",
+   "url": "http://127.0.0.1:8101",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "POST",
+   "url": "http://127.0.0.1:8102",
+   "a2a_version": "1.0",
+   "jsonrpc_method": "SendMessage",
+   "jsonrpc_id": "d15a024c-c207-4c38-adf6-d80239112976"
+  },
+  {
+   "dir": "response",
+   "url": "http://127.0.0.1:8102",
+   "status": 200
+  }
+ ],
+ "processes": [
+  {
+   "name": "redis",
+   "pid": 3112,
+   "argv": [
+    "--port",
+    "6390",
+    "--bind",
+    "127.0.0.1",
+    "--dir",
+    "/tmp/mao-gate0/redis",
+    "--appendonly",
+    "yes",
+    "--appendfsync",
+    "everysec",
+    "--maxmemory-policy",
+    "noeviction",
+    "--save",
+    "",
+    "--protected-mode",
+    "yes"
+   ],
+   "returncode": null,
+   "log": "/tmp/mao-gate0/logs/redis.log"
+  },
+  {
+   "name": "mcp",
+   "pid": 3117,
+   "argv": [
+    "-m",
+    "orchestrator.protocols.tools_server",
+    "--port",
+    "8110"
+   ],
+   "returncode": null,
+   "log": "/tmp/mao-gate0/logs/mcp.log"
+  },
+  {
+   "name": "agent-planner",
+   "pid": 3119,
+   "argv": [
+    "-m",
+    "orchestrator.agents.planner",
+    "--port",
+    "8101"
+   ],
+   "returncode": null,
+   "log": "/tmp/mao-gate0/logs/agent-planner.log"
+  },
+  {
+   "name": "agent-researcher",
+   "pid": 3120,
+   "argv": [
+    "-m",
+    "orchestrator.agents.researcher",
+    "--port",
+    "8102"
+   ],
+   "returncode": null,
+   "log": "/tmp/mao-gate0/logs/agent-researcher.log"
+  },
+  {
+   "name": "agent-coder",
+   "pid": 3121,
+   "argv": [
+    "-m",
+    "orchestrator.agents.coder",
+    "--port",
+    "8103"
+   ],
+   "returncode": null,
+   "log": "/tmp/mao-gate0/logs/agent-coder.log"
+  },
+  {
+   "name": "agent-verifier",
+   "pid": 3122,
+   "argv": [
+    "-m",
+    "orchestrator.agents.verifier",
+    "--port",
+    "8104"
+   ],
+   "returncode": null,
+   "log": "/tmp/mao-gate0/logs/agent-verifier.log"
+  }
+ ],
+ "stop_events": [
+  {
+   "event": "stop",
+   "name": "agent-verifier",
+   "pid": 3122,
+   "returncode": -15,
+   "ts_unix_ms": 1797215526626
+  },
+  {
+   "event": "stop",
+   "name": "agent-coder",
+   "pid": 3121,
+   "returncode": -15,
+   "ts_unix_ms": 1797215526790
+  },
+  {
+   "event": "stop",
+   "name": "agent-researcher",
+   "pid": 3120,
+   "returncode": -15,
+   "ts_unix_ms": 1797215527004
+  },
+  {
+   "event": "stop",
+   "name": "agent-planner",
+   "pid": 3119,
+   "returncode": -15,
+   "ts_unix_ms": 1797215527168
+  },
+  {
+   "event": "stop",
+   "name": "mcp",
+   "pid": 3117,
+   "returncode": -15,
+   "ts_unix_ms": 1797215527332
+  },
+  {
+   "event": "stop",
+   "name": "redis",
+   "pid": 3112,
+   "returncode": 0,
+   "ts_unix_ms": 1797215527446
+  }
+ ],
+ "finished_utc": "2026-12-14T02:32:07.446737+00:00",
+ "verdict": "PASS"
+}

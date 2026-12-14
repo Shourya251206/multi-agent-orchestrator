@@ -1,0 +1,455 @@
+{
+ "mode": "compose-or-external",
+ "urls": {
+  "planner": "http://planner:8101",
+  "researcher": "http://researcher:8102",
+  "coder": "http://coder:8103",
+  "verifier": "http://verifier:8104",
+  "mcp": "http://mcp:8110/mcp"
+ },
+ "checks": {
+  "redis_ping": true,
+  "mcp_tools_listed": true,
+  "mcp_bounds_all_rejected": true,
+  "a2a_all_roles_completed": true,
+  "a2a_task_ids_distinct_from_job_ids": true,
+  "verifier_rejects_flawed_rev0_accepts_rev1": true,
+  "researcher_used_mcp": true,
+  "role_mismatch_rejected": true
+ },
+ "redis_info": {
+  "redis_version": "7.4.12",
+  "aof_enabled": 1,
+  "process_id": 1,
+  "tcp_port": 6379
+ },
+ "redis_config": {
+  "appendonly": "yes",
+  "appendfsync": "everysec",
+  "maxmemory-policy": "noeviction"
+ },
+ "mcp": {
+  "legacy_protocol_version": "2025-11-25",
+  "tools": [
+   "search_reference",
+   "get_reference",
+   "check_artifact"
+  ],
+  "search": {
+   "query": "capped exponential backoff",
+   "ids": [
+    "REF-001",
+    "REF-002",
+    "REF-007"
+   ],
+   "catalog_size": 8
+  },
+  "get": {
+   "id": "REF-001",
+   "title": "Capped exponential backoff",
+   "fact": "Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait."
+  },
+  "bounds": {
+   "0:search_reference:{\"query\": \"x\", \"limit\": 6}": "rejected: Error executing tool search_reference: limit must be 1..5",
+   "1:search_reference:{\"query\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy": "rejected: Error executing tool search_reference: query must be 1..200 chars",
+   "2:get_reference:{\"id\": \"../etc/passwd\"}": "rejected: Error executing tool get_reference: id must match REF-NNN",
+   "3:check_artifact:{\"artifact\": {}, \"rubric_id\": \"http://evil\"}": "rejected: Error executing tool check_artifact: unknown rubric id format",
+   "client_allowlist:shell": "rejected: ToolNotAllowed"
+  },
+  "trace": [
+   {
+    "event": "connected",
+    "url": "http://mcp:8110/mcp",
+    "protocol_version": "2025-11-25",
+    "server": "mao-fixture-tools"
+   },
+   {
+    "event": "list_tools",
+    "tools": [
+     "search_reference",
+     "get_reference",
+     "check_artifact"
+    ]
+   },
+   {
+    "event": "call_tool",
+    "tool": "search_reference",
+    "args_digest": "{\"limit\": 3, \"query\": \"capped exponential backoff\"}",
+    "elapsed_ms": 35.1
+   },
+   {
+    "event": "call_tool",
+    "tool": "get_reference",
+    "args_digest": "{\"id\": \"REF-001\"}",
+    "elapsed_ms": 3.1
+   }
+  ],
+  "auto_negotiated_protocol_version": "2026-07-28"
+ },
+ "agent_cards": {
+  "planner": {
+   "name": "mao-planner",
+   "description": "Planner role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://planner:8101",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "plan-backoff-table",
+     "name": "Plan backoff table task",
+     "description": "Produces a bounded plan (<=6 steps), parameters, research query and rubric id.",
+     "tags": [
+      "planning"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  },
+  "researcher": {
+   "name": "mao-researcher",
+   "description": "Researcher role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://researcher:8102",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "research-fixture-catalog",
+     "name": "Research fixture catalog",
+     "description": "Searches the read-only fixture reference catalog over MCP and returns cited findings.",
+     "tags": [
+      "research",
+      "mcp"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  },
+  "coder": {
+   "name": "mao-coder",
+   "description": "Coder role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://coder:8103",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "produce-candidate-table",
+     "name": "Produce candidate delay table",
+     "description": "Builds a bounded JSON candidate artifact from the committed plan and findings.",
+     "tags": [
+      "coding"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  },
+  "verifier": {
+   "name": "mao-verifier",
+   "description": "Verifier role service (mao reconstruction)",
+   "supportedInterfaces": [
+    {
+     "url": "http://verifier:8104",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "version": "0.1.0",
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "verify-candidate",
+     "name": "Verify candidate against rubric",
+     "description": "Runs deterministic rubric checks over MCP; returns accepted true/false with checks.",
+     "tags": [
+      "verification",
+      "mcp"
+     ],
+     "inputModes": [
+      "application/json"
+     ],
+     "outputModes": [
+      "application/json"
+     ]
+    }
+   ]
+  }
+ },
+ "a2a_calls": [
+  {
+   "job_id": "gate0-smoke:planner:0",
+   "trace": {
+    "role": "planner",
+    "a2a_message_id": "28eb07f3-5c3d-4c22-9467-6b2ad4ae1a12",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 9.5,
+    "a2a_task_id": "dbb68707-2673-4c66-978c-51c7f70cbeaa",
+    "a2a_context_id": "363367b8-2464-4d71-b31a-5fd3c103f004",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "backend",
+    "kind",
+    "params",
+    "research_query",
+    "rubric_id",
+    "steps",
+    "task_id"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:researcher:0",
+   "trace": {
+    "role": "researcher",
+    "a2a_message_id": "c09f3e00-15f9-4cb3-bb42-e1cde20c6cdb",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 135.0,
+    "a2a_task_id": "1bd28897-0d63-4aef-80df-2fec0d262b73",
+    "a2a_context_id": "df411428-5b9f-4530-a78e-5b7432567ff3",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "backend",
+    "mcp_calls",
+    "query",
+    "references"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:coder:0",
+   "trace": {
+    "role": "coder",
+    "a2a_message_id": "43382b6e-4393-4e7a-abf1-048c27eac3d4",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 7.4,
+    "a2a_task_id": "abd8ecd8-86bd-4971-a332-84805512aab5",
+    "a2a_context_id": "8783735d-d29d-45a6-a994-9ce9731f2264",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "assumptions",
+    "backend",
+    "citations",
+    "formula",
+    "params",
+    "revision",
+    "table",
+    "task_id"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:verifier:0",
+   "trace": {
+    "role": "verifier",
+    "a2a_message_id": "79fb116d-6b75-4b97-a7dd-fcdd3d14913b",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 117.7,
+    "a2a_task_id": "9738712b-40b3-4fa8-be3f-57f57df9cde9",
+    "a2a_context_id": "e532bb46-7be2-47ae-9d56-b031b6c912f7",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "accepted",
+    "backend",
+    "checks",
+    "mcp_calls",
+    "revision",
+    "rubric_id"
+   ],
+   "accepted": false
+  },
+  {
+   "job_id": "gate0-smoke:coder:1",
+   "trace": {
+    "role": "coder",
+    "a2a_message_id": "4e6d450b-d2fb-4a72-ba2c-a8422535a23c",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 7.1,
+    "a2a_task_id": "489b3b7b-0b9b-485f-acb8-661aea290b00",
+    "a2a_context_id": "1f9e7945-a2a6-47a0-94bc-1e1dad88b8ae",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "assumptions",
+    "backend",
+    "citations",
+    "formula",
+    "params",
+    "revision",
+    "table",
+    "task_id"
+   ],
+   "accepted": null
+  },
+  {
+   "job_id": "gate0-smoke:verifier:1",
+   "trace": {
+    "role": "verifier",
+    "a2a_message_id": "bb898570-894a-4aa4-8fed-c943419e1849",
+    "transport": "JSONRPC",
+    "jsonrpc_method": "SendMessage",
+    "elapsed_ms": 26.4,
+    "a2a_task_id": "45972df6-18f8-4186-a877-20ff20a82be0",
+    "a2a_context_id": "99448939-3460-4939-81e6-393779b22db7",
+    "a2a_state": "TASK_STATE_COMPLETED"
+   },
+   "result_keys": [
+    "accepted",
+    "backend",
+    "checks",
+    "mcp_calls",
+    "revision",
+    "rubric_id"
+   ],
+   "accepted": true
+  }
+ ],
+ "a2a_wire_sample": [
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://planner:8101/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://planner:8101/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://researcher:8102/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://researcher:8102/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://coder:8103/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://coder:8103/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "GET",
+   "url": "http://verifier:8104/.well-known/agent-card.json",
+   "a2a_version": "1.0"
+  },
+  {
+   "dir": "response",
+   "url": "http://verifier:8104/.well-known/agent-card.json",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "POST",
+   "url": "http://planner:8101",
+   "a2a_version": "1.0",
+   "jsonrpc_method": "SendMessage",
+   "jsonrpc_id": "030308b3-97b8-469c-84af-a2c57bf210af"
+  },
+  {
+   "dir": "response",
+   "url": "http://planner:8101",
+   "status": 200
+  },
+  {
+   "dir": "request",
+   "method": "POST",
+   "url": "http://researcher:8102",
+   "a2a_version": "1.0",
+   "jsonrpc_method": "SendMessage",
+   "jsonrpc_id": "52f2c203-069c-4f08-b1c3-61fdbe03a7b6"
+  },
+  {
+   "dir": "response",
+   "url": "http://researcher:8102",
+   "status": 200
+  }
+ ],
+ "verdict": "PASS"
+}

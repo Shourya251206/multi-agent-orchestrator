@@ -1,0 +1,53 @@
+{
+ "_note": "DEV fixtures: may be inspected and used while developing.",
+ "tasks": [
+  {
+   "task_id": "dev-001",
+   "title": "Retry delay table, default parameters",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 200,
+    "cap_ms": 2000,
+    "attempts": 6
+   },
+   "query": "capped exponential backoff delay",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "dev-002",
+   "title": "Retry delay table, small cap",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 100,
+    "cap_ms": 400,
+    "attempts": 5
+   },
+   "query": "exponential backoff cap retry",
+   "scripted_flawed_revisions": 1
+  },
+  {
+   "task_id": "dev-003",
+   "title": "Retry delay table, never converges",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 50,
+    "cap_ms": 300,
+    "attempts": 8
+   },
+   "query": "backoff cap delay milliseconds",
+   "scripted_flawed_revisions": 3
+  },
+  {
+   "task_id": "dev-004",
+   "title": "Retry delay table, single attempt",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 250,
+    "cap_ms": 250,
+    "attempts": 1
+   },
+   "query": "bounded retry attempts budget",
+   "scripted_flawed_revisions": 0
+  }
+ ]
+}

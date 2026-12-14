@@ -1,0 +1,7 @@
+.venv
+.git
+results
+var/*
+!var/wheelhouse
+**/__pycache__
+.pytest_cache

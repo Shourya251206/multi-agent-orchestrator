@@ -1,0 +1,6 @@
+coder Up 10 seconds (healthy)
+mcp Up 10 seconds (healthy)
+planner Up 10 seconds (healthy)
+redis Up 10 seconds (healthy)
+researcher Up 7 seconds (healthy)
+verifier Up 8 seconds (healthy)

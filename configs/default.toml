@@ -1,0 +1,13 @@
+# Default reliability config (scripted backend). NEW reconstruction values, not historical.
+max_attempts = 3
+rpc_timeout_ms = 2000
+lease_ms = 5000
+reaper_interval_ms = 100
+reaper_batch = 50
+backoff_base_ms = 200
+backoff_cap_ms = 2000
+jitter_max_ms = 0
+poll_interval_ms = 50
+reconcile_interval_ms = 500
+max_revisions = 2
+max_result_bytes = 65536

@@ -1,0 +1,13 @@
+{
+  "_note": "Synthetic, non-confidential reference catalog written for this reconstruction. Facts are paraphrased general engineering knowledge, not quotes.",
+  "references": [
+    {"id": "REF-001", "title": "Capped exponential backoff", "tags": ["backoff", "exponential", "cap", "retry", "delay"], "fact": "Delay before retry k (k>=1) is min(cap, base * 2^(k-1)); the cap bounds the worst-case wait."},
+    {"id": "REF-002", "title": "Jitter for retry storms", "tags": ["jitter", "retry", "backoff", "thundering-herd"], "fact": "Adding bounded random jitter to backoff delays de-synchronises clients that failed together."},
+    {"id": "REF-003", "title": "Bounded retry budgets", "tags": ["retry", "attempts", "budget", "limit"], "fact": "A maximum attempt count (including the first attempt) makes failure terminal instead of retrying forever."},
+    {"id": "REF-004", "title": "Idempotency keys", "tags": ["idempotency", "dedup", "retry", "side-effects"], "fact": "Retried requests are safe for side effects only if the receiver deduplicates by an idempotency key."},
+    {"id": "REF-005", "title": "Leases and fencing tokens", "tags": ["lease", "fencing", "token", "stale", "lock"], "fact": "A lease holder can pause past expiry; a monotonically increasing fencing token lets the store reject the stale holder's writes."},
+    {"id": "REF-006", "title": "Timeout classification", "tags": ["timeout", "retryable", "error", "taxonomy"], "fact": "Timeouts, connection failures, 429 and 5xx are usually retryable; schema and authorization errors are usually permanent."},
+    {"id": "REF-007", "title": "Integer millisecond delays", "tags": ["delay", "milliseconds", "integer", "backoff"], "fact": "Expressing delays as integer milliseconds avoids floating point drift when comparing expected tables."},
+    {"id": "REF-008", "title": "At-least-once delivery", "tags": ["at-least-once", "delivery", "duplicate", "queue"], "fact": "At-least-once queues can execute work more than once; correctness then depends on idempotent commits."}
+  ]
+}

@@ -1,0 +1,125 @@
+{
+ "_note": "HELD-OUT eval fixtures. Frozen before Gate 4 measured runs; do not tune code against these results.",
+ "tasks": [
+  {
+   "task_id": "eval-001",
+   "title": "Held-out retry delay table 1",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 150,
+    "cap_ms": 1200,
+    "attempts": 6
+   },
+   "query": "capped exponential backoff",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "eval-002",
+   "title": "Held-out retry delay table 2",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 300,
+    "cap_ms": 2400,
+    "attempts": 5
+   },
+   "query": "exponential backoff delay cap",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "eval-003",
+   "title": "Held-out retry delay table 3",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 80,
+    "cap_ms": 640,
+    "attempts": 7
+   },
+   "query": "backoff cap retry delay",
+   "scripted_flawed_revisions": 1
+  },
+  {
+   "task_id": "eval-004",
+   "title": "Held-out retry delay table 4",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 120,
+    "cap_ms": 960,
+    "attempts": 4
+   },
+   "query": "retry backoff milliseconds",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "eval-005",
+   "title": "Held-out retry delay table 5",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 200,
+    "cap_ms": 1000,
+    "attempts": 6
+   },
+   "query": "capped exponential backoff delay",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "eval-006",
+   "title": "Held-out retry delay table 6",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 60,
+    "cap_ms": 480,
+    "attempts": 8
+   },
+   "query": "exponential backoff cap",
+   "scripted_flawed_revisions": 1
+  },
+  {
+   "task_id": "eval-007",
+   "title": "Held-out retry delay table 7",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 500,
+    "cap_ms": 4000,
+    "attempts": 4
+   },
+   "query": "retry delay cap",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "eval-008",
+   "title": "Held-out retry delay table 8",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 90,
+    "cap_ms": 720,
+    "attempts": 5
+   },
+   "query": "backoff delay",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "eval-009",
+   "title": "Held-out retry delay table 9",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 110,
+    "cap_ms": 880,
+    "attempts": 6
+   },
+   "query": "capped backoff retry",
+   "scripted_flawed_revisions": 0
+  },
+  {
+   "task_id": "eval-010",
+   "title": "Held-out retry delay table 10",
+   "kind": "backoff_table",
+   "params": {
+    "base_ms": 40,
+    "cap_ms": 320,
+    "attempts": 9
+   },
+   "query": "exponential delay cap milliseconds",
+   "scripted_flawed_revisions": 0
+  }
+ ]
+}

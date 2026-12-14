@@ -1,0 +1,14 @@
+# Optional live Gemini mode (NOT RUN unless explicitly authorized with a budget).
+# Longer deadlines because real model latency is seconds. Do not compare against default.toml results.
+max_attempts = 3
+rpc_timeout_ms = 30000
+lease_ms = 45000
+reaper_interval_ms = 200
+reaper_batch = 50
+backoff_base_ms = 1000
+backoff_cap_ms = 8000
+jitter_max_ms = 0
+poll_interval_ms = 100
+reconcile_interval_ms = 1000
+max_revisions = 2
+max_result_bytes = 65536

@@ -1,0 +1,1 @@
+{"a2a_context_id": "fb5648e0-4cd3-4110-97ba-01523ce87560", "a2a_message_id": "0b1ab44a-b673-42ba-9e3c-9e0bc5bcd904", "a2a_task_id": "4534aaa9-32e2-4685-8ed7-293d116fcbe6", "attempt": 1, "elapsed_ms": 93.7, "job_id": "gate0-smoke:researcher:0", "outcome": "completed", "pid": 3120, "role": "researcher", "run_id": "gate0-smoke", "ts_unix_ms": 1797215526213}

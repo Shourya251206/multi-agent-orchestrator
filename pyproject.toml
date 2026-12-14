@@ -1,0 +1,46 @@
+[project]
+name = "multi-agent-orchestrator"
+version = "0.1.0"
+description = "Reconstruction prototype: Redis-backed reliable task orchestration across four A2A agent services with MCP fixture tools."
+requires-python = ">=3.12,<3.13"
+# Exact pins = the versions actually installed and tested (see docs/dependencies.md).
+dependencies = [
+    "a2a-sdk[http-server]==1.4.1",
+    "fastapi==0.168.0",
+    "httpx==0.29.0",
+    "mcp==2.3.0",
+    "pydantic==2.14.4",
+    "redis[hiredis]==8.2.0",
+    "uvicorn==0.56.0",
+]
+
+[project.optional-dependencies]
+gemini = [
+    "google-genai==3.9.0",
+]
+
+[project.scripts]
+mao = "orchestrator.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "orchestrator"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+markers = [
+    "integration: needs a real redis-server",
+    "e2e: launches real agent/MCP/worker processes",
+]

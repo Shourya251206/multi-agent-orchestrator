@@ -1,0 +1,14 @@
+StreamableHTTP session manager started
+Created new transport with session ID: 9135b802cae14dfbbb3c6a2ed340a824
+Tool 'search_reference' failed: 'Error executing tool search_reference: limit must be 1..5'
+Tool 'search_reference' failed: 'Error executing tool search_reference: query must be 1..200 chars'
+Tool 'get_reference' failed: 'Error executing tool get_reference: id must match REF-NNN'
+Tool 'check_artifact' failed: 'Error executing tool check_artifact: unknown rubric id format'
+Terminating session: 9135b802cae14dfbbb3c6a2ed340a824
+Created new transport with session ID: 20e1914c27fc452b93f0e349af5507e3
+Terminating session: 20e1914c27fc452b93f0e349af5507e3
+Created new transport with session ID: 994d09bf9cc8434ea2ebb98ec27f794d
+Terminating session: 994d09bf9cc8434ea2ebb98ec27f794d
+Created new transport with session ID: 06bb4b43c0e44ecfb0fdaa745871be37
+Terminating session: 06bb4b43c0e44ecfb0fdaa745871be37
+StreamableHTTP session manager shutting down
