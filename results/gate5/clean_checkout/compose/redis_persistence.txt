@@ -1,0 +1,3 @@
+aof_enabled:1
+aof_rewrite_in_progress:0
+aof_last_write_status:ok

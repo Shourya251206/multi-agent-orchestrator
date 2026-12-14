@@ -1,0 +1,156 @@
+# cmd: .venv/bin/python -m pytest tests -v -p no:cacheprovider -rA --junitxml=results/clean/junit.xml
+# start_utc: 2026-12-14T02:57:17Z
+# git_sha: e728d7d
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/mao-clean/.venv/bin/python
+rootdir: /tmp/mao-clean
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 63 items
+
+tests/e2e/test_faults.py::test_c02_hung_agent_timeout_then_retry_succeeds PASSED [  1%]
+tests/e2e/test_faults.py::test_c03_transient_error_backoff_then_success PASSED [  3%]
+tests/e2e/test_faults.py::test_c04_worker_sigkill_after_claim_reaper_recovers PASSED [  4%]
+tests/e2e/test_faults.py::test_c05_worker_sigkill_after_remote_before_commit PASSED [  6%]
+tests/e2e/test_faults.py::test_c06_worker_sigkill_after_commit_live_reconciler_creates_successor_once PASSED [  7%]
+tests/e2e/test_faults.py::test_c07_lost_commit_reply_replay_sees_existing_result PASSED [  9%]
+tests/e2e/test_faults.py::test_c08_stale_attempt_after_replacement_is_fenced PASSED [ 11%]
+tests/e2e/test_faults.py::test_c08b_stale_attempt_before_reaper_lease_expired PASSED [ 12%]
+tests/e2e/test_faults.py::test_c12_repeated_timeouts_exhaust_to_failed PASSED [ 14%]
+tests/e2e/test_faults.py::test_c14_agent_service_sigkill_and_restart PASSED [ 15%]
+tests/e2e/test_faults.py::test_c15_redis_sigkill_restart_same_aof[always] PASSED [ 17%]
+tests/e2e/test_faults.py::test_c15_redis_sigkill_restart_same_aof[everysec] PASSED [ 19%]
+tests/e2e/test_faults.py::test_c16_same_seed_same_normalised_choices PASSED [ 20%]
+tests/e2e/test_faults.py::test_c17_audit_negative_controls PASSED        [ 22%]
+tests/e2e/test_workflow.py::test_clean_pipeline_all_roles_via_a2a_and_mcp PASSED [ 23%]
+tests/e2e/test_workflow.py::test_two_concurrent_submissions PASSED       [ 25%]
+tests/e2e/test_workflow.py::test_verifier_rejection_then_revision_accepted PASSED [ 26%]
+tests/e2e/test_workflow.py::test_revision_cap_terminates_run PASSED      [ 28%]
+tests/e2e/test_workflow.py::test_permanent_invalid_result_fails_without_retry PASSED [ 30%]
+tests/e2e/test_workflow.py::test_agent_rejects_permanent_input PASSED    [ 31%]
+tests/e2e/test_workflow.py::test_duplicate_submission PASSED             [ 33%]
+tests/e2e/test_workflow.py::test_coordinator_restart_recovers_commit_before_successor PASSED [ 34%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[no_task-False-malformed_response] PASSED [ 36%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[bad_json-False-malformed_response] PASSED [ 38%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[http503-True-http_503] PASSED [ 39%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[http400-False-http_400] PASSED [ 41%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[rpc_error-False-a2a_rpc_error] PASSED [ 42%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[completed_no_artifact-False-malformed_response] PASSED [ 44%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[bare_message-False-malformed_response] PASSED [ 46%]
+tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[wrong_card-False-card_mismatch] PASSED [ 47%]
+tests/integration/test_a2a_malformed.py::test_agent_down_is_retryable_connection_error PASSED [ 49%]
+tests/integration/test_a2a_malformed.py::test_role_not_in_allowlist_is_permanent PASSED [ 50%]
+tests/integration/test_queue.py::test_register_idempotent_and_conflict PASSED [ 52%]
+tests/integration/test_queue.py::test_register_requires_committed_deps PASSED [ 53%]
+tests/integration/test_queue.py::test_register_rejects_invalid_args_before_writing PASSED [ 55%]
+tests/integration/test_queue.py::test_concurrent_claim_single_job_one_winner PASSED [ 57%]
+tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once PASSED [ 58%]
+tests/integration/test_queue.py::test_complete_current_token_then_replay_and_conflict PASSED [ 60%]
+tests/integration/test_queue.py::test_stale_token_rejected_after_reap_and_new_attempt PASSED [ 61%]
+tests/integration/test_queue.py::test_expired_lease_rejected_even_before_reaper_runs PASSED [ 63%]
+tests/integration/test_queue.py::test_lease_boundary_is_strict PASSED    [ 65%]
+tests/integration/test_queue.py::test_result_size_bound PASSED           [ 66%]
+tests/integration/test_queue.py::test_retry_schedule_exact_then_terminal PASSED [ 68%]
+tests/integration/test_queue.py::test_permanent_error_fails_first_attempt PASSED [ 69%]
+tests/integration/test_queue.py::test_stale_token_cannot_retry_or_fail PASSED [ 71%]
+tests/integration/test_queue.py::test_reaper_exhausts_no_infinite_renewal PASSED [ 73%]
+tests/integration/test_queue.py::test_reaper_bounded_batch_deterministic_order PASSED [ 74%]
+tests/integration/test_queue.py::test_run_record_create_if_absent_and_finish_once PASSED [ 76%]
+tests/integration/test_queue.py::test_graph_guard_self_or_unknown_dependency_never_registers PASSED [ 77%]
+tests/unit/test_policy_and_models.py::test_config_rejects_rpc_timeout_not_inside_lease PASSED [ 79%]
+tests/unit/test_policy_and_models.py::test_config_rejects_unknown_keys PASSED [ 80%]
+tests/unit/test_policy_and_models.py::test_default_config_values_are_the_documented_ones PASSED [ 82%]
+tests/unit/test_policy_and_models.py::test_seeded_fault_plan_is_order_independent_and_reproducible PASSED [ 84%]
+tests/unit/test_policy_and_models.py::test_unit_draw_and_jitter_bounds PASSED [ 85%]
+tests/unit/test_policy_and_models.py::test_agent_request_schema_bounds PASSED [ 87%]
+tests/unit/test_policy_and_models.py::test_job_spec_hash_is_stable_and_payload_sensitive PASSED [ 88%]
+tests/unit/test_policy_and_models.py::test_scripted_coder_flawed_then_correct PASSED [ 90%]
+tests/unit/test_policy_and_models.py::test_rubric_accepts_correct_and_rejects_flaws PASSED [ 92%]
+tests/unit/test_policy_and_models.py::test_mcp_tool_bounds PASSED        [ 93%]
+tests/unit/test_policy_and_models.py::test_gemini_backend_refuses_without_explicit_budget PASSED [ 95%]
+tests/unit/test_policy_and_models.py::test_make_backend_default_is_scripted PASSED [ 96%]
+tests/unit/test_policy_and_models.py::test_verdict_accepted_flag_must_match_checks PASSED [ 98%]
+tests/unit/test_policy_and_models.py::test_worker_rejects_output_for_a_different_task PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/a2a/utils/telemetry.py:119
+  /tmp/mao-clean/.venv/lib/python3.12/site-packages/a2a/utils/telemetry.py:119: DeprecationWarning: Legacy A2A tracing is deprecated and will be removed soon. Use a2a.plugins.otel.OpenTelemetryPlugin, or set OTEL_INSTRUMENTATION_A2A_SDK_ENABLED=false.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+______________ test_two_os_processes_race_every_job_claimed_once _______________
+----------------------------- Captured stdout call -----------------------------
+RACE_SPLIT {'proc0': 504, 'proc1': 496}
+___________________ test_retry_schedule_exact_then_terminal ____________________
+----------------------------- Captured stdout call -----------------------------
+OBSERVED_BACKOFF {"delays_ms": [100, 200], "due_ms": [1797217083682, 1797217083886], "claimed_at_ms": [1797217083581, 1797217083686, 1797217083890], "claimed_minus_due_ms": [4, 4]}
+---------- generated xml file: /tmp/mao-clean/results/clean/junit.xml ----------
+=========================== short test summary info ============================
+PASSED tests/e2e/test_faults.py::test_c02_hung_agent_timeout_then_retry_succeeds
+PASSED tests/e2e/test_faults.py::test_c03_transient_error_backoff_then_success
+PASSED tests/e2e/test_faults.py::test_c04_worker_sigkill_after_claim_reaper_recovers
+PASSED tests/e2e/test_faults.py::test_c05_worker_sigkill_after_remote_before_commit
+PASSED tests/e2e/test_faults.py::test_c06_worker_sigkill_after_commit_live_reconciler_creates_successor_once
+PASSED tests/e2e/test_faults.py::test_c07_lost_commit_reply_replay_sees_existing_result
+PASSED tests/e2e/test_faults.py::test_c08_stale_attempt_after_replacement_is_fenced
+PASSED tests/e2e/test_faults.py::test_c08b_stale_attempt_before_reaper_lease_expired
+PASSED tests/e2e/test_faults.py::test_c12_repeated_timeouts_exhaust_to_failed
+PASSED tests/e2e/test_faults.py::test_c14_agent_service_sigkill_and_restart
+PASSED tests/e2e/test_faults.py::test_c15_redis_sigkill_restart_same_aof[always]
+PASSED tests/e2e/test_faults.py::test_c15_redis_sigkill_restart_same_aof[everysec]
+PASSED tests/e2e/test_faults.py::test_c16_same_seed_same_normalised_choices
+PASSED tests/e2e/test_faults.py::test_c17_audit_negative_controls
+PASSED tests/e2e/test_workflow.py::test_clean_pipeline_all_roles_via_a2a_and_mcp
+PASSED tests/e2e/test_workflow.py::test_two_concurrent_submissions
+PASSED tests/e2e/test_workflow.py::test_verifier_rejection_then_revision_accepted
+PASSED tests/e2e/test_workflow.py::test_revision_cap_terminates_run
+PASSED tests/e2e/test_workflow.py::test_permanent_invalid_result_fails_without_retry
+PASSED tests/e2e/test_workflow.py::test_agent_rejects_permanent_input
+PASSED tests/e2e/test_workflow.py::test_duplicate_submission
+PASSED tests/e2e/test_workflow.py::test_coordinator_restart_recovers_commit_before_successor
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[no_task-False-malformed_response]
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[bad_json-False-malformed_response]
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[http503-True-http_503]
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[http400-False-http_400]
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[rpc_error-False-a2a_rpc_error]
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[completed_no_artifact-False-malformed_response]
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[bare_message-False-malformed_response]
+PASSED tests/integration/test_a2a_malformed.py::test_malformed_a2a_responses_are_classified[wrong_card-False-card_mismatch]
+PASSED tests/integration/test_a2a_malformed.py::test_agent_down_is_retryable_connection_error
+PASSED tests/integration/test_a2a_malformed.py::test_role_not_in_allowlist_is_permanent
+PASSED tests/integration/test_queue.py::test_register_idempotent_and_conflict
+PASSED tests/integration/test_queue.py::test_register_requires_committed_deps
+PASSED tests/integration/test_queue.py::test_register_rejects_invalid_args_before_writing
+PASSED tests/integration/test_queue.py::test_concurrent_claim_single_job_one_winner
+PASSED tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once
+PASSED tests/integration/test_queue.py::test_complete_current_token_then_replay_and_conflict
+PASSED tests/integration/test_queue.py::test_stale_token_rejected_after_reap_and_new_attempt
+PASSED tests/integration/test_queue.py::test_expired_lease_rejected_even_before_reaper_runs
+PASSED tests/integration/test_queue.py::test_lease_boundary_is_strict
+PASSED tests/integration/test_queue.py::test_result_size_bound
+PASSED tests/integration/test_queue.py::test_retry_schedule_exact_then_terminal
+PASSED tests/integration/test_queue.py::test_permanent_error_fails_first_attempt
+PASSED tests/integration/test_queue.py::test_stale_token_cannot_retry_or_fail
+PASSED tests/integration/test_queue.py::test_reaper_exhausts_no_infinite_renewal
+PASSED tests/integration/test_queue.py::test_reaper_bounded_batch_deterministic_order
+PASSED tests/integration/test_queue.py::test_run_record_create_if_absent_and_finish_once
+PASSED tests/integration/test_queue.py::test_graph_guard_self_or_unknown_dependency_never_registers
+PASSED tests/unit/test_policy_and_models.py::test_config_rejects_rpc_timeout_not_inside_lease
+PASSED tests/unit/test_policy_and_models.py::test_config_rejects_unknown_keys
+PASSED tests/unit/test_policy_and_models.py::test_default_config_values_are_the_documented_ones
+PASSED tests/unit/test_policy_and_models.py::test_seeded_fault_plan_is_order_independent_and_reproducible
+PASSED tests/unit/test_policy_and_models.py::test_unit_draw_and_jitter_bounds
+PASSED tests/unit/test_policy_and_models.py::test_agent_request_schema_bounds
+PASSED tests/unit/test_policy_and_models.py::test_job_spec_hash_is_stable_and_payload_sensitive
+PASSED tests/unit/test_policy_and_models.py::test_scripted_coder_flawed_then_correct
+PASSED tests/unit/test_policy_and_models.py::test_rubric_accepts_correct_and_rejects_flaws
+PASSED tests/unit/test_policy_and_models.py::test_mcp_tool_bounds
+PASSED tests/unit/test_policy_and_models.py::test_gemini_backend_refuses_without_explicit_budget
+PASSED tests/unit/test_policy_and_models.py::test_make_backend_default_is_scripted
+PASSED tests/unit/test_policy_and_models.py::test_verdict_accepted_flag_must_match_checks
+PASSED tests/unit/test_policy_and_models.py::test_worker_rejects_output_for_a_different_task
+======================== 63 passed, 1 warning in 46.92s ========================
+# end_utc: 2026-12-14T02:58:05Z
+# exit_code: 0

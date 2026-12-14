@@ -1,0 +1,19 @@
+# cmd: .venv/bin/python scripts/smoke_gate0.py
+# start_utc: 2026-12-14T02:58:05Z
+# git_sha: e728d7d
+{
+ "verdict": "PASS",
+ "checks": {
+  "redis_ping": true,
+  "mcp_tools_listed": true,
+  "mcp_bounds_all_rejected": true,
+  "a2a_all_roles_completed": true,
+  "a2a_task_ids_distinct_from_job_ids": true,
+  "verifier_rejects_flawed_rev0_accepts_rev1": true,
+  "researcher_used_mcp": true,
+  "role_mismatch_rejected": true
+ },
+ "error": null
+}
+# end_utc: 2026-12-14T02:58:09Z
+# exit_code: 0

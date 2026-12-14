@@ -1,0 +1,75 @@
+{
+ "utc": "2026-12-14T02:58:21.267218+00:00",
+ "ok": true,
+ "rows": [
+  {
+   "mutation": "token_check",
+   "mutant_killed": true,
+   "restored_passes": true,
+   "mutated_run": {
+    "mutation": "token_check",
+    "tests": [
+     "tests/integration/test_queue.py::test_stale_token_rejected_after_reap_and_new_attempt",
+     "tests/integration/test_queue.py::test_stale_token_cannot_retry_or_fail"
+    ],
+    "exit_code": 1,
+    "summary": "2 failed in 0.45s"
+   },
+   "restored_run": {
+    "mutation": null,
+    "tests": [
+     "tests/integration/test_queue.py::test_stale_token_rejected_after_reap_and_new_attempt",
+     "tests/integration/test_queue.py::test_stale_token_cannot_retry_or_fail"
+    ],
+    "exit_code": 0,
+    "summary": "2 passed in 0.33s"
+   }
+  },
+  {
+   "mutation": "lease_check",
+   "mutant_killed": true,
+   "restored_passes": true,
+   "mutated_run": {
+    "mutation": "lease_check",
+    "tests": [
+     "tests/integration/test_queue.py::test_expired_lease_rejected_even_before_reaper_runs",
+     "tests/integration/test_queue.py::test_lease_boundary_is_strict"
+    ],
+    "exit_code": 1,
+    "summary": "2 failed in 0.25s"
+   },
+   "restored_run": {
+    "mutation": null,
+    "tests": [
+     "tests/integration/test_queue.py::test_expired_lease_rejected_even_before_reaper_runs",
+     "tests/integration/test_queue.py::test_lease_boundary_is_strict"
+    ],
+    "exit_code": 0,
+    "summary": "2 passed in 0.23s"
+   }
+  },
+  {
+   "mutation": "nonatomic_claim",
+   "mutant_killed": true,
+   "restored_passes": true,
+   "mutated_run": {
+    "mutation": "nonatomic_claim",
+    "tests": [
+     "tests/integration/test_queue.py::test_concurrent_claim_single_job_one_winner",
+     "tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once"
+    ],
+    "exit_code": 1,
+    "summary": "2 failed in 6.66s"
+   },
+   "restored_run": {
+    "mutation": null,
+    "tests": [
+     "tests/integration/test_queue.py::test_concurrent_claim_single_job_one_winner",
+     "tests/integration/test_queue.py::test_two_os_processes_race_every_job_claimed_once"
+    ],
+    "exit_code": 0,
+    "summary": "2 passed in 1.13s"
+   }
+  }
+ ]
+}

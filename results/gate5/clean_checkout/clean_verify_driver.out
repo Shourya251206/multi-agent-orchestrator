@@ -1,0 +1,8 @@
+clone_sha=e728d7d4566423c49ead31f973c636876190c887
+venv_python=Python 3.12.3
+{'a2a-sdk': '1.4.1', 'mcp': '2.3.0', 'redis': '8.2.0', 'pydantic': '2.14.4', 'httpx': '0.29.0', 'fastapi': '0.168.0', 'uvicorn': '0.56.0', 'pytest': '9.2.0'}
+01_pytest_full exit=0 (results/clean/01_pytest_full.log)
+02_smoke_gate0 exit=0 (results/clean/02_smoke_gate0.log)
+03_mutation_check exit=0 (results/clean/03_mutation_check.log)
+04_compose_e2e exit=0 (results/clean/04_compose_e2e.log)
+overall_rc=0

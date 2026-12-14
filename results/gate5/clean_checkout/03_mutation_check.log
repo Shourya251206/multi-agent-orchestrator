@@ -1,0 +1,8 @@
+# cmd: .venv/bin/python scripts/mutation_check.py
+# start_utc: 2026-12-14T02:58:09Z
+# git_sha: e728d7d
+token_check: mutant KILLED (2 failed in 0.45s); restored PASS (2 passed in 0.33s)
+lease_check: mutant KILLED (2 failed in 0.25s); restored PASS (2 passed in 0.23s)
+nonatomic_claim: mutant KILLED (2 failed in 6.66s); restored PASS (2 passed in 1.13s)
+# end_utc: 2026-12-14T02:58:21Z
+# exit_code: 0

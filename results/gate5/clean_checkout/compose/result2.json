@@ -1,0 +1,95 @@
+{
+ "verdict": {
+  "accepted": true,
+  "backend": "deterministic-rubric",
+  "checks": [
+   {
+    "detail": "CandidateOutput valid",
+    "name": "schema",
+    "passed": true
+   },
+   {
+    "detail": "artifact={'base_ms': 100, 'cap_ms': 400, 'attempts': 5} trusted={'base_ms': 100, 'cap_ms': 400, 'attempts': 5}",
+    "name": "params_match_trusted",
+    "passed": true
+   },
+   {
+    "detail": "ok",
+    "name": "table_matches_formula",
+    "passed": true
+   },
+   {
+    "detail": "cap=400",
+    "name": "cap_respected",
+    "passed": true
+   },
+   {
+    "detail": "unknown=[]",
+    "name": "citations_exist",
+    "passed": true
+   },
+   {
+    "detail": "requires REF-001",
+    "name": "cites_formula_reference",
+    "passed": true
+   }
+  ],
+  "mcp_calls": [
+   {
+    "event": "connected",
+    "protocol_version": "2025-11-25",
+    "server": "mao-fixture-tools",
+    "url": "http://mcp:8110/mcp"
+   },
+   {
+    "args_digest": "{\"artifact\": {\"assumptions\": [\"attempt numbering starts at 1 for the first retry delay\", \"no jitter in table\"], \"backend",
+    "elapsed_ms": 10.7,
+    "event": "call_tool",
+    "tool": "check_artifact"
+   }
+  ],
+  "revision": 1,
+  "rubric_id": "backoff-table:dev-002"
+ },
+ "artifact": {
+  "assumptions": [
+   "attempt numbering starts at 1 for the first retry delay",
+   "no jitter in table"
+  ],
+  "backend": "scripted",
+  "citations": [
+   "REF-001",
+   "REF-002"
+  ],
+  "formula": "delay_ms(k) = min(cap_ms, base_ms * 2^(k-1))",
+  "params": {
+   "attempts": 5,
+   "base_ms": 100,
+   "cap_ms": 400
+  },
+  "revision": 1,
+  "table": [
+   {
+    "attempt": 1,
+    "delay_ms": 100
+   },
+   {
+    "attempt": 2,
+    "delay_ms": 200
+   },
+   {
+    "attempt": 3,
+    "delay_ms": 400
+   },
+   {
+    "attempt": 4,
+    "delay_ms": 400
+   },
+   {
+    "attempt": 5,
+    "delay_ms": 400
+   }
+  ],
+  "task_id": "dev-002"
+ }
+}

@@ -1,0 +1,48 @@
+# cmd: scripts/compose_e2e.sh clean
+# start_utc: 2026-12-14T02:56:46Z
+# git_sha: 82c24e3
+Dockerfile:7
+--------------------
+   5 |     WORKDIR /app
+   6 |     COPY requirements.lock /app/requirements.lock
+   7 | >>> COPY var/wheelhouse /wheels
+   8 |     RUN pip install --no-index --find-links /wheels -r /app/requirements.lock && rm -rf /wheels
+   9 |     COPY src /app/src
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref qrm2shrgr7y4yieze4gcojshf::rdvr75mm076ycocpuow0wlnum: "/var/wheelhouse": not found
+ Container mao-researcher-1 Healthy 
+ Container mao-redis-1 Healthy 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-0bceea4d266b Creating 
+ Container mao-cli-run-0bceea4d266b Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-5da29403d8c7 Creating 
+ Container mao-cli-run-5da29403d8c7 Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-c9b7e37e7bff Creating 
+ Container mao-cli-run-c9b7e37e7bff Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-e902c128e500 Creating 
+ Container mao-cli-run-e902c128e500 Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-5efff9565de3 Creating 
+ Container mao-cli-run-5efff9565de3 Created 
+ Container mao-redis-1 Running 
+ Container mao-redis-1 Waiting 
+ Container mao-redis-1 Healthy 
+ Container mao-cli-run-e1174fcf316d Creating 
+ Container mao-cli-run-e1174fcf316d Created 
+ Network mao_mao Removed 
+wait1=0 wait2=0 audit=0
+# end_utc: 2026-12-14T02:57:02Z
+# exit_code: 0
